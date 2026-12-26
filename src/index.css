@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
       "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -11,6 +17,16 @@
   .font-serif-cn {
     font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
   }
+}
+
+/* 移动端丝滑横向滚动条（隐藏丑陋滚动条但保留触控滑动） */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* 规范 A4 法律文书打印样式：点击打印/存 PDF 时仅保留文书纸面 */

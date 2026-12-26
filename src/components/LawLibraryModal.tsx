@@ -39,21 +39,21 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#fafaf8] shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-[#fafaf8] shadow-2xl sm:max-h-[88vh] sm:rounded-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[#e5e2da] bg-white px-5 py-4">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-[#1e3a5f]" />
-            <div>
-              <h2 className="text-base font-bold text-slate-900">
-                理直开源法条武器库（{bundle.laws.length} 部法律 · {bundle.articles.length} 条核心条款）
+        <div className="flex items-start justify-between gap-2 border-b border-[#e5e2da] bg-white px-4 py-3.5 sm:items-center sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <BookOpen className="h-5 w-5 shrink-0 text-[#1e3a5f]" />
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+                理直开源法条武器库（{bundle.laws.length} 部 · {bundle.articles.length} 条）
               </h2>
-              <p className="text-xs text-slate-500">
-                原文锚定国家法律法规数据库 (flk.npc.gov.cn) 与 LawRefBook/Laws 开源上游
+              <p className="truncate text-[11px] text-slate-500 sm:text-xs">
+                原文锚定国家法律法规数据库 (flk.npc.gov.cn) 与 LawRefBook 上游
               </p>
             </div>
           </div>
@@ -61,22 +61,22 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
             type="button"
             onClick={onClose}
             aria-label="关闭法条库"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* 实时法条关键词搜索 */}
-        <div className="border-b border-[#e5e2da] bg-white px-5 py-3">
+        <div className="border-b border-[#e5e2da] bg-white px-4 py-2.5 sm:px-5 sm:py-3">
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder="搜法条关键词，例如：押金、冻卡、吸烟、超售、拒执、2N、年假、霸王条款..."
-              className="w-full rounded-xl border border-slate-300 bg-[#fafaf8] py-2 pr-9 pl-10 text-sm text-slate-900 focus:border-[#1e3a5f] focus:bg-white focus:outline-none"
+              placeholder="搜法条关键词：押金、冻卡、吸烟、超售、拒执..."
+              className="w-full rounded-xl border border-slate-300 bg-[#fafaf8] py-2 pr-9 pl-10 text-base text-slate-900 placeholder:text-sm focus:border-[#1e3a5f] focus:bg-white focus:outline-none sm:text-sm"
             />
             {keyword && (
               <button
@@ -91,11 +91,12 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 border-b border-[#e5e2da] bg-white px-5 py-2.5">
+        {/* 手机端单行横向滑动，绝不霸占半屏阅读空间 */}
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-[#e5e2da] bg-white px-4 py-2.5 sm:flex-wrap sm:overflow-visible sm:px-5">
           <button
             type="button"
             onClick={() => setSelectedLawId('all')}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition ${
               selectedLawId === 'all'
                 ? 'bg-[#1e3a5f] text-white'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -108,7 +109,7 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
               key={law.lawId}
               type="button"
               onClick={() => setSelectedLawId(law.lawId)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition ${
                 selectedLawId === law.lawId
                   ? 'bg-[#1e3a5f] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -119,7 +120,7 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
           ))}
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto p-5">
+        <div className="flex-1 space-y-3 overflow-y-auto p-3.5 sm:p-5">
           {filteredArticles.length > 0 ? (
             filteredArticles.map((art) => <LawCard key={art.id} article={art} />)
           ) : (

@@ -160,25 +160,25 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#fafaf8] text-slate-800">
       {/* 顶部栏 */}
-      <header className="no-print sticky top-0 z-30 border-b border-[#e5e2da] bg-[#fafaf8]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <header className="no-print sticky top-0 z-30 border-b border-[#e5e2da] bg-[#fafaf8]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5">
           <button
             type="button"
             onClick={() => {
               closeScenario();
               setQuery('');
             }}
-            className="flex items-center gap-2.5 text-left"
+            className="flex min-w-0 shrink-0 items-center gap-2 text-left sm:gap-2.5"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1e3a5f] text-white shadow-xs">
-              <Scale className="h-5 w-5" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#1e3a5f] text-white shadow-xs sm:h-9 sm:w-9">
+              <Scale className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <span className="font-serif-cn text-xl font-bold tracking-tight text-slate-900">
+                <span className="font-serif-cn text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                   理直
                 </span>
-                <span className="text-xs font-semibold tracking-wider text-[#1e3a5f]/70">
+                <span className="hidden text-xs font-semibold tracking-wider text-[#1e3a5f]/70 xs:inline sm:inline">
                   LiZhi
                 </span>
               </div>
@@ -188,7 +188,7 @@ export function App() {
             </div>
           </button>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <span className="hidden items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 md:inline-flex">
               <Lock className="h-3 w-3" />
               纯前端本地运行 · 零隐私上传
@@ -196,18 +196,22 @@ export function App() {
             <button
               type="button"
               onClick={() => setShowHotlines(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1e3a5f]/35 bg-[#1e3a5f]/8 px-3 py-1.5 text-xs font-semibold text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#1e3a5f]/35 bg-[#1e3a5f]/8 px-2.5 py-1.5 text-xs font-semibold text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white sm:gap-1.5 sm:px-3"
             >
-              <Phone className="h-3.5 w-3.5" />
-              官方热线速查
+              <Phone className="h-3.5 w-3.5 shrink-0" />
+              <span className="sm:hidden">热线</span>
+              <span className="hidden sm:inline">官方热线速查</span>
             </button>
             <button
               type="button"
               onClick={() => setShowLawLibrary(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#dcd9cf] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#1e3a5f] hover:text-[#1e3a5f]"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#dcd9cf] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#1e3a5f] hover:text-[#1e3a5f] sm:gap-1.5 sm:px-3"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              法条武器库 ({knowledge.articles.length})
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
+              <span className="sm:hidden">法条({knowledge.articles.length})</span>
+              <span className="hidden sm:inline">
+                法条武器库 ({knowledge.articles.length})
+              </span>
             </button>
           </div>
         </div>
@@ -223,47 +227,47 @@ export function App() {
             onBack={closeScenario}
           />
         ) : (
-          <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="mx-auto max-w-5xl px-3.5 py-6 sm:px-6 sm:py-12">
             {/* Hero + 大白话搜索框 */}
             <section className="mx-auto max-w-3xl text-center">
-              <h1 className="font-serif-cn text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <h1 className="font-serif-cn text-[24px] leading-snug font-bold tracking-tight text-slate-900 sm:text-4xl">
                 遇到不公，先看哪条法律能护你
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
                 拒绝正确废话，专注真实世界的高频垂直大坑——用大白话直接搜你的委屈，纯本地秒查法律武器、算清金额、一键生成三级规范文书。
               </p>
 
-              {/* 搜索输入 */}
-              <div className="relative mt-7">
-                <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+              {/* 搜索输入（16px 防 iOS Safari 聚焦自动缩放） */}
+              <div className="relative mt-5 sm:mt-7">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 sm:left-4 sm:h-5 sm:w-5" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="直接用大白话说，例如：摩托车买交强险被强制搭售驾意险、老人被首月1元保险自动扣费..."
-                  className="w-full rounded-2xl border-2 border-[#d8d4c8] bg-white py-4 pr-12 pl-12 text-base text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-[#1e3a5f] focus:outline-none"
+                  placeholder="用大白话说，如：提灯定损、被冻卡、航班延误、抽烟..."
+                  className="w-full rounded-2xl border-2 border-[#d8d4c8] bg-white py-3.5 pr-10 pl-10 text-base text-slate-900 shadow-sm transition placeholder:text-sm placeholder:text-slate-400 focus:border-[#1e3a5f] focus:outline-none sm:py-4 sm:pr-12 sm:pl-12 sm:placeholder:text-base"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="清空搜索"
-                    className="absolute top-1/2 right-4 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:right-4"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 )}
               </div>
 
-              {/* 示例委屈一键试搜 */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-                <span className="text-xs text-slate-400">试试搜：</span>
+              {/* 示例委屈：手机端单行横向滑动，桌面端居中折行 */}
+              <div className="no-scrollbar -mx-3.5 mt-3 flex items-center gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:mt-3.5 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+                <span className="shrink-0 text-xs text-slate-400">试试搜：</span>
                 {EXAMPLE_QUERIES.map((example) => (
                   <button
                     key={example}
                     type="button"
                     onClick={() => setQuery(example)}
-                    className="rounded-full border border-[#e5e2da] bg-white px-3 py-1 text-xs text-slate-600 transition hover:border-[#1e3a5f]/50 hover:text-[#1e3a5f]"
+                    className="shrink-0 whitespace-nowrap rounded-full border border-[#e5e2da] bg-white px-3 py-1.5 text-xs text-slate-600 transition hover:border-[#1e3a5f]/50 hover:text-[#1e3a5f] sm:py-1"
                   >
                     {example}
                   </button>
@@ -388,19 +392,20 @@ export function App() {
               </section>
             ) : (
               /* ---------------- 三层垂直专题浏览视图 ---------------- */
-              <section className="mt-12">
+              <section className="mt-7 sm:mt-12">
                 {/* 一级领域导航 */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:space-y-0 sm:gap-3">
                   <div>
-                    <h2 className="font-serif-cn text-xl font-bold text-slate-900">
-                      垂直维权专题库（{knowledge.scenarios.length} 个精准痛点场景）
+                    <h2 className="font-serif-cn text-lg font-bold text-slate-900 sm:text-xl">
+                      垂直维权专题库（{knowledge.scenarios.length} 个场景）
                     </h2>
-                    <p className="mt-1 text-xs text-slate-500">
-                      六大硬核领域全线深度垂直：职场(13) · 保险(13) · 消费(8) · 居住与公共空间(7) · 通信快递与出行(6) · 金融网络执行(5)，每场景配事发首步保障清单 + 现场对峙话术 + 精算 + 三级文书
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                      六大领域深度垂直：职场(13) · 保险(13) · 消费(8) · 居住公共(7) · 通信出行(6) · 金融执行(5)
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+                  {/* 手机端横向滑动 Tab，桌面端自由换行 */}
+                  <div className="no-scrollbar -mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                     {knowledge.categories.map((cat) => {
                       const count = knowledge.scenarios.filter(
                         (s) => s.category === cat.id,
@@ -410,7 +415,7 @@ export function App() {
                           key={cat.id}
                           type="button"
                           onClick={() => handleSelectCategory(cat.id)}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                             selectedCategory === cat.id
                               ? 'bg-[#1e3a5f] text-white shadow-xs'
                               : 'bg-white text-slate-600 ring-1 ring-[#e5e2da] hover:text-[#1e3a5f]'
@@ -424,7 +429,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectCategory('all')}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                      className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                         selectedCategory === 'all'
                           ? 'bg-[#1e3a5f] text-white'
                           : 'bg-white text-slate-600 ring-1 ring-[#e5e2da] hover:text-[#1e3a5f]'
@@ -435,31 +440,31 @@ export function App() {
                   </div>
                 </div>
 
-                {/* 二级垂直子专题快速筛选栏 */}
+                {/* 二级垂直子专题快速筛选栏：手机端横向滑条不占满屏 */}
                 {currentCategoryObj &&
                   (currentCategoryObj.subCategories?.length ?? 0) > 1 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-[#e5e2da] bg-white px-4 py-3">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+                    <div className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[#e5e2da] bg-white px-3 py-2.5 sm:mt-4 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-4 sm:py-3">
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500">
                         <Layers className="h-3.5 w-3.5" />
-                        垂直子赛道：
+                        子赛道：
                       </span>
                       <button
                         type="button"
                         onClick={() => setSelectedSubCategory('all')}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                           selectedSubCategory === 'all'
                             ? 'bg-[#1e3a5f]/10 font-semibold text-[#1e3a5f]'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                       >
-                        全部子赛道
+                        全部
                       </button>
                       {currentCategoryObj.subCategories?.map((sub) => (
                         <button
                           key={sub.id}
                           type="button"
                           onClick={() => setSelectedSubCategory(sub.id)}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                             selectedSubCategory === sub.id
                               ? 'bg-[#1e3a5f]/10 font-semibold text-[#1e3a5f]'
                               : 'text-slate-600 hover:bg-slate-100'
@@ -472,19 +477,19 @@ export function App() {
                   )}
 
                 {/* 分组卡片列表 */}
-                <div className="mt-6 space-y-8">
+                <div className="mt-5 space-y-6 sm:mt-6 sm:space-y-8">
                   {groupedScenarios.map((group) => (
                     <div key={group.id}>
-                      <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5e2da] pb-2">
-                        <h3 className="text-base font-bold text-slate-900">
+                      <div className="mb-3 flex flex-col gap-1 border-b border-[#e5e2da] pb-2 sm:mb-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2">
+                        <h3 className="text-[15px] font-bold text-slate-900 sm:text-base">
                           {group.title}
                         </h3>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs leading-relaxed text-slate-500">
                           {group.description}
                         </span>
                       </div>
 
-                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                         {group.scenarios.map((sc) => {
                           const cat = knowledge.categories.find(
                             (c) => c.id === sc.category,
@@ -494,10 +499,10 @@ export function App() {
                               key={sc.id}
                               type="button"
                               onClick={() => openScenario(sc)}
-                              className="group flex flex-col justify-between rounded-2xl border border-[#e5e2da] bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#1e3a5f] hover:shadow-md"
+                              className="group flex flex-col justify-between rounded-2xl border border-[#e5e2da] bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#1e3a5f] hover:shadow-md sm:p-5"
                             >
                               <div>
-                                <div className="flex items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
                                   <span
                                     className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-white"
                                     style={{
@@ -506,19 +511,19 @@ export function App() {
                                   >
                                     {sc.shortTitle}
                                   </span>
-                                  <span className="truncate text-[11px] text-slate-400">
-                                    {sc.firstActions.length} 步保障 · {sc.confrontationScripts.length} 话术 · {sc.lawRefs.length} 法条
+                                  <span className="text-[11px] text-slate-400">
+                                    {sc.firstActions.length} 保障 · {sc.confrontationScripts.length} 话术 · {sc.lawRefs.length} 法条
                                   </span>
                                 </div>
-                                <h4 className="mt-3 text-[15px] leading-snug font-bold text-slate-900 group-hover:text-[#1e3a5f]">
+                                <h4 className="mt-2.5 text-[15px] leading-snug font-bold text-slate-900 group-hover:text-[#1e3a5f] sm:mt-3">
                                   {sc.title}
                                 </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:mt-2">
                                   {sc.summary}
                                 </p>
                               </div>
 
-                              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-[#1e3a5f]">
+                              <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-[#1e3a5f] sm:mt-4 sm:pt-3">
                                 <span>打开垂直急救箱</span>
                                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                               </div>

@@ -136,9 +136,9 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
   }
 
   return (
-    <div className="print-only-sheet rounded-xl border border-[#dcd9cf] bg-white px-6 py-8 shadow-sm sm:px-10 sm:py-10">
+    <div className="print-only-sheet break-words rounded-xl border border-[#dcd9cf] bg-white px-4 py-5 shadow-sm sm:px-10 sm:py-10">
       {blocks}
-      <p className="mt-8 border-t border-dashed border-slate-200 pt-3 text-[11px] text-slate-400">
+      <p className="mt-6 border-t border-dashed border-slate-200 pt-3 text-[11px] leading-relaxed text-slate-400 sm:mt-8">
         注：本文书由免费开源工具「理直 (LiZhi)」在您的浏览器本地生成，仅提供法律条文整理与格式排版参考，不构成正式法律意见。
       </p>
     </div>

@@ -192,11 +192,20 @@ export function ScenarioWorkbench({
   const [copiedScriptId, setCopiedScriptId] = useState<string | null>(null);
   const [exportingDocx, setExportingDocx] = useState(false);
 
+  const switchTab = (next: TabKey) => {
+    setActiveTab(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleShareScenario = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#scenario=${encodeURIComponent(scenario.id)}`;
-    await navigator.clipboard.writeText(shareUrl);
+    const stepsText = scenario.firstActions
+      .map((a, idx) => `${idx + 1}. 【${a.window}】${a.title}`)
+      .join('\n');
+    const payload = `【理直·免费开源法律急救箱】${scenario.title}\n\n遇到后先做这 ${scenario.firstActions.length} 件事做保障：\n${stepsText}\n\n查看完整法条、现场对峙话术、精算器与规范文书：\n${shareUrl}`;
+    await navigator.clipboard.writeText(payload);
     setCopiedShare(true);
-    setTimeout(() => setCopiedShare(false), 2000);
+    setTimeout(() => setCopiedShare(false), 2200);
   };
 
   const handleClearLocalData = () => {
@@ -304,34 +313,37 @@ export function ScenarioWorkbench({
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-4xl px-3.5 py-4 sm:px-6 sm:py-6">
       {/* 顶部返回与标题（打印时隐藏） */}
       <div className="no-print">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#1e3a5f]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600 hover:text-[#1e3a5f] sm:gap-1.5 sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4" />
-            返回搜索与场景首页
+            <span className="sm:hidden">返回首页</span>
+            <span className="hidden sm:inline">返回搜索与场景首页</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={handleShareScenario}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#dcd9cf] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#1e3a5f] hover:text-[#1e3a5f]"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#dcd9cf] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#1e3a5f] hover:text-[#1e3a5f] sm:gap-1.5"
             >
               {copiedShare ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  已复制直达链接
+                  <span className="sm:hidden">已复制</span>
+                  <span className="hidden sm:inline">已复制急救卡+链接</span>
                 </>
               ) : (
                 <>
                   <Share2 className="h-3.5 w-3.5" />
-                  分享本场景
+                  <span className="sm:hidden">分享</span>
+                  <span className="hidden sm:inline">分享本场景</span>
                 </>
               )}
             </button>
@@ -339,12 +351,12 @@ export function ScenarioWorkbench({
               type="button"
               onClick={handleClearLocalData}
               title="清除当前场景保存在本机浏览器的全部答案、打勾记录与文书草稿"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 sm:gap-1.5"
             >
               {clearedNotice ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  已清空本机痕迹
+                  已清空
                 </>
               ) : (
                 <>
@@ -356,52 +368,56 @@ export function ScenarioWorkbench({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e2da] bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="rounded-2xl border border-[#e5e2da] bg-white p-4 shadow-xs sm:p-6">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
             {category && (
-              <span className="rounded-full bg-[#1e3a5f]/10 px-2.5 py-0.5 font-semibold text-[#1e3a5f]">
+              <span className="rounded-md bg-[#1e3a5f]/10 px-2 py-0.5 font-semibold text-[#1e3a5f] sm:px-2.5">
                 {category.name}
               </span>
             )}
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 font-medium text-amber-800">
-              <Clock className="h-3.5 w-3.5" />
-              法定维权时效：{scenario.statuteOfLimitations.duration}
+            <span className="inline-flex items-start gap-1 rounded-lg bg-amber-50 px-2.5 py-1 leading-snug font-medium text-amber-800">
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>时效：{scenario.statuteOfLimitations.duration}</span>
             </span>
-            {category && (
-              <span className="text-slate-500">官方热线：{category.hotline}</span>
-            )}
           </div>
+          {category && (
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
+              官方热线：{category.hotline}
+            </p>
+          )}
 
-          <h1 className="font-serif-cn mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h1 className="font-serif-cn mt-2.5 text-xl leading-snug font-bold text-slate-900 sm:mt-3 sm:text-3xl">
             {scenario.title}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-600 sm:text-sm">
             {scenario.summary}
           </p>
 
-          {/* 5步导航标签 */}
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {/* 5步导航标签：手机端单行横向滑动（告别 2+2+1 瘸腿布局），桌面端 5 列网格 */}
+          <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 sm:pb-0">
             {tabs.map((tab) => {
               const active = activeTab === tab.key;
               return (
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition ${
+                  onClick={() => switchTab(tab.key)}
+                  className={`flex min-w-[116px] shrink-0 flex-col items-start rounded-xl border px-3 py-2 text-left transition sm:min-w-0 sm:px-3.5 sm:py-2.5 ${
                     active
                       ? 'border-[#1e3a5f] bg-[#1e3a5f] text-white shadow-sm'
                       : 'border-[#e5e2da] bg-[#fafaf8] text-slate-700 hover:border-[#1e3a5f]/40 hover:bg-white'
                   }`}
                 >
                   <span
-                    className={`text-[11px] font-bold tracking-wider ${
+                    className={`text-[10px] font-bold tracking-wider sm:text-[11px] ${
                       active ? 'text-white/75' : 'text-slate-400'
                     }`}
                   >
                     STEP {tab.num}
                   </span>
-                  <span className="mt-0.5 text-sm font-semibold">{tab.label}</span>
+                  <span className="mt-0.5 whitespace-nowrap text-xs font-semibold sm:whitespace-normal sm:text-sm">
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}
@@ -411,9 +427,9 @@ export function ScenarioWorkbench({
 
       {/* ---------------- TAB 1: 先做保障、红线、法条与案例 ---------------- */}
       {activeTab === 'guide' && (
-        <div className="no-print mt-6 space-y-6">
+        <div className="no-print mt-5 space-y-5 sm:mt-6 sm:space-y-6">
           {/* 遇到之后先做什么做保障（黄金急救行动清单，可打勾存档） */}
-          <section className="rounded-2xl border border-emerald-200/90 bg-emerald-50/55 p-5 shadow-xs">
+          <section className="rounded-2xl border border-emerald-200/90 bg-emerald-50/55 p-4 shadow-xs sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-emerald-900">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-700" />
@@ -562,8 +578,8 @@ export function ScenarioWorkbench({
           <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => setActiveTab('scripts')}
-              className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#162d4b]"
+              onClick={() => switchTab('scripts')}
+              className="w-full rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#162d4b] sm:w-auto"
             >
               下一步：查看现场对峙与施压话术 →
             </button>
@@ -666,8 +682,8 @@ export function ScenarioWorkbench({
           <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => setActiveTab('wizard')}
-              className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#162d4b]"
+              onClick={() => switchTab('wizard')}
+              className="w-full rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#162d4b] sm:w-auto"
             >
               下一步：案情分诊与算清金额 →
             </button>
@@ -770,7 +786,7 @@ export function ScenarioWorkbench({
                                 [q.id]: Math.max(0, Number(e.target.value) || 0),
                               }))
                             }
-                            className="w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-[#1e3a5f] focus:outline-none"
+                            className="w-40 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-semibold text-slate-900 focus:border-[#1e3a5f] focus:outline-none sm:w-44 sm:text-sm"
                           />
                           {q.unit && (
                             <span className="text-sm text-slate-500">
@@ -845,7 +861,7 @@ export function ScenarioWorkbench({
 
             <button
               type="button"
-              onClick={() => setActiveTab('evidence')}
+              onClick={() => switchTab('evidence')}
               className="w-full rounded-xl bg-[#1e3a5f] py-3 text-sm font-semibold text-white hover:bg-[#162d4b]"
             >
               下一步：对照证据自检表 →
@@ -940,8 +956,8 @@ export function ScenarioWorkbench({
           <div className="flex justify-end">
             <button
               type="button"
-              onClick={() => setActiveTab('document')}
-              className="rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#162d4b]"
+              onClick={() => switchTab('document')}
+              className="w-full rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#162d4b] sm:w-auto"
             >
               下一步：一键生成三级规范文书 →
             </button>
@@ -1014,7 +1030,7 @@ export function ScenarioWorkbench({
                               [f.key]: e.target.value,
                             }))
                           }
-                          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1e3a5f] focus:outline-none"
+                          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-sm placeholder:text-slate-400 focus:border-[#1e3a5f] focus:outline-none sm:text-sm"
                         />
                         {f.hint && (
                           <p className="mt-1 text-[11px] text-amber-800">
@@ -1042,12 +1058,12 @@ export function ScenarioWorkbench({
                 </div>
               )}
 
-              {/* 导出操作栏 */}
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              {/* 导出操作栏：手机端整整齐齐通栏大按钮，桌面端横向并排 */}
+              <div className="mt-5 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyPlain}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                 >
                   {copied ? (
                     <>
@@ -1065,7 +1081,7 @@ export function ScenarioWorkbench({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#1e3a5f] bg-white px-4 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1e3a5f] bg-white px-4 py-2.5 text-sm font-semibold text-[#1e3a5f] hover:bg-[#1e3a5f]/5"
                 >
                   <Printer className="h-4 w-4" />
                   A4 规范排版打印 / 存 PDF
@@ -1075,7 +1091,7 @@ export function ScenarioWorkbench({
                   type="button"
                   disabled={exportingDocx}
                   onClick={handleDownloadDocx}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#162d4b] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1e3a5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#162d4b] disabled:opacity-60"
                 >
                   <Download className="h-4 w-4" />
                   {exportingDocx ? '正在生成 Word...' : '导出可编辑 Word (.docx)'}
