@@ -1,0 +1,157 @@
+id: "scenario:insurance:health-medicare-card-loan"
+category: "insurance"
+subCategory: "health"
+title: "「医保卡外借 / 帮父母刷卡买药」导致商业保险拒赔"
+shortTitle: "医保卡外借拒赔"
+summary: "曾好心帮父母、亲戚刷自己医保卡买降压药/降糖药，自己出险理赔时被保司咬定「有购药记录 = 本人患病隐瞒」拒赔时的反向自证破局攻略。"
+searchTags: ["医保卡外借", "帮父母买药", "医保卡代买药", "降压药", "降糖药", "商业险拒赔", "家庭共济"]
+
+statuteOfLimitations:
+  duration: "重疾/寿险 5 年 · 百万医疗险 2 年"
+  note: "依据《保险法》第二十六条，人寿保险时效为 5 年、医疗险为 2 年；核心在于第一时间固定实际用药人病历与本人健康自证证据。"
+
+firstActions:
+  - id: "fa-hmcl-1"
+    window: "被质疑「医保卡有慢性病购药记录」当天"
+    title: "立刻停止盲目承认「是我自己生病吃的」，第一时间调出自己近 2~3 年全部正规健康体检报告！"
+    detail: "去体检中心或公立医院打印你本人的血压、血糖、血脂、肝肾功能等客观指标正常报告，以及近期针对性复查证明你本人根本没得该慢性病。"
+    why: "医保卡外借拒赔翻盘的核心铁律是「刷卡买药 ≠ 本人确诊患病」；你本人的客观正常体检指标就是击碎「既往症」指控的最硬科学证据！"
+  - id: "fa-hmcl-2"
+    window: "整理证据 48 小时内"
+    title: "同步收集「实际用药亲属」的完整病历、确诊证明与同款药长期处方记录"
+    detail: "请父母/家人去医院打印他们的慢性病确诊病历、历次开药清单（证明药品名称、剂量与你医保卡代买记录高度吻合），必要时请实际用药人出具书面情况说明。"
+    why: "「我本人体检一切正常 + 父母常年确诊吃这款药」形成完美双向交叉闭环，司法实践中大量保单凭此证据包成功翻盘获赔！"
+  - id: "fa-hmcl-3"
+    window: "应对理赔调查员谈话时"
+    title: "全程录音，绝不在诱导下签「自认隐瞒既往症」的笔录，要求依法按医学因果关系核定"
+    detail: "即便保司咬住医保卡外借不放，也要冷静主张：本次理赔疾病与当年帮父母买的慢性病药毫无因果关系，要求出具正式书面结论以便后续 12378 或诉讼维权。"
+    why: "理赔调查员最常诱导你签一份措辞模糊的《访谈确认书》坐实恶意欺诈；不乱签字就能保住全部翻盘空间。"
+
+urgentWarnings:
+  - "【绝不要在电话里顺口承认「我忘了告知我有病」！】调查员电话常设语言陷阱，记住核心底线：**购药记录 ≠ 医学确诊**，你可以坦诚说明是替患病亲属代购，但坚决否认本人患有该疾病！"
+  - "【绝不盲目签《无限医疗资料调查授权书》！】保司要求签授权书时，必须亲笔划掉「全国/永久」，改为「仅限本次就诊医院、仅限本次理赔事项、结案失效」四限定！"
+  - "【止损提醒】以后千万别再外借实体医保卡！国家已全面推行合法的「医保家庭共济」，绑定家人共济账户刷卡买药不会记成你本人的病史！"
+
+confrontationScripts:
+  - id: "sc-mc-1"
+    tag: "核心反杀 · 购药记录 ≠ 医学确诊"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「我们查到你医保卡三年前买过降压药/降糖药，说明你投保前就患有高血压/糖尿病却没如实告知，所以拒赔解约！」"
+    sayThis: "第一，在临床医学和司法实践上，「几盒药的刷卡记录」根本不等于我本人被医院确诊患有该疾病！第二，依据《保险法》举证责任原则，贵司主张我本人患病并故意隐瞒，必须拿出我本人的医院确诊病历，而不是仅凭一张药店刷卡流水就一刀切拒赔。我可以提供实际服药亲属的医院诊断病历，以及我本人投保前后的正常体检报告证明我完全健康，请贵司依法重新核赔！"
+    whyItWorks: "直接击碎保司「有买药流水 = 本人有病」的霸王推论，把举证责任压回保险公司，同时亮明你手握「亲属病历 + 本人正常体检」的硬核反向证据链。"
+  - id: "sc-mc-2"
+    tag: "核查问卷 · 有限告知漏洞反击"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「不管药是谁吃的，只要你医保卡上有记录没告诉我们，就算违反如实告知义务！」"
+    sayThis: "请贵司调出当初投保时我确认的原始《健康告知问卷》给我核对！我国《保险法》第十六条实行有限询问告知——当初问卷里压根没有问过「是否存在医保卡外借或代买药」，问的是「被保险人本人是否确诊或患有某疾病」。我本人根本没有患过这个病，何来未如实告知？请 3 日内出具盖公章的书面《拒赔通知书》。"
+    whyItWorks: "大量老保单的健康告知问卷里根本没问过「医保卡外借」这一条，紧扣第 16 条「未询问不告知」原则极具杀伤力。"
+  - id: "sc-mc-3"
+    tag: "防坑对峙 · 拒签无限调查授权书"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「为了核实是不是你本人吃的药，麻烦把这份《全国医疗资料调查授权书》签一下，不签没法理赔。」"
+    sayThis: "我配合核查本次出险的真实医疗情况，但我拒绝签署「永久有效、全国所有医院/医保」的空白无限授权书！我可以签署限定授权——仅限调查本次就诊的 XX 医院、仅限核实本次理赔相关疾病、有效期至本次理赔结案为止；另外亲属病历和我本人体检报告我可以主动提供给贵司核验。"
+    whyItWorks: "防止外包调查员拿着无限授权书去大海捞针翻出你十年前其他无关小诊所记录，借题发挥二次拒赔。"
+
+lawRefs:
+  - "law:ins:16"
+  - "law:ins:23"
+  - "law:ins:30"
+  - "law:ins:26"
+
+caseRefs:
+  - "case:insurance:medicare-card-loan"
+
+questions:
+  - id: "loanType"
+    label: "1. 当初医保卡外借给亲属具体刷的是哪一类消费？"
+    type: "single_choice"
+    defaultValue: "chronic_drugs"
+    options:
+      - value: "minor_otc"
+        label: "普通感冒药、消炎药、创可贴、维生素等小毛病常规药（非慢性病）"
+      - value: "chronic_drugs"
+        label: "给父母/亲戚代买过降压药、降糖药、降脂药等慢性病处方药"
+      - value: "hospitalization"
+        label: "用自己医保卡给别人办过住院、手术或大型 CT/核磁检查（高风险冒名就医）"
+  - id: "hasNormalCheckup"
+    label: "2. 你手头是否能拿出「投保前后本人对应指标完全正常」的体检报告，以及实际用药亲属的真实确诊病历？"
+    type: "boolean"
+    defaultValue: true
+  - id: "policyOverTwoYears"
+    label: "3. 这份保单成立生效至今是否已经超过 2 年？"
+    type: "boolean"
+    defaultValue: false
+  - id: "claimAmount"
+    label: "4. 本次争议涉及的理赔保额 / 医疗费大约是多少？（元）"
+    type: "number"
+    defaultValue: 150000
+    min: 500
+    max: 50000000
+    unit: "元"
+
+outcomes:
+  - id: "out-mc-minor"
+    when: "loanType == 'minor_otc'"
+    severity: "high"
+    title: "胜算很大！常规感冒/非处方药不影响核保结论，保司无权借此拒赔"
+    description: "普通感冒药、维生素等压根不涉及健康告知里的既往重疾或慢性病，既不影响保险人承保决定，更与本次出险毫无因果关系！坚决要求保司复核，否则先找总公司 95xxx 拿投诉流水号再升级 12378。"
+    lawRefs: ["law:ins:16", "law:ins:23"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-mc-chronic-proof"
+    when: "loanType == 'chronic_drugs' && hasNormalCheckup == true"
+    severity: "high"
+    title: "破局关键已备齐！提交「反向自证证据包」推翻「买药=患病」推论"
+    description: "立刻整理提交：①实际用药亲属的医院长期诊断病历与书面说明；②你本人投保前后的历年正常体检报告（证明血压/血糖等指标完全正常）；③若买药当日你在异地上班/出差，一并附上考勤或机票定位！司法实践中拥有完整反向自证链条的胜诉率显著提升。"
+    lawRefs: ["law:ins:16", "law:ins:30"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-mc-chronic-noproof"
+    when: "loanType == 'chronic_drugs' && hasNormalCheckup == false"
+    severity: "medium"
+    title: "当务之急：立即补齐「本人健康自证」+ 核查原健康告知问卷是否问过医保卡外借"
+    description: "切勿空口辩解！马上去做一次全面体检（留存血压/糖化血红蛋白等正常指标）并让实际吃药的亲属去医院调出既往确诊病历，同时要求保司出示原始《健康告知问卷》核查是否真的问过「医保卡外借」。"
+    lawRefs: ["law:ins:16"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-mc-hospital"
+    when: "loanType == 'hospitalization'"
+    severity: "high"
+    title: "高风险预警：冒名住院/大检查涉及医保合规风险，务必谨慎核实并咨询专业律师"
+    description: "用本人医保卡供他人住院/手术在实务中举证自证难度极高，且可能触发医保基金监管风险。切勿伪造任何材料，建议先调齐全部就诊影像、亲属病历与本人体检记录，咨询专业保险律师评估沟通与调解策略。"
+    lawRefs: ["law:ins:16", "law:ins:23"]
+    calculatorId: "insurance-claim"
+
+evidences:
+  - id: "ev-mc-relative"
+    name: "实际用药亲属的医院确诊病历、长期处方记录及情况说明"
+    purpose: "证明该慢性病药物的实际使用者是患病亲属，而非被保险人本人"
+    level: "required"
+    howToCollect: "请父母/亲属到就诊医院打印带章的既往诊断病历，并手写签署客观情况说明。"
+  - id: "ev-mc-checkup"
+    name: "被保险人（你）投保前后的历年体检报告（显示对应指标正常）"
+    purpose: "从医学指标上直接证明你本人并未患有该慢性病，推翻保司推论"
+    level: "required"
+    howToCollect: "调取公司历年年度体检报告 PDF 或医院常规体检单（血压、空腹血糖、血脂等正常记录）。"
+  - id: "ev-mc-alibi"
+    name: "刷卡买药当日的异地出差/上班打卡记录或支付回单（如有）"
+    purpose: "证明刷卡时本人不在现场，系亲属拿卡或代刷行为"
+    level: "recommended"
+    howToCollect: "对照书面拒赔通知书上列出的具体购药日期与药店名称，核查自己当日的钉钉打卡、差旅票据或消费定位。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "提交「反向自证证据包」+《理赔复核申请函》（先拿总公司 95xxx 投诉流水号）"
+    description: "附上亲属病历与本人正常体检报告申请总公司高级核赔部门复核；同时拨打总公司官方 95xxx 客服正式投诉并记下「投诉工单流水号」（12378 前置必备！）。"
+    templateIds: ["tpl:insurance:reconsider-letter"]
+  - step: 2
+    level: "complaint"
+    title: "报出总公司投诉流水号，向 12378 实名投诉保司「仅凭购药流水盲目拒赔」"
+    description: "向 12378 清晰陈述已提交完整反向自证材料但保司仍未履行举证责任、拒绝依法核赔，请求监管督办复核。"
+    templateIds: ["tpl:insurance:12378-complaint"]
+  - step: 3
+    level: "legal"
+    title: "大额保单复核未果：携完整自证证据链提起保险合同诉讼"
+    description: "如涉及几十万重疾/医疗赔付且反向自证链条扎实，可通过法院诉讼要求保司承担举证不能的败诉后果。"
+    templateIds: ["tpl:insurance:lawsuit-draft"]

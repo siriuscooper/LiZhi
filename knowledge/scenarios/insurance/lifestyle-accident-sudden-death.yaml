@@ -1,0 +1,141 @@
+id: "scenario:insurance:lifestyle-accident-sudden-death"
+category: "insurance"
+subCategory: "lifestyle"
+title: "综合意外险「猝死」拒赔争议（疾病认定 / 24小时时限卡点）"
+shortTitle: "意外险猝死拒赔"
+summary: "家人突发急性病离世申请意外险理赔，遭遇保险公司以「猝死属疾病非意外」或死卡「发病后 24/48 小时内身故」拒赔时的法律核查与抗辩路径。"
+searchTags: ["意外险猝死", "猝死拒赔", "综合意外险", "24小时内身故", "非疾病的", "免责条款"]
+
+statuteOfLimitations:
+  duration: "2 年"
+  note: "依据《保险法》第二十六条，意外伤害保险请求给付保险金的诉讼时效为二年，自知道保险事故发生之日起计算。"
+
+firstActions:
+  - id: "fa-asd-1"
+    window: "突发抢救与开具死亡证明时"
+    title: "第一时间妥善保存全部「120 出车记录、急诊抢救病历、死亡医学证明与法医/临床死因结论」"
+    detail: "仔细核对医院死亡证明上的死因表述（如系「原因不明猝死」还是明确「冠心病等既往病史」、发病至身故具体小时数），全套复印盖医院病案章留底。"
+    why: "意外险猝死拒赔 90% 卡在「死因究竟是自身疾病还是外因诱发」以及「是否在条款 24/48 小时内身故」，第一手急诊记录最关键！"
+  - id: "fa-asd-2"
+    window: "报案理赔前"
+    title: "翻出保单完整条款，重点核对「是否含猝死专项扩展保障」及「投保页面是否显著提示猝死免责」"
+    detail: "登录投保 App 截屏当年投保勾选流程和完整合同 PDF，核对保险公司究竟有没有对「猝死不属意外 / 24 小时限制」做到加黑加粗及弹窗明确说明。"
+    why: "依据《保险法》第 17 条，免责条款未履行明确说明义务的一律不生效；不少互联网意外险把猝死免责藏在十几页条款角落里，极易在法庭被击穿！"
+  - id: "fa-asd-3"
+    window: "遭遇理赔员口头拒赔时"
+    title: "家属稳住情绪绝不轻信「一分不赔/通融给几千结案」，坚持索要正式书面《拒赔通知书》"
+    detail: "同时一并核查逝者是否在职、工作岗位上突发疾病 48 小时内抢救无效死亡（如是，立刻同步启动人社局「视同工伤」申报，两份保障完全不冲突！）。"
+    why: "商业意外险和工伤保险可以叠加赔付！先拿书面拒赔书再决定 12378 投诉或委托专业律师诉讼，避免在极度悲痛时被低价打发。"
+
+urgentWarnings:
+  - "【第一步先看保单有没有「附加猝死责任」！】传统意外险依法只保「外来的、突发的、非本意的、非疾病的」事件，纯疾病猝死本身不属传统意外；但如果保单里明明含「突发急性病身故（猝死）保障」却死卡 24 小时抢救时间拒赔，反击胜算极大！"
+  - "【紧盯医院抢救时间与死亡证明措辞！】千万别随意在原因不明时签字认同非外因结论；若确系跌倒、溺水、中暑、触电、一氧化碳中毒等外因诱发，务必固定现场与急诊抢救记录！"
+  - "【必核查《保险法》第 17 条明确说明义务】即使保单条款里把「猝死」或「超 24 小时身故」列为免责，只要投保时保险公司没做足以引起注意的提示并明确说明，该免责条款依法不生效！"
+
+confrontationScripts:
+  - id: "sc-sd-1"
+    tag: "反击「超 24 小时抢救」苛刻免责"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「虽然保单含猝死责任，但条款写明须在发病 24 小时内身故，医院抢救撑到第 30 小时才走，所以按条款拒赔。」"
+    sayThis: "家属拼尽全力在 ICU 抢救延续生命，贵司反而拿「超过 24 小时」拒赔，这完全违背公序良俗和救死扶伤常理！请贵司拿出当初投保时，你们就这条「24 小时限制免责条款」作出加粗提示并明确说明的铁证——依据《保险法》第十七条，未明确说明的免责/限制条款依法不生效！请 3 日内出具盖章书面《拒赔通知书》，我们准备走 12378 投诉与法院诉讼。"
+    whyItWorks: "司法实践中大量法院对「靠 ICU 维持超过 24 小时即拒赔猝死」持强烈否定态度，直接点出第 17 条明确说明举证责任，能极大震慑理赔核定部门。"
+  - id: "sc-sd-2"
+    tag: "反击「强行扯成自身疾病」"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「死者有高血压/基础病史，所以这次摔倒/中暑身故不算纯意外，我们拒赔。」"
+    sayThis: "请仔细核对 120 急救记录和急诊病历，本次事故存在明确的摔倒外伤/高温中暑/溺水等外来突发诱因！在存在外来意外诱因的情况下，贵司不能仅凭死者生前有常见慢性基础病就全盘拒赔。请严格依据《保险法》第三十条不利解释原则重新复核，或出具盖章书面拒赔通知书说明全部医学依据。"
+    whyItWorks: "阻止保司用「只要有基础病就一刀切拒赔」的霸王逻辑，逼对方就「近因原则」拿出严谨书面答复。"
+  - id: "sc-sd-3"
+    tag: "绝不口头放弃 · 锁死书面依据"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「这种情况我们以前都没赔过，你们就算申诉也没用的。」"
+    sayThis: "赔不赔不是口头说了算，要看法律和证据。依据《保险法》第二十三条，如果贵司决定拒赔，请务必在 3 日内出具加盖公章的书面《拒赔通知书》并写明具体条款依据，后续由监管部门和法院来依法评判。"
+    whyItWorks: "克制坚定地把主动权拉回法定程序，避免情绪化争执中被对方套出不利口供。"
+
+lawRefs:
+  - "law:ins:17"
+  - "law:ins:30"
+  - "law:ins:23"
+  - "law:ins:26"
+
+caseRefs:
+  - "case:insurance:sudden-death-exemption"
+
+questions:
+  - id: "hasSuddenDeathRider"
+    label: "1. 核对电子保单保障项目：这份意外险是否包含「猝死 / 突发急性病身故」责任？"
+    type: "single_choice"
+    defaultValue: "has_rider_time_limit"
+    options:
+      - value: "has_rider_time_limit"
+        label: "包含猝死保障，但保司死卡「必须在发病后 24/48 小时内身故」或字眼挑刺拒赔"
+      - value: "no_rider_unexplained"
+        label: "不包含猝死附加险，但投保时宣传模糊、且未对「猝死免责」作明确提示说明"
+      - value: "external_trigger"
+        label: "存在明确外来诱因（如摔倒撞击、触电、溺水、高温作业中暑等），保司硬扯成自身疾病拒赔"
+  - id: "claimAmount"
+    label: "2. 保单约定的意外身故 / 猝死保障保额是多少？（元）"
+    type: "number"
+    defaultValue: 300000
+    min: 1000
+    max: 50000000
+    unit: "元"
+
+outcomes:
+  - id: "out-sd-rider"
+    when: "hasSuddenDeathRider == 'has_rider_time_limit'"
+    severity: "high"
+    title: "强力抗辩：死卡「24小时身故」违背救死扶伤常理！援引第 17 条 + 第 30 条反击"
+    description: "如果家属积极送医使用呼吸机/ICU 抢救导致超过 24 小时后身故，保险公司以此拒赔在司法实务中常被认定为苛刻免责限制——若投保时未明确说明该时间限制，依据《保险法》第 17 条该限制条款不生效，且依据第 30 条应作有利于受益人的解释！"
+    lawRefs: ["law:ins:17", "law:ins:30"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-sd-unexplained"
+    when: "hasSuddenDeathRider == 'no_rider_unexplained'"
+    severity: "medium"
+    title: "重点审查投保页面宣传与免责提示义务（并同步排查单位团体险/社保工亡）"
+    description: "实务中无猝死附加责任的纯意外险维权难度相对较高，重点审查投保时是否对「猝死免责」尽到《保险法》第 17 条明确说明义务，以及宣传页是否存在误导。同时千万别漏掉：若在工作时间和工作岗位突发疾病 48 小时内经抢救无效死亡，依法属「视同工伤（工亡）」可主张近百万工亡补助！"
+    lawRefs: ["law:ins:17", "law:ins:23"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-sd-external"
+    when: "hasSuddenDeathRider == 'external_trigger'"
+    severity: "high"
+    title: "锁定外来诱因因果链！保司不能仅凭死者有基础病就全盘拒赔"
+    description: "只要外伤、坠落、触电、溺水等外来意外因素是导致身故的近因或主要诱因，保险公司无权以存在高血压等基础病为由全额拒赔。立刻固定 120 出车记录、急诊抢救病历与警方现场记录。"
+    lawRefs: ["law:ins:30", "law:ins:23"]
+    calculatorId: "insurance-claim"
+
+evidences:
+  - id: "ev-sd-policy"
+    name: "电子保单全文、保障责任表及投保确认流程截图"
+    purpose: "确认是否含猝死责任，并审查免责条款是否履行加粗提示与明确说明义务"
+    level: "required"
+    howToCollect: "保存完整保单条款 PDF 及投保平台的商品宣传详情页截图。"
+  - id: "ev-sd-medical"
+    name: "120 急救记录、急诊/ICU 抢救病历及居民死亡医学证明书"
+    purpose: "还原发病时间、抢救过程与真实死因（外因或突发急性病）"
+    level: "required"
+    howToCollect: "完整调取急诊初诊记录、ICU 抢救记录及死亡证明，核对发病起算时间是否准确。"
+  - id: "ev-sd-denial"
+    name: "保险公司加盖公章的书面《拒赔通知书》"
+    purpose: "固定拒赔所援引的具体免责条款编号，便于针对性反驳其效力"
+    level: "required"
+    howToCollect: "拒绝口头告知，要求依《保险法》第 23 条在 3 日内出具书面盖章件。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "发书面《理赔复核异议函》（直指免责未明确说明与不利解释）"
+    description: "要求保司提供已就猝死免责或 24 小时限制条款履行「明确说明义务」的证据，否则依法该限制不生效。"
+    templateIds: ["tpl:insurance:reconsider-letter"]
+  - step: 2
+    level: "complaint"
+    title: "向 12378 金融监管投诉核查投保提示义务履行情况"
+    description: "请求监管核查投保流程中是否存在对免责条款提示不足或违规拖延理赔情形。"
+    templateIds: ["tpl:insurance:12378-complaint"]
+  - step: 3
+    level: "legal"
+    title: "提起保险合同纠纷诉讼（涉及大额身故保额建议专业律师介入）"
+    description: "身故保额通常高达数十万元，涉及医学近因鉴定与格式条款效力抗辩，建议整理完证据后同步咨询专业保险律师起诉。"
+    templateIds: ["tpl:insurance:lawsuit-draft"]

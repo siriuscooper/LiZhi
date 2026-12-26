@@ -1,0 +1,179 @@
+id: "scenario:labor:illegal-dismissal"
+category: "labor"
+subCategory: "dismissal"
+title: "被公司辞退 / 裁员 / 口头开除"
+shortTitle: "违法辞退与裁员"
+summary: "遇到突然被通知离职、口头赶人、被逼签自愿离职、或以调岗降薪变相逼走时的法律武器与精算方案。"
+searchTags: ["违法辞退", "口头开除", "裁员", "N+1", "2N", "自愿离职", "逼走"]
+
+statuteOfLimitations:
+  duration: "1 年"
+  note: "劳动争议申请仲裁的时效期间为一年，从知道或应当知道权利被侵害（如被辞退之日）起计算。"
+
+firstActions:
+  - id: "fa-id-1"
+    window: "谈话前 1 分钟"
+    title: "进会议室前悄悄开启手机录音，桌上任何纸一概「先拿回去看、绝不当场签字」"
+    detail: "只要 HR 或领导找你单独谈「优化/架构调整/离职」，进门前先开好手机录音放在口袋或桌面；递过来的《离职申请》《协商解除协议》可以拍照，但绝不当场落笔。"
+    why: "口头辞退最怕事后公司反咬你「自己主动走人」；录音一旦固定对方让你走人的原话，2N 违法解除就有了最硬的底牌。"
+  - id: "fa-id-2"
+    window: "当天踢群/封号前"
+    title: "立刻备份内部 OA 考勤、工资条、绩效记录与劳动合同到私人手机"
+    detail: "趁企业微信/钉钉/邮箱账号还没被 IT 突然禁用，第一时间拍照或录屏保存近 12 个月考勤打卡、审批记录、薪资明细、工作汇报与组织架构。"
+    why: "公司发完口头辞退往往 10 分钟内注销系统权限，内部证据一灭失，后续算 N/2N 基数和加班费会非常被动。"
+  - id: "fa-id-3"
+    window: "未拿书面解除通知前"
+    title: "继续按时到岗打卡留痕；若被收电脑/禁门禁，当场拍带时间水印的视频并微信书面确认"
+    detail: "没拿到盖公章的《解除劳动合同通知书》前，绝不赌气回家不去上班！被保安拦门或被踢工作群时，当场拍视频并给直属领导和 HR 发文字确认：「我已正常到岗，请问是否正式辞退我？」"
+    why: "这是防止公司事后以「连续旷工 3 天严重违纪」合法零赔偿开除你的最关键护身符！"
+
+urgentWarnings:
+  - "绝对不要签署任何写有「个人原因离职」「主动辞职」「协商一致放弃一切诉求」的文件！"
+  - "口头辞退在法律上极易被反咬成「旷工」：在拿到盖公章的书面解除通知书之前，照常按时打卡上班，并立即对谈话录音或微信/邮件书面确认。"
+  - "被移出工作群、收回电脑前，立刻用手机录屏保存工作群列表、个人企微/钉钉信息、考勤记录与历史工资条。"
+
+confrontationScripts:
+  - id: "sc-ld-1"
+    tag: "会议室对峙 · 拒签「自愿离职」并反向套话录音"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「公司架构调整，你今天把这份《个人原因离职申请书》签了吧，签完好聚好散，不然背调和离职证明不好看。」"
+    sayThis: "X经理/HR，我想先确认清楚：我本人没有提出离职，刚才您是代表公司通知我解除劳动关系，对吗？如果公司决定辞退我，请公司依法出具盖公章的书面《解除劳动合同通知书》，并按《劳动合同法》第四十七条、第八十七条把赔偿金谈清楚。不是我个人原因离职，这份《自愿离职书》我肯定不能签；另外依据《劳动合同法》第五十条，出具如实离职证明是公司的法定义务，不能拿这个做交换条件。"
+    whyItWorks: "这一段话同时干了 3 件事：①录音锁定「是公司主动辞退我」铁证；②果断拒绝卖身契；③直接堵死 HR 拿「不给开离职证明/威胁背调」吓唬人的嘴！"
+  - id: "sc-ld-2"
+    tag: "反杀「口头让你明天别来了」（防被反咬旷工！）"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "（老板/主管当面发火喊：「你明天不用来上班了！」但死活不肯给书面辞退通知）"
+    sayThis: "X总/HR 您好，刚刚您口头通知我明天不用来上班了。为避免后续产生误解，我通过微信/邮件书面跟您确认一下：请问这是公司正式决定单方解除与我的劳动合同吗？在收到公司盖公章的书面《解除劳动合同通知书》之前，我明天仍会按公司考勤制度正常到岗履职，请问明天的工作安排是什么？"
+    whyItWorks: "直接破解职场第一大阴招「口头辞退 + 3 天后按旷工开除」！对方如果回复「是的不用来了」就坐实 2N 违法辞退；如果对方装死不回，你第二天照常到岗打卡拍水印照，绝不留旷工把柄。"
+  - id: "sc-ld-3"
+    tag: "谈判施压 · 算清 2N 筹码逼出 N+1 和解"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「公司账上没钱，最多给你半个月补偿，不接受你就去告吧，仲裁拖你一年！」"
+    sayThis: "我知道仲裁需要走流程，但劳动仲裁对劳动者是全程免费的，而且我已经把近 12 个月工资流水、考勤、谈话录音（以及未签合同/欠缴社保记录）全部整理好了。按《劳动合同法》第八十七条违法解除我要主张的是 2N（约 XX 元），如果公司愿意这周内和平协商支付合法的 N+1 并如期结清工资，我可以配合体面交接；不然我们只能仲裁委见，顺便同步向劳动监察和税务部门核查用工合规情况。"
+    whyItWorks: "冷静亮出你已经「证据齐全 + 懂 2N 算法 + 知道仲裁免费」，让老板算清「硬杠下去赔 2N 还招来监察核查」的账，往往能当场把赔偿谈上去。"
+
+lawRefs:
+  - "law:lcl:87"
+  - "law:lcl:47"
+  - "law:lcl:40"
+  - "law:lcl:46"
+  - "law:lcl:82"
+
+caseRefs:
+  - "case:labor:oral-dismissal-2n"
+
+questions:
+  - id: "dismissalType"
+    label: "1. 公司是用哪种方式或理由让你离开的？"
+    type: "single_choice"
+    defaultValue: "oral_no_reason"
+    options:
+      - value: "oral_no_reason"
+        label: "无正当理由直接开除 / 口头通知明天别来 / 试用期随便辞退"
+      - value: "forced_resign"
+        label: "没直接开除，但通过恶意调岗降薪、踢出工作群、不安排工作逼我走"
+      - value: "layoff_negotiate"
+        label: "公司因业务调整裁员或协商解除，但给的补偿不够（或不提前30天通知）"
+  - id: "advanceNotice"
+    label: "2. 公司是否提前 30 天发了书面辞退通知？"
+    type: "boolean"
+    defaultValue: false
+    showIf: "dismissalType == 'layoff_negotiate'"
+  - id: "hasWrittenContract"
+    label: "3. 入职满 1 个月后，公司和你签了书面劳动合同吗？"
+    type: "boolean"
+    defaultValue: true
+  - id: "monthsWorked"
+    label: "4. 你在这家公司一共工作了几个月？（例如干了 1 年 8 个月填 20）"
+    type: "number"
+    defaultValue: 18
+    min: 1
+    max: 360
+    unit: "个月"
+  - id: "monthlySalary"
+    label: "5. 离职前 12 个月的税前平均月工资（含奖金、补贴，不足 12 个月按实际平均）"
+    type: "number"
+    defaultValue: 10000
+    min: 500
+    max: 500000
+    unit: "元/月"
+
+outcomes:
+  - id: "out-2n"
+    when: "dismissalType == 'oral_no_reason'"
+    severity: "high"
+    title: "大概率构成「违法解除」，你有权主张 2N 赔偿金"
+    description: "公司拿不出法定过失证据就口头辞退或直接开除，属于违法解除劳动合同，依法应按经济补偿标准的二倍（2N）支付赔偿金。"
+    lawRefs: ["law:lcl:87", "law:lcl:47"]
+    calculatorId: "labor-2n"
+
+  - id: "out-forced"
+    when: "dismissalType == 'forced_resign'"
+    severity: "high"
+    title: "切勿主动提离职！先固证「未提供劳动条件」，视情况主张 N 或 2N"
+    description: "公司移出工作群、收回办公电脑或擅自大幅降薪，属于单方变更合同或未按约定提供劳动条件。发书面异议并保留证据，必要时通过 EMS 寄送《被迫解除通知书》主张 N，若对方直接阻拦入场则可主张 2N。"
+    lawRefs: ["law:lcl:38", "law:lcl:46", "law:lcl:87"]
+    calculatorId: "labor-n"
+
+  - id: "out-n-plus-1"
+    when: "dismissalType == 'layoff_negotiate' && advanceNotice == false"
+    severity: "medium"
+    title: "公司合法裁员/无过失辞退未提前 30 天通知，应至少支付 N+1"
+    description: "即使属于法定无过失性辞退，未提前 30 日书面通知的，须额外支付 1 个月工资（代通知金）+ 经济补偿 N。若公司根本不符合法定裁员条件，你甚至可主张 2N。"
+    lawRefs: ["law:lcl:40", "law:lcl:46", "law:lcl:47"]
+    calculatorId: "labor-n-plus-1"
+
+  - id: "out-n"
+    when: "dismissalType == 'layoff_negotiate' && advanceNotice == true"
+    severity: "medium"
+    title: "公司提出协商解除或合法裁员，依法应至少支付经济补偿 N"
+    description: "只要不是你本人主动辞职，公司提出协商解除或合法裁员均应按工作年限支付经济补偿 N（不满半年按 0.5 个月，满半年不满一年按 1 年算）。"
+    lawRefs: ["law:lcl:46", "law:lcl:47"]
+    calculatorId: "labor-n"
+
+  - id: "out-double-wage"
+    when: "hasWrittenContract == false && monthsWorked >= 2"
+    severity: "high"
+    title: "叠加武器：未签书面劳动合同，可额外主张双倍工资差额！"
+    description: "入职超过 1 个月未签书面劳动合同，从第 2 个月起可额外主张每月 1 倍的二倍工资差额（最长计算 11 个月，注意部分地区逐月起算 1 年仲裁时效）。"
+    lawRefs: ["law:lcl:82"]
+    calculatorId: "labor-double-wage"
+
+evidences:
+  - id: "ev-labor-relation"
+    name: "劳动关系证明（劳动合同、工牌、Offer、钉钉/企微主页录屏）"
+    purpose: "证明申请人与被申请人之间存在合法劳动关系及入职时间"
+    level: "required"
+    howToCollect: "若未签书面合同，立即录屏保存钉钉/企微组织架构、工牌照片、入职邮件及工作沟通记录。"
+  - id: "ev-salary-flow"
+    name: "近 12 个月银行工资流水与社保/个税缴纳记录"
+    purpose: "证明离职前 12 个月税前平均月工资基数及在职年限"
+    level: "required"
+    howToCollect: "在手机银行 App 导出带电子红章的工资流水 PDF；在「个人所得税」App 截图收入纳税明细。"
+  - id: "ev-dismissal-proof"
+    name: "公司辞退证据（盖章解除通知书 / HR 谈话录音 / 微信聊天记录）"
+    purpose: "证明系被申请人单方解除劳动合同，而非劳动者主动辞职"
+    level: "required"
+    howToCollect: "录音时自然带出对方姓名/职务与核心意思，例如：「X经理，你的意思是公司决定让我周五离职、不给赔偿，对吗？」切勿剪辑原始录音文件。"
+  - id: "ev-attendance"
+    name: "考勤打卡记录及被移出工作群/收回权限截图"
+    purpose: "证明正常出勤无旷工违纪，且被申请人单方剥夺劳动条件"
+    level: "recommended"
+    howToCollect: "每天到岗若无法打卡，拍带时间水印的工位照片，并微信文字向直属上级报备「我今日已正常到岗，请问是否继续安排工作」。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "冷静固证 + 书面理性谈判（先礼后兵）"
+    description: "在证据齐全后，发一份不带情绪、引用法条、算清明细的书面沟通函给 HR 或老板。很多理亏的小公司看到你懂法且证据扎实，在这一步就会让步协商。"
+    templateIds: ["tpl:labor:dismissal-negotiate"]
+  - step: 2
+    level: "complaint"
+    title: "向劳动监察投诉 / 12333 线索反映"
+    description: "若存在欠薪、未缴社保或拒不开具离职证明，可同步通过 12333 或微信「国务院客户端-欠薪线索反映」向劳动监察大队投诉施压。"
+    templateIds: ["tpl:labor:12333-complaint"]
+  - step: 3
+    level: "legal"
+    title: "申请劳动争议仲裁（全程免费，不收诉讼费）"
+    description: "谈判破裂后直接向公司注册地或实际工作地的「劳动人事争议仲裁委员会」递交仲裁申请书和证据清单，仲裁阶段完全免费。"
+    templateIds: ["tpl:labor:arbitration-app"]

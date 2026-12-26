@@ -1,0 +1,141 @@
+id: "scenario:insurance:lifestyle-pet-insurance"
+category: "insurance"
+subCategory: "lifestyle"
+title: "宠物医疗险「定点医院悄悄移出 / 常见病免责 / 审核拖延缩水」"
+shortTitle: "宠物医疗险拒赔维权"
+summary: "花几百上千买宠物医保，猫狗真生病去治时却发现合作定点医院单方缩水、常见病被藏进免责条款、理赔审核无限拖延时的实用反制方案。"
+searchTags: ["宠物险", "宠物医疗险", "宠物医保", "定点医院", "猫狗保险拒赔", "宠物报销难"]
+
+statuteOfLimitations:
+  duration: "2 年"
+  note: "依据《保险法》第二十六条，宠物医疗险属于财产保险范畴，请求赔付保险金的诉讼时效为二年。"
+
+firstActions:
+  - id: "fa-lpi-1"
+    window: "带毛孩子去医院看病前 5 分钟"
+    title: "先打开保单 App 截图留存「当前定点医院名单」与「保单保障条款」，防保司悄悄踢出名单！"
+    detail: "哪怕以前去过这家定点宠物医院，出发前务必打开保单里的定点医院查询页，搜出该院名称并带系统日期截图保存！"
+    why: "宠物险最常见的暗坑就是「投保时在名单里、你看完病报销时它悄悄把医院移出定点名单了」，就诊前截一张带时间图直接让对方无话可说！"
+  - id: "fa-lpi-2"
+    window: "宠物医院缴费结算时"
+    title: "务必让医院开齐「三件套」：带医院公章的完整病历、逐项明细收费清单、正规机打发票（含宠物名）"
+    detail: "现场拍清化验单、X 光/B 超报告以及医生诊断病名（核对病名别写成含糊的「常规检查」），并给毛孩子在医院拍一张带就诊环境的照片留证。"
+    why: "宠物险极爱以「病历不规范、没写宠物名字、收据无效、属于体检而非治病」拒赔，现场把正规三件套开齐可避开 80% 拒赔坑！"
+  - id: "fa-lpi-3"
+    window: "遭遇理赔缩水/无理拒赔时"
+    title: "核对投保时的「加黑免责提示」并先找承保保司 95xxx 投诉留工单，再直接上 12378"
+    detail: "别只在第三方平台（如某宝/某付宝客服）跟机器人绕圈！看保单首页的**真实承保保险公司**，直接打它总客服投诉并升级 12378！"
+    why: "宠物险背后大多是大牌持牌财险公司，虽然单笔赔款才几百几千，但只要进 12378 监管工单，保司为了考核指标往往迅速妥协赔付！"
+
+urgentWarnings:
+  - "【就医前立刻截图保单内的「定点宠物医院名单」！】社交媒体上大量养宠人踩坑：投保时明明在名单里的医院，生病去治完申请报销时却被悄悄移出名单！提前截图带日期的定点医院页面是核心铁证！"
+  - "【看病时让宠物医院开具规范明细发票 + 完整病历 + 芯片/鼻纹核验照】很多宠物险靠「缺少化验单明细」「无法证明是同一只猫狗」来卡理赔，离院前一次性让医生盖章出全套资料！"
+  - "【保司单方缩小定点医院范围或拿小字常见病免责拒赔？】直接亮出《保险法》第 17 条（免责未明确说明无效）+《消法》第 26 条（不公平格式条款无效）！"
+
+confrontationScripts:
+  - id: "sc-pet-1"
+    tag: "反杀「定点医院悄悄被移出名单」"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "「您就诊的这家宠物医院目前已经不在我们最新的合作定点名单里了，所以无法按正常比例报销。」"
+    sayThis: "我保留了我投保当天的定点医院名单截图，这家医院白纸黑字就在你们承诺的合作名单里！保险期间内，贵司从未通过短信或弹窗显著通知过我变更定点医院，单方悄悄缩减合作名单来降低赔付比例明显违反《消费者权益保护法》第二十六条与诚实信用原则。请 48 小时内按投保时承诺的比例重新核赔，否则我直接将对比截图提交黑猫投诉与 12378 举报！"
+    whyItWorks: "互联网宠物险极度依赖社交媒体口碑与 12378 考核，拿出「投保时名单截图 + 未提前通知」的硬证据，客服往往很快就会转专员按原比例通融理赔。"
+  - id: "sc-pet-2"
+    tag: "反杀「宣传大病小病都保，理赔搬出小字免责」"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「条款附表第 XX 条免责清单里写了这项常见病/检查费不在保障范围内。」"
+    sayThis: "你们投保宣传页用大字写着「猫狗生病住院都能报」，却把高频常见病和必要基础检查藏在折叠小字里，投保时根本没有弹窗加粗提示并明确说明！依据《保险法》第十七条，未履行明确说明义务的免责条款依法不产生效力。请出具盖章书面拒赔说明及逐项扣减依据，我同步走黑猫和 12378 维权。"
+    whyItWorks: "精准戳中互联网碎片险「重营销大字、藏免责小字」的合规痛点。"
+  - id: "sc-pet-3"
+    tag: "催审 · 破「审核中无限拖延」"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "「目前案件量较大，理赔专员正在加急审核中，请您继续耐心等待。」"
+    sayThis: "我提交完整宠物医院盖章病历和发票已经超过 XX 天了。依据《保险法》第二十三条，保险人应当及时核定，最迟不超过 30 日，核定后 10 日内必须打款。请今天给我明确的核定截止日期，超期我将直接向 12378 投诉违规拖延理赔！"
+    whyItWorks: "宠物险虽是小额险种但同样受《保险法》第 23 条管辖，直接祭出 12378 能让积压工单立刻被优先加急处理。"
+
+lawRefs:
+  - "law:ins:17"
+  - "law:ins:23"
+  - "law:ins:30"
+  - "law:cpl:26"
+
+caseRefs:
+  - "case:insurance:pet-hospital-change"
+
+questions:
+  - id: "petDisputeMode"
+    label: "1. 你在宠物险报销中遇到了哪种刁难？"
+    type: "single_choice"
+    defaultValue: "hospital_removed"
+    options:
+      - value: "hospital_removed"
+        label: "就诊医院被单方移出「定点医院名单」，导致降比例赔付或拒赔"
+      - value: "common_disease_excluded"
+        label: "猫狗常见病/检查费被隐藏在密密麻麻的「除外责任/免责清单」里直接拒赔"
+      - value: "slow_or_cut"
+        label: "理赔审核超过 30 天无限拖延，或无明确依据大幅扣减报销金额"
+  - id: "claimAmount"
+    label: "2. 本次争议涉及的宠物医疗报销金额大约是多少？（元）"
+    type: "number"
+    defaultValue: 2500
+    min: 50
+    max: 100000
+    unit: "元"
+
+outcomes:
+  - id: "out-pet-hospital"
+    when: "petDisputeMode == 'hospital_removed'"
+    severity: "high"
+    title: "保司无权未经明确通知单方缩减定点医院范围！"
+    description: "投保时展示的定点医院名单构成合同履约承诺的重要组成部分。保险公司未经显著提前通知单方删减合作医院并以此拒赔或降赔，涉嫌违反《消法》第 26 条与诚实信用原则，直接凭名单截图向黑猫投诉 + 12378 施压！"
+    lawRefs: ["law:cpl:26", "law:ins:30"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-pet-exemption"
+    when: "petDisputeMode == 'common_disease_excluded'"
+    severity: "high"
+    title: "援引《保险法》第 17 条：藏在折叠页面里的常见病免责未明确说明则无效！"
+    description: "很多互联网宠物险广告宣称「大病小病都能报」，却把高频皮肤病、泌尿病、体检检查项藏在几十页小字免责里。投保时未作显著提示和明确说明的免责条款，依法不产生效力！"
+    lawRefs: ["law:ins:17", "law:ins:30"]
+    calculatorId: "insurance-claim"
+
+  - id: "out-pet-delay"
+    when: "petDisputeMode == 'slow_or_cut'"
+    severity: "high"
+    title: "亮出《保险法》第 23 条：30 日内必须核定，乱扣报销额须出具书面明细依据！"
+    description: "要求保司书面逐项列明每一笔不予报销费用的具体合同条款依据，逾期拖延直接走 12378 举报违规拖赔。"
+    lawRefs: ["law:ins:23"]
+    calculatorId: "insurance-claim"
+
+evidences:
+  - id: "ev-pet-policy"
+    name: "电子保单、投保宣传页及定点医院名单截图"
+    purpose: "证明承保范围、宣传承诺及就诊医院在名单内（或免责条款未加粗提示）"
+    level: "required"
+    howToCollect: "保存投保平台商品页截图、电子保单 PDF 及定点医院搜索结果截图。"
+  - id: "ev-pet-vet"
+    name: "宠物医院盖章病历、化验检查报告、费用明细清单与正规发票"
+    purpose: "证明宠物真实患病与实际支出的合理医疗费用"
+    level: "required"
+    howToCollect: "让宠物医院出具带宠物名字/品种、就诊日期与明细单价的盖章结算单和发票。"
+  - id: "ev-pet-denial"
+    name: "理赔提交时间截图、拒赔/扣减通知截图及客服沟通记录"
+    purpose: "锁定拒赔理由、扣款差额或超 30 日拖延事实"
+    level: "required"
+    howToCollect: "在小程序截取完整理赔进度时间线与拒赔说明。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "向承保保险公司提交《宠物险理赔复核异议函》"
+    description: "要求保司逐项书面说明扣减/拒赔的具体条款，并核查是否履行了免责条款明确说明义务。"
+    templateIds: ["tpl:insurance:reconsider-letter"]
+  - step: 2
+    level: "complaint"
+    title: "黑猫投诉曝光 + 12378 金融监管投诉（宠物险维权最高效组合）"
+    description: "宠物险多为互联网高频小额险种，极度在意口碑与 12378 考核，双平台实名提交证据通常一周内会有专员主动联系重核赔付。"
+    templateIds: ["tpl:insurance:12378-complaint"]
+  - step: 3
+    level: "legal"
+    title: "线上互联网/小额诉讼（几千元标的受理费仅几十元）"
+    description: "若监管调解后仍无理拒赔，可直接通过微信「人民法院在线服务」或互联网法院线上起诉。"
+    templateIds: ["tpl:insurance:lawsuit-draft"]

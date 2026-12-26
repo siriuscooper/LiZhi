@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Segoe UI", sans-serif;
+    background-color: #fafaf8;
+    color: #1f2937;
+  }
+
+  .font-serif-cn {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  }
+}
+
+/* 规范 A4 法律文书打印样式：点击打印/存 PDF 时仅保留文书纸面 */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    font-family: "SimSun", "Songti SC", "STSong", serif !important;
+    font-size: 12pt !important;
+    line-height: 1.85 !important;
+    color: #000000 !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm;
+  }
+}

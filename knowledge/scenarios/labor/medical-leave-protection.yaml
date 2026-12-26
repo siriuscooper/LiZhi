@@ -1,0 +1,142 @@
+id: "scenario:labor:medical-leave-protection"
+category: "labor"
+subCategory: "special-protection"
+title: "生病请病假 / 法定医疗期内被违法辞退或扣光病假工资"
+shortTitle: "病假与医疗期保护"
+summary: "因患病或非因工负伤遵医嘱请正规病假，在法定医疗期内遭公司以「长期请假」「不胜任」违法辞退，或被恶意按事假扣光工资时的维权指南。"
+searchTags: ["医疗期", "病假辞退", "病假工资", "生病被开除", "请病假扣工资", "法定医疗期"]
+
+statuteOfLimitations:
+  duration: "1 年"
+  note: "劳动仲裁时效 1 年；法定医疗期按累计工龄与本单位工龄折算为 3 个月 ~ 24 个月不等，医疗期内绝对禁止无过失辞退！"
+
+firstActions:
+  - id: "fa-ml-1"
+    window: "看病开假条当天"
+    title: "务必让二级以上公立医院开具「盖章休假建议书 / 诊断证明」，同步按公司流程正式提交病假"
+    detail: "把医院病历、检查报告、休假天数建议单拍照，通过公司 OA/钉钉/邮件正式提请病假；如果系统被锁，立刻微信+EMS 双渠道发给直属领导和 HR。"
+    why: "规范病假条 + 书面请假记录是防止公司污蔑你「无故旷工」的铁盾牌，哪怕领导故意点「驳回」，只要医院证明真实有效，法律仍保护你的合法病假权！"
+  - id: "fa-ml-2"
+    window: "被拒批病假/强令转事假时"
+    title: "立刻截图保存系统驳回记录与聊天原话，书面声明「依法申请病假、不同意按事假/旷工扣薪」"
+    detail: "发一段平静清晰的文字给 HR 留痕，并核对自己的「累计工作年限+本单位年限」算清自己依法享有 3~24 个月的法定医疗期。"
+    why: "在法定医疗期内，依据《劳动合同法》第 42 条公司绝对禁止无过错辞退，且病假工资不得低于当地最低工资标准的 80%！"
+  - id: "fa-ml-3"
+    window: "医疗期被通知辞退或停医保时"
+    title: "立刻登录医保小程序确认医保状态，保留公司解除通知并绝不签「自愿离职」"
+    detail: "如果公司敢在住院治疗期间违法停缴你社保导致无法医保报销，保留所有自费医疗发票——后续可依法要求公司全额赔偿原本应由医保报销的医疗损失！"
+    why: "医疗期违法断保和违法辞退都是仲裁法院重判的严重违法行为，留住医疗票据就能把损失全追回来。"
+
+urgentWarnings:
+  - "【请病假必须走正规三件套流程，防被反咬「旷工」！】①公立正规医院的盖章《病假建议书》+ ②对应挂号费/诊断病历记录 + ③按公司 OA 流程书面提交并抄送主管与 HR 留痕（系统不让提就发工作邮箱 + 微信文字附照片）！"
+  - "【医疗期内绝对禁止辞退！】依据《劳动合同法》第 42 条第 3 项，哪怕公司裁员或觉得你耽误干活，在法定医疗期内（工龄不满 10 年在本司不满 5 年至少也有 3 个月；本司满 5 年有 6 个月；最高可达 24 个月）强行辞退就是违法解除赔 2N！"
+  - "【病假工资有法定底线！】公司不能把你的病假工资直接扣成 0 元！依据原劳动部及各地工资支付规定，病假工资最低绝对不得低于当地最低工资标准的 **80%**（很多城市按工龄给到原工资 60%~100%）。"
+
+confrontationScripts:
+  - id: "sc-ml-1"
+    tag: "反杀医疗期内辞退 · 亮出《劳动合同法》第 42 条"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「你生病请假已经快一个月了，岗位不能一直空着，公司决定今天解除你的劳动合同！」"
+    sayThis: "HR/领导您好，我每次病假都按规定提交了正规公立医院的诊断证明和盖章病假条。依据《企业职工患病或非因工负伤医疗期规定》，按我的工龄依法享有至少 X 个月的法定医疗期；而《劳动合同法》第四十二条明文规定，劳动者患病在规定医疗期内的，公司绝对不得依据第四十条、第四十一条解除合同！如果公司现在强行辞退，属于明确违法解除（2N 赔偿金），请公司收回辞退决定并依法保障我的法定医疗期！"
+    whyItWorks: "直接报出法定医疗期月数与第 42 条红线，让习惯随意开除病号的小公司 HR 瞬间清楚违法成本。"
+  - id: "sc-ml-2"
+    tag: "反制「OA 故意不批病假，反咬你旷工」"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "（领导在 OA 里把你的病假申请驳回，扬言「不来上班明天按旷工开除！」）"
+    sayThis: "领导/HR 您好，我已经把三甲医院盖章的病假建议书、挂号凭证和诊断报告通过 OA、工作邮箱和微信全部发给您了。生病就医休养是劳动者的法定健康权，只要有真实正规医院病假证明，公司无权无故驳回病假，更无权据此定性为旷工！如公司对病假真实性有疑问，可以联系医院核实或安排复查，我随时配合；但如果以虚假旷工为由强行辞退，我将凭全套就医记录申请仲裁主张 2N！"
+    whyItWorks: "只要病假真实合法、履行了送达告知义务，哪怕公司恶意驳回 OA，仲裁庭依然认定属于合法请病假而非旷工！"
+  - id: "sc-ml-3"
+    tag: "守住病假工资法定底线"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "「请病假没干活，这个月按事假扣光，一分钱工资都不发！」"
+    sayThis: "依据国家劳动保障法规，病假绝不是事假，公司依法必须支付病假工资，且最低绝对不能低于当地最低工资标准的 80%，更不能违法停缴我在医疗期内的社会保险！请财务核实后按法定标准补发病假工资差额。"
+    whyItWorks: "堵住把病假偷偷按事假扣零、甚至医疗期内偷停社保（导致医保无法报销！）的恶劣操作。"
+
+lawRefs:
+  - "law:lcl:42"
+  - "law:lcl:40"
+  - "law:lcl:87"
+
+caseRefs:
+  - "case:labor:maternity-2n-allowance"
+
+questions:
+  - id: "medicalDispute"
+    label: "1. 你在生病请病假期间遇到了哪种不公对待？"
+    type: "single_choice"
+    defaultValue: "fired_in_period"
+    options:
+      - value: "fired_in_period"
+        label: "还在法定医疗期内，公司就强行辞退、不批病假反咬旷工，或逼我主动辞职"
+      - value: "wage_cut_zero"
+        label: "病假被按事假扣光工资（低于当地最低工资 80%），或医疗期内停缴医保"
+      - value: "period_expired"
+        label: "法定医疗期已满，公司直接一分钱不赔赶我走"
+  - id: "monthsWorked"
+    label: "2. 你在本公司已经工作了几个月？"
+    type: "number"
+    defaultValue: 24
+    min: 1
+    max: 360
+    unit: "个月"
+  - id: "monthlySalary"
+    label: "3. 你生病前的正常月均税前工资是多少？（元）"
+    type: "number"
+    defaultValue: 9000
+    min: 1000
+    max: 500000
+    unit: "元/月"
+
+outcomes:
+  - id: "out-ml-fired"
+    when: "medicalDispute == 'fired_in_period'"
+    severity: "high"
+    title: "医疗期内辞退 = 明确违法解除！依法主张 2N 赔偿金（或要求继续履行合同）！"
+    description: "只要持有公立正规医院真实病假证明并按程序送达，法定医疗期内公司绝对无权单方解除合同。切勿被驳回 OA 吓住，保留全套就医票据与沟通记录即可主张 2N！"
+    lawRefs: ["law:lcl:42", "law:lcl:87"]
+    calculatorId: "labor-2n"
+
+  - id: "out-ml-wage"
+    when: "medicalDispute == 'wage_cut_zero'"
+    severity: "high"
+    title: "违法克扣病假工资/停缴医保！立即 12333 劳动监察投诉责令补发补缴！"
+    description: "病假工资最低不低于当地最低工资标准 80%（部分省市按工龄标准更高），且医疗期内停缴医保导致住院无法报销的，公司须赔偿全部医保报销损失！"
+    lawRefs: ["law:lcl:42", "law:lcl:38"]
+    calculatorId: "labor-n"
+
+  - id: "out-ml-expired"
+    when: "medicalDispute == 'period_expired'"
+    severity: "medium"
+    title: "哪怕医疗期真的已满，公司也绝不能零赔偿开除！依法至少支付 N+1（且须先尝试另行安排工作）"
+    description: "依据《劳动合同法》第 40 条第 1 项，医疗期满后员工不能从事原工作的，公司还必须先「另行安排适当工作」，仍不能从事的，也必须提前 30 天书面通知（或 +1 代通知金）并依法支付经济补偿 N（及符合条件时的医疗补助费）！"
+    lawRefs: ["law:lcl:40", "law:lcl:47"]
+    calculatorId: "labor-n-plus-1"
+
+evidences:
+  - id: "ev-ml-hospital"
+    name: "公立正规医院盖章病假建议书、门诊/住院病历、挂号与药费发票"
+    purpose: "铁证锁定真实患病需要休养，推翻公司质疑虚假病假或旷工的借口"
+    level: "required"
+    howToCollect: "切勿开假病假条！保留全部真实就医记录、检查单与病假原件拍照。"
+  - id: "ev-ml-submit"
+    name: "OA 提交病假截图、邮件/微信向主管和 HR 送达病假条的完整记录"
+    purpose: "证明劳动者已规范履行请假告知义务，绝不构成旷工"
+    level: "required"
+    howToCollect: "若 OA 被关闭或驳回，立即改发工作邮箱并微信文字留言附医院病假条清晰照片。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "书面函告公司《劳动合同法》第 42 条医疗期红线，要求依法保障病假与医保"
+    description: "先稳住合法在职与医保不断缴状态，绝不冲动辞职。"
+    templateIds: ["tpl:labor:dismissal-negotiate"]
+  - step: 2
+    level: "complaint"
+    title: "若扣光病假工资或停缴医保：立即拨打 12333 劳动监察投诉"
+    description: "医疗期内克扣病假工资、违法停缴医保可迅速通过劳动监察责令整改。"
+    templateIds: ["tpl:labor:12333-complaint"]
+  - step: 3
+    level: "legal"
+    title: "医疗期内遭强行辞退：申请免费劳动仲裁主张 2N 赔偿金"
+    description: "凭全套真实医院病历与辞退通知申请仲裁。"
+    templateIds: ["tpl:labor:arbitration-app"]

@@ -1,0 +1,156 @@
+id: "scenario:labor:year-end-bonus"
+category: "labor"
+subCategory: "wages"
+title: "年终奖 / 绩效奖金被克扣（以「发放日不在职」拒发）"
+shortTitle: "年终奖克扣维权"
+summary: "辛苦干满全年或大半年，临近发年终奖前被公司裁员、合同到期不续签或离职，公司拿「发奖当天不在职不予发放」霸王条款克扣奖金时的追讨方案。"
+searchTags: ["年终奖", "十三薪", "绩效奖金", "发放日不在职", "克扣年终奖", "裁员不发年终奖"]
+
+statuteOfLimitations:
+  duration: "1 年"
+  note: "劳动争议仲裁时效为 1 年，建议自应发年终奖之日或离职之日起 1 年内尽快主张！"
+
+firstActions:
+  - id: "fa-yb-1"
+    window: "离职或年底裁员前"
+    title: "立刻备份 Offer、劳动合同、历年年终奖发放记录与本年度绩效考核结果"
+    detail: "把当年绩效已打分/达标的截图、往年同期银行发年终奖的流水、以及公司邮件中关于「13 薪 / 保底年终奖 / 奖金制度」的原文全套保存。"
+    why: "年终奖维权最容易输在「离职后系统登不上去，既证明不了有年终奖约定，也证明不了自己今年考核合格」。"
+  - id: "fa-yb-2"
+    window: "签离职/裁员协议前"
+    title: "逐字检查协议里有没有「双方再无任何经济纠纷」兜底条款，有就先谈清或手写排除！"
+    detail: "如果公司要你签《协商解除协议》，务必看清是否把年终奖、提成一笔勾销；未包含的必须在协议空白处明确写明「不含 20XX 年度应发年终奖及未结提成」或要求折算进补偿总额。"
+    why: "一旦糊里糊涂签了「所有报酬已结清、互不追究」的协议，事后再去仲裁追讨年终奖极易被驳回！"
+  - id: "fa-yb-3"
+    window: "被以「发放日不在职」拒发时"
+    title: "文字固定你属于「非本人过错被动离职（裁员/到期不续签）」的事实"
+    detail: "保留盖章的裁员通知、协商解除协议或到期不续签书面通知，明确证明你已完整或大部分履职且并非自己主动跳槽。"
+    why: "最高法指导性案例第 183 号核心前提就是「非劳动者自身过错导致发放日不在职」，锁死这点就能依法主张按在职月份折算！"
+
+urgentWarnings:
+  - "【最高法指导性案例撑腰！】如果你是因为公司裁员、合同到期公司不续签等「非本人主观过错」原因在发奖前离职，哪怕员工手册写着「发放日须在职」，司法实务中也普遍支持按你在职工作月份比例补发年终奖！"
+  - "【离职前务必固定「年终奖约定 + 绩效达标 + 往年发放惯例」三大铁证！】一旦被收回 OA 和企业邮箱，你就再也截不到历年年终奖工资条、Offer 里的「13~15 薪」说明和年度绩效打分了！"
+  - "【绝不在离职协议里稀里糊涂签「双方再无任何工资奖金争议」！】若还在谈离职补偿，必须白纸黑字把未发年终奖/十三薪写进结算条款，或单独注明「本协议不含 XX 年度年终奖」！"
+
+confrontationScripts:
+  - id: "sc-yb-1"
+    tag: "亮出最高法指导案例 · 破「发奖日不在职不发」"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「员工手册里白纸黑字写着，年终奖发放当天必须在职才能拿，你已经离职了所以一分没有！」"
+    sayThis: "我提前查过最高人民法院指导性案例精神：我去年已经按公司要求圆满完成了全年工作任务且考核达标，之所以发奖当天不在职，是因为公司单方裁员/未续签（非我本人过错）导致的。公司利用发奖时间差单方排除劳动者已付出劳动的报酬权，在仲裁和法院里是站不住脚的！请把我的年终奖按在职比例核算进离职结算，避免我们专门为这笔钱去走劳动仲裁。"
+    whyItWorks: "HR 最擅长拿员工手册里的「在职条款」唬人，但对最高法指导性案例 183 号心知肚明——点破这一点，对方立刻知道你做足了功课。"
+  - id: "sc-yb-2"
+    tag: "离职前套话固证 · 锁定奖金基数与考核结果"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "（口头承诺：「你放心办交接，今年绩效不错，等下个月大家发年终奖时一起补发给你！」）"
+    sayThis: "谢谢领导认可！为了方便和财务对接，我文字确认一下：我 202X 年度的绩效考核评级是 X 档，对应 Offer 约定的固定十三薪/年终奖金额大约是 XX 元，预计在 X 月 X 日随大家一起发到我工资卡，对吗？"
+    whyItWorks: "绝不轻信「回头一起补发」的空头支票！把考核等级、金额基数和发放日期在离职前通过文字锁死。"
+  - id: "sc-yb-3"
+    tag: "堵死离职协议兜底免责坑"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「先把这份离职结算协议签了吧，后面年终奖批下来我肯定给你发。」"
+    sayThis: "协议里最后一句写着「双方再无任何工资、奖金及经济补偿争议」，如果现在签了，法律上就等于我自愿放弃今年的年终奖了。要么把年终奖金额和打款日期直接写进这份协议里，要么把「奖金」两个字划掉双方签字确认，否则我没法签字。"
+    whyItWorks: "守住最致命的一道闸门——无数打工人辛辛苦苦干一年，最后栽在离职协议里这一句兜底免责条款上。"
+
+lawRefs:
+  - "law:lcl:38"
+  - "law:lcl:46"
+  - "law:lcl:47"
+
+caseRefs:
+  - "case:labor:year-end-bonus-prorated"
+
+questions:
+  - id: "bonusBasis"
+    label: "1. 你的年终奖 / 十三薪在入职或往年是怎么约定的？"
+    type: "single_choice"
+    defaultValue: "written_or_fixed"
+    options:
+      - value: "written_or_fixed"
+        label: "Offer/合同白纸黑字写了固定十三薪/年底双薪，或有明确书面奖金制度"
+      - value: "past_practice"
+        label: "合同没写死金额，但往年每年都有固定发放惯例（有银行流水），今年考核也合格"
+      - value: "verbal_only"
+        label: "只有入职时 HR 口头提过，既无书面约定也无往年发放记录"
+  - id: "leaveReason"
+    label: "2. 导致你「发放日不在职」的离职原因是什么？"
+    type: "single_choice"
+    defaultValue: "company_fault"
+    options:
+      - value: "company_fault"
+        label: "公司单方裁员、违法辞退、合同到期不续签，或公司欠薪/欠社保被迫离职"
+      - value: "self_resign"
+        label: "自己主动提出辞职（但已干满或接近干满考核年度）"
+  - id: "annualBonusAmount"
+    label: "3. 完整年度的应发年终奖 / 十三薪基数大约是多少？（元）"
+    type: "number"
+    defaultValue: 24000
+    min: 500
+    max: 5000000
+    unit: "元"
+  - id: "workedMonthsInYear"
+    label: "4. 该考核年度内，你实际在职工作了几个月？（1~12）"
+    type: "number"
+    defaultValue: 11
+    min: 1
+    max: 12
+    unit: "个月"
+
+outcomes:
+  - id: "out-yb-strong"
+    when: "leaveReason == 'company_fault' && bonusBasis != 'verbal_only'"
+    severity: "high"
+    title: "胜算极高！非本人过错离职，依法可主张按在职月份比例全额追讨年终奖！"
+    description: "依据最高法指导性案例裁判精神，用人单位单方裁员或无过错解除导致员工发奖日不在职的，不能以「发放日须在职」规避支付已付出劳动对应的年终奖义务！"
+    lawRefs: ["law:lcl:38", "law:lcl:46"]
+    calculatorId: "labor-bonus-prorated"
+
+  - id: "out-yb-self"
+    when: "leaveReason == 'self_resign' && bonusBasis != 'verbal_only'"
+    severity: "medium"
+    title: "仍有主张空间：固定十三薪胜算高，浮动年终奖需结合合同约定与当地裁审口径"
+    description: "如果 Offer/合同明确约定「固定 13 薪/14 薪」（属固定劳动报酬性质），即使主动离职也普遍支持按比例折算；若属浮动考核奖金，部分地区倾向审查「在职条款」是否履行了民主公示程序，务必保留绩效达标和往年发放记录！"
+    lawRefs: ["law:lcl:38", "law:lcl:47"]
+    calculatorId: "labor-bonus-prorated"
+
+  - id: "out-yb-verbal"
+    when: "bonusBasis == 'verbal_only'"
+    severity: "medium"
+    title: "举证难点预警：纯口头承诺极难在仲裁庭获支持，务必先用微信文字补证！"
+    description: "没有书面约定且无往年流水记录时，仲裁委很难核定奖金标准。离职前抓紧找直属上级/HR 通过微信/邮件文字确认奖金基数与发放安排，或收集同岗位同事的书面发放制度留证。"
+    lawRefs: ["law:lcl:38"]
+    calculatorId: "labor-bonus-prorated"
+
+evidences:
+  - id: "ev-yb-offer"
+    name: "Offer 邮件、劳动合同、薪酬制度/员工手册截图"
+    purpose: "证明年终奖/十三薪属于明确约定的劳动报酬构成及计算方式"
+    level: "required"
+    howToCollect: "离职前完整保存入职 Offer PDF、OA 薪酬制度全文及全员群发薪通知。"
+  - id: "ev-yb-perf"
+    name: "年度绩效考核系统打分截图、往年年终奖银行流水与个税记录"
+    purpose: "证明本年度考核合格及公司存在稳定的年度发放惯例"
+    level: "required"
+    howToCollect: "在个人所得税 App 截图往年「全年一次性奖金」申报记录，并截取 OA 绩效评级页。"
+  - id: "ev-yb-reason"
+    name: "公司裁员/解除通知书或未续签通知（证明非主动辞职）"
+    purpose: "证明发奖日不在职并非劳动者自身原因所致"
+    level: "recommended"
+    howToCollect: "保留盖章解除通知书或 HR 裁员沟通录音。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "离职结算前发书面沟通函，明确把年终奖纳入核算"
+    description: "在尚未签署离职结算协议前谈判筹码最大，直接亮出最高法指导案例与按比例核算明细。"
+    templateIds: ["tpl:labor:dismissal-negotiate"]
+  - step: 2
+    level: "complaint"
+    title: "固定十三薪被克扣：同步向 12333 反映拖欠劳动报酬"
+    description: "明确写进合同的固定十三薪属于拖欠工资范畴，可由劳动监察介入督促。"
+    templateIds: ["tpl:labor:12333-complaint"]
+  - step: 3
+    level: "legal"
+    title: "申请劳动仲裁（可与辞退补偿、未休年假等诉求一并提交）"
+    description: "仲裁免费，提交 Offer、往年流水与绩效达标截图，请求裁决按比例支付年终奖。"
+    templateIds: ["tpl:labor:arbitration-app"]

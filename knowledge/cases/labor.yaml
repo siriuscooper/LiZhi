@@ -1,0 +1,97 @@
+category: "labor"
+cases:
+  - id: "case:labor:oral-dismissal-2n"
+    title: "用人单位口头通知离职并移出工作群，法院认定构成违法解除判赔 2N"
+    source: "人民法院案例库 / 各地劳动争议典型裁判规则"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "员工在职期间被主管口头通知「明天不用来上班」，随后被移出公司工作群、取消考勤打卡权限，公司辩称系员工自行旷工离职。法院审理认为，员工提交的录音、群移除截图及到岗沟通记录已形成完整证据链，公司未能举证合法解除理由，依法判令支付 2N 违法解除赔偿金。"
+    keyEvidence: "被踢出工作群前的截图录屏 + 与主管/HR核实「是否公司决定辞退」的录音 + 书面到岗沟通记录。"
+    lawRefs: ["law:lcl:47", "law:lcl:87"]
+
+  - id: "case:labor:forced-resign-unpaid"
+    title: "公司连续拖欠工资且未签书面合同，劳动者邮寄《被迫解除通知书》获赔 N + 双倍工资"
+    source: "最高法与人社部联合发布劳动人事争议典型案例参考"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "劳动者入职 8 个月未签书面劳动合同，且公司连续两个月拖欠薪资。劳动者通过 EMS 向公司注册地邮寄《被迫解除劳动关系通知书》，明确写明离职原因为拖欠劳动报酬。仲裁与法院均支持其主张的未签合同双倍工资差额及经济补偿 N。"
+    keyEvidence: "带有内件品名标注的 EMS 邮寄底单与签收记录 + 银行工资流水 + 考勤/工牌证明。"
+    lawRefs: ["law:lcl:38", "law:lcl:46", "law:lcl:82"]
+
+  - id: "case:labor:probation-no-criteria"
+    title: "试用期第 58 天公司以「不符合录用条件」辞退却拿不出公示标准，法院判赔 2N"
+    source: "人民法院案例库 / 各地劳动争议试用期与 PIP 典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "公司未在入职时向员工书面公示具体可量化的录用条件，仅凭主管主观评价「沟通风格不合」在试用期届满前辞退员工。法院依《劳动合同法》第 21 条认定公司未尽举证责任，构成违法解除，判令支付 2N 赔偿金。"
+    keyEvidence: "入职文件核查（无签字确认的录用条件清单）+ 辞退谈话录音 + 正常交付工作成果邮件。"
+    lawRefs: ["law:lcl:21", "law:lcl:87"]
+
+  - id: "case:labor:year-end-bonus-prorated"
+    title: "员工工作满全年但在发奖前被裁，公司以「发放日不在职」拒发年终奖被判按比例支付"
+    source: "最高法指导性案例第 183 号精神及各地年终奖典型判例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "员工已完成全年考核且绩效合格，公司于次年春节前单方裁员并援引员工手册「发放日须在职」拒发年终奖。法院认为员工非因自身过错离职且已付出相应劳动，判令公司按在职时间比例补发年终奖。"
+    keyEvidence: "劳动合同/Offer 薪资结构截图 + 历年年终奖发放银行流水 + 年度绩效考核记录。"
+    lawRefs: ["law:lcl:38", "law:lcl:46"]
+
+  - id: "case:labor:noncompete-junior-invalid"
+    title: "公司要求普通基层员工签竞业协议并索赔天价违约金，法院依第 24 条认定竞业条款无效"
+    source: "最高法及各地法院涉滥用竞业限制典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "某公司要求非涉密普通开发/运营基层员工入职签署全行业竞业协议，离职后起诉索赔数十万违约金。法院查明该员工不属高管、高技且未接触核心商业秘密，依据《劳动合同法》第 24 条驳回公司全部诉求。"
+    keyEvidence: "岗位说明书 + 日常工作权限截图（证明未接触核心机密）+ 社保缴费及薪资水平证明。"
+    lawRefs: ["law:lcl:24", "law:lcl:50"]
+
+  - id: "case:labor:overtime-expire-invalid"
+    title: "公司规定「周末调休月底过期清零」且不发未休年假工资，仲裁裁定规章无效并补发双倍加班费与年假折现"
+    source: "各地劳动仲裁与法院涉加班费、未休年假典型判例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "公司因任务繁重未批员工调休申请，年底却按员工手册将积攒的 12 天调休和 5 天年假全部清零。仲裁委认为因单位原因无法补休的，过期清零条款排除劳动者法定权利无效，裁决支付 200% 周末加班费及未休年假额外 200% 工资。"
+    keyEvidence: "OA/钉钉加班与请假被拒截图 + 深夜工作邮件/群汇报痕迹 + 考勤记录。"
+    lawRefs: ["law:ll:44", "law:alr:5"]
+
+  - id: "case:labor:maternity-2n-allowance"
+    title: "公司借口调整岗位降薪逼走孕期女职工并违法辞退，法院判赔 2N 及生育津贴全额损失"
+    source: "最高法及各地法院涉「三期」女职工权益保护典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "女职工怀孕后被单方调至边缘岗位大幅降薪，拒绝不合理调岗后遭公司以旷工辞退，导致生育险断缴无法申领生育津贴。法院依《劳动合同法》第 42 条、第 87 条认定违法解除，判令支付 2N 赔偿金并全额赔偿其生育津贴损失。"
+    keyEvidence: "医院早孕/产检证明 + 书面告知公司怀孕记录 + 调岗降薪通知与辞退录音。"
+    lawRefs: ["law:lcl:42", "law:lcl:35", "law:lcl:87"]
+
+  - id: "case:labor:commute-work-injury"
+    title: "员工下班途中遭机动车撞伤（交警定次责），单位拒报工伤，个人向人社局申报获工伤认定与全额赔付"
+    source: "人社部与法院涉上下班途中交通事故工伤认定典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "员工下班骑行合理路线被轿车撞成骨折，交警认定对方主责、员工次责。公司辩称下班路上不归公司管且拖过 30 天不报工伤。员工凭《事故认定书》自行向属地人社局申请工伤认定成功，并获赔停工留薪期工资及一次性伤残补助。"
+    keyEvidence: "交警《道路交通事故认定书》（非本人主要责任）+ 考勤下班时间与回家路线图 + 医院诊断病历。"
+    lawRefs: ["law:wir:14", "law:lcl:42"]
+
+  - id: "case:labor:malicious-transfer-n"
+    title: "公司通知老员工 3 天内赴外省报到企图零赔偿逼走，员工发书面异议并依法被迫解除获赔 N"
+    source: "人民法院案例库 / 涉恶意调岗异地外派劳动争议参考案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "公司未与员工协商突然下发跨省调岗通知且大幅降薪，员工拒绝签字后书面回复愿在原岗位继续履职，并在公司停发工资后依《劳动合同法》第 38 条邮寄《被迫解除通知书》。法院认定公司单方跨省调岗违法，判令支付经济补偿 N。"
+    keyEvidence: "原劳动合同（约定工作地）+ 跨省调岗红头文件 + 书面异议并原岗正常打卡记录。"
+    lawRefs: ["law:lcl:35", "law:lcl:38", "law:lcl:46"]
+
+  - id: "case:labor:waive-ss-invalid"
+    title: "员工入职签了《自愿放弃社保声明》领现金补贴，离职主张被迫解除获赔 N 且公司被责令补缴"
+    source: "最高法劳动争议司法解释（二）及多地社保补缴典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "公司诱导员工签署《自愿放弃社保承诺书》并每月发放 500 元社保补贴。离职后员工以未依法缴纳社保为由主张经济补偿并向税务/人社举报。法院明确任何放弃社保约定一律无效，支持补缴及经济补偿诉求。"
+    keyEvidence: "社保参保零记录/低基数明细 + 真实税前工资流水/个税 App 收入截图。"
+    lawRefs: ["law:lcl:38", "law:lcl:46"]
+
+  - id: "case:labor:fake-individual-business"
+    title: "公司逼员工注册个体工商户签《合作协议》规避社保，仲裁穿透表象确认事实劳动关系"
+    source: "最高法与人社部新就业形态及伪装承揽用工典型案例"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "某公司要求全职人员注册个体户并签《业务合作协议》，实则每天钉钉考勤打卡、受部门经理排班考核、按月领固定底薪。发生辞退纠纷后，仲裁委依据「实质大于形式」原则确认双方构成事实劳动关系，判令公司承担全部用工赔偿责任。"
+    keyEvidence: "钉钉/企微考勤打卡与请假审批截图 + 固定月薪流水 + 工作群任务指派记录。"
+    lawRefs: ["law:lcl:82", "law:lcl:87"]
+
+  - id: "case:labor:offer-and-fine-win"
+    title: "公司发正式盖章 Offer 后因 HC 取消毁约致求职者裸辞空窗，法院判赔信赖利益损失；违法岗前培训违约金被判无效"
+    source: "各地法院涉 Offer 毁约与违法违约金/罚款典型案例参考"
+    sourceUrl: "https://rmfyalk.court.gov.cn/"
+    summary: "求职者凭明确载明薪资岗位入职日的正式 Offer 辞去原高薪工作，却在入职前 3 天遭新公司单方撤销 Offer。法院依《民法典》缔约过失责任判令公司赔偿其合理空窗期工资损失。另有多起判例认定企业「迟到罚款」与「普通岗前培训违约金」违反《劳动合同法》第 25 条无效。"
+    keyEvidence: "正式 Offer 邮件/盖章 PDF + 原单位离职证明与工资流水 + 毁约邮件/微信记录。"
+    lawRefs: ["law:lcl:22", "law:lcl:25", "law:cc:577"]

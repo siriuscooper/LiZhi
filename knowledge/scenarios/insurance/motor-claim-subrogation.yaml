@@ -1,0 +1,154 @@
+id: "scenario:insurance:motor-claim-subrogation"
+category: "insurance"
+subCategory: "motor"
+title: "车险理赔定损压价 / 强换副厂件 / 对方全责耍赖「代位追偿」"
+shortTitle: "定损压价与代位追偿"
+summary: "事故后遇到保险公司强推副厂件、定损金额远低于实际维修费，或者对方全责当老赖/买统筹险不赔钱时的反制与代位追偿攻略。"
+searchTags: ["车险定损", "压低定损", "副厂件", "拆车件", "代位追偿", "对方全责不赔", "人伤误工费", "核损通知书"]
+
+statuteOfLimitations:
+  duration: "2 年"
+  note: "依据《保险法》第二十六条，机动车财产保险（车损险/三者险）请求赔偿保险金的诉讼时效期间为二年，自知道保险事故发生之日起计算。"
+
+firstActions:
+  - id: "fa-mcs-1"
+    window: "事故现场 / 进店定损前"
+    title: "先拿交警正式《道路交通事故责任认定书》，未确认定损明细前绝不急着签《定损确认单》或让维修厂拆车！"
+    detail: "把受损部位多角度拍高清视频；送去正规 4S 店或靠谱修理厂后，要求理赔员出具清晰列明配件编码和工时费的书面《核损通知书》。"
+    why: "一旦稀里糊涂在手机上点了「同意定损金额」或被拉去合作野鸡厂装副厂件，事后再争原厂件差价就极其被动！"
+  - id: "fa-mcs-2"
+    window: "遇到对方全责耍赖不赔钱时"
+    title: "立刻拍下对方身份证/驾驶证、行驶证、车牌号与交强险保单，并保留一次明确催赔遭拒的录音"
+    detail: "只要对方不垫付、不配合定损或玩失踪，你只要手握交警全责认定书和对方身份车辆信息，就可以直接向**自己投保车损险的保险公司**提出「代位追偿」！"
+    why: "集齐对方身份和全责认定书，你完全不需要自己耗费半年去跟老赖打官司，直接让自家保司先赔你修车钱，再由保司法务去追杀老赖！"
+  - id: "fa-mcs-3"
+    window: "决定走代位追偿或压价争议时"
+    title: "先核对是否影响次年保费折扣，对定损压价直接录音索要总公司工单并准备走 12378"
+    detail: "向理赔员明确表示「拒绝副厂件/拆车件，要求按《保险法》恢复原状或出具书面核损差异说明」，同步致电总公司 95xxx 投诉留工单。"
+    why: "把口头扯皮升级为「书面核损异议 + 总公司投诉工单」，理赔中心往往为了避免 12378 考核扣分而迅速提高定损金额。"
+
+urgentWarnings:
+  - "【绝不轻易签字认可低价定损单】定损金额明显低于 4S 店或正规维修厂实际拆解报价时，千万不要稀里糊涂签「同意定损协议」！要求对方出具正式《核损通知书》并写明配件渠道与工时标准。"
+  - "【警惕理赔员忽悠把无责变同责】事故责任划分以交警出具的《道路交通事故认定书》为准，切勿听信现场人员口头劝说「各认一半快处快赔」，否则后续人伤或大额维修极易吃大亏！"
+  - "【代位追偿的真实代价要算清】对方全责耍赖时，你可以动用自家车损险「代位追偿」先修车；但实务中走代位追偿会记一次出险记录，可能导致次年商业险保费优惠取消或上浮，小额剐蹭和几千上万大修要权衡利弊！"
+
+confrontationScripts:
+  - id: "sc-ms-1"
+    tag: "硬刚定损员 · 拒绝副厂件与压价"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「4S 店报价太虚高了，我们只能按合作修理厂副厂件价格定损，超出来的你自己贴钱。」"
+    sayThis: "我的车出事前是原厂配件，维修原则是恢复原状并保障行车安全，我不同意使用来源不明的副厂件或拆车件，也不会签这份低价定损单。麻烦您把贵司的核损明细和拒绝原厂件的条款依据，以盖章书面《核损通知书》发给我，我凭 4S 店正式拆解报价单和发票同步向 12378 反映，必要时依法请第三方公估或起诉。"
+    whyItWorks: "定损员靠压价拿绩效，最怕车主「拒签定损单 + 索要书面《核损通知书》 + 搬 12378」。只要你不签字放弃差额，保司在法院面前很难推翻 4S 店正规维修发票。"
+  - id: "sc-ms-2"
+    tag: "倒逼自家保司 · 强行启动代位追偿"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「代位追偿流程很麻烦/对方不配合我们也没办法，还是你自己去起诉全责方吧。」"
+    sayThis: "交警《道路交通事故认定书》已经明确对方全责，我现在正式依据《中华人民共和国保险法》第六十条向贵司申请「代位追偿」，请您现在就在系统里帮我登记报案并告知所需材料清单。如果贵司拒绝履行法定的代位追偿义务，请告知您的工号，我立刻致电 12378 投诉贵司无理拒办代位追偿。"
+    whyItWorks: "很多理赔员嫌事后去追老赖麻烦才故意吓唬车主「办不了」。只要你直接点出《保险法》第 60 条和工号 + 12378，客服立刻不敢再违规推诿。"
+  - id: "sc-ms-3"
+    tag: "震慑全责老赖 · 破「没钱你去告吧」"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "「我反正没钱赔，车险也没买商业险，有本事你去法院告我！」"
+    sayThis: "没关系，我不跟你吵架。既然你拒绝履行交警认定书的赔偿责任，我今天就会向我自己的车损险保险公司申请「代位追偿」——由保险公司先按 4S 店标准给我修车，然后由保险公司专业法务团队全权起诉你追讨全额维修费、诉讼费，到时候拒不执行还会被法院冻结微信/支付宝账户并上失信限高名单。给你 24 小时考虑，自己处理还是等保险公司法务联系你？"
+    whyItWorks: "老赖赌的是普通人没时间精力去告他；一旦知道「对手会变成大保险公司的专职法务团队 + 查封账户限高」，心理防线往往立刻瓦解。"
+
+lawRefs:
+  - "law:ins:60"
+  - "law:ins:23"
+  - "law:cc:1213"
+  - "law:ctpl:21"
+
+caseRefs:
+  - "case:insurance:subrogation-win"
+
+questions:
+  - id: "disputeKind"
+    label: "1. 你在车险理赔中遇到了哪种具体纠纷？"
+    type: "single_choice"
+    defaultValue: "subrogation"
+    options:
+      - value: "subrogation"
+        label: "对方全责（或主责）但耍赖不赔钱 / 对方无商业险或买的是统筹险，自家保司还不配合代位追偿"
+      - value: "low_valuation"
+        label: "保险公司强行压低定损价、强推副厂件/拆车件，与 4S 店实际维修价严重倒挂"
+      - value: "injury_dispute"
+        label: "涉及人伤理赔，保险公司死卡误工费、护理费、营养费或拖延超 30 天不核赔"
+  - id: "hasOwnDamageIns"
+    label: "2. 你自己是否投保了正规「机动车损失保险（车损险）」？"
+    type: "boolean"
+    defaultValue: true
+    showIf: "disputeKind == 'subrogation'"
+  - id: "repairCost"
+    label: "3. 本次事故的实际维修费用 / 争议差价 / 医疗误工损失大约是多少？（元）"
+    type: "number"
+    defaultValue: 15000
+    min: 100
+    max: 2000000
+    unit: "元"
+
+outcomes:
+  - id: "out-subrogation-yes"
+    when: "disputeKind == 'subrogation' && hasOwnDamageIns == true"
+    severity: "high"
+    title: "立刻行使《保险法》第 60 条「代位追偿权」：让自家保司先修车再去追老赖！"
+    description: "只要有交警责任认定书证明对方全责/主责且对方拒赔，你依法有权要求自家车损险保险公司先行赔付修车！若自家理赔员嫌麻烦推诿不办，直接亮明《保险法》第 60 条并向 12378 投诉拒绝履行代位追偿义务。"
+    lawRefs: ["law:ins:60", "law:ins:23"]
+    calculatorId: "motor-claim-amount"
+
+  - id: "out-subrogation-no"
+    when: "disputeKind == 'subrogation' && hasOwnDamageIns == false"
+    severity: "medium"
+    title: "未买车损险无法走代位追偿：直接依据《民法典》第 1213 条连带起诉肇事方及其保司！"
+    description: "没有车损险时，拿到交警《事故认定书》和 4S 店正规维修发票，直接把肇事司机、车主及其交强险/商业险保险公司列为共同被告向事故发生地法院起诉。"
+    lawRefs: ["law:cc:1213", "law:ctpl:21"]
+    calculatorId: "motor-claim-amount"
+
+  - id: "out-low-valuation"
+    when: "disputeKind == 'low_valuation'"
+    severity: "high"
+    title: "拒绝签署不合理定损单！要求原厂配件合理核损或委托第三方评估"
+    description: "车辆维修以恢复原状、保障行车安全为原则，保险公司无权单方强制使用劣质副厂件/拆车件。要求出具书面《核损通知书》，保留 4S 店拆解报价单与发票，协商不成向 12378 投诉或以实际正规维修发票起诉主张差价。"
+    lawRefs: ["law:ins:23", "law:ins:30"]
+    calculatorId: "motor-claim-amount"
+
+  - id: "out-injury-dispute"
+    when: "disputeKind == 'injury_dispute'"
+    severity: "high"
+    title: "人伤理赔死卡误工费/拖延核定：用完备工资流水 + 30 日法定核定时限反击"
+    description: "误工费看「误工时间（医院休假证明）× 实际减少收入（银行工资流水/个税/误工扣薪证明）」。对保险公司超过 30 天拖延不核定或故意压价的，固定完整票据后同步 12378 投诉或依法起诉。"
+    lawRefs: ["law:ins:23", "law:cc:1213", "law:ctpl:21"]
+    calculatorId: "motor-claim-amount"
+
+evidences:
+  - id: "ev-motor-police"
+    name: "交警部门出具的《道路交通事故认定书》"
+    purpose: "明确双方事故责任比例，是启动代位追偿或理赔诉讼的基石证据"
+    level: "required"
+    howToCollect: "通过「交管 12123」App 下载带电子印章的正式事故认定书 PDF 并打印留存。"
+  - id: "ev-motor-quote"
+    name: "4S 店/正规修理厂拆解受损照片、维修明细报价单与正规发票"
+    purpose: "证明实际必要维修费用，反驳保险公司恶意压价或强推副厂件"
+    level: "required"
+    howToCollect: "拆解受损部位时让修理厂拍照留证（含车牌及损坏件编码），切勿先签字认可明显偏低的定损单。"
+  - id: "ev-motor-refuse"
+    name: "对方全责耍赖不赔记录 / 保司推诿代位追偿或压价录音"
+    purpose: "证明存在启动代位追偿的法定前提，或保险公司违规推诿拖延"
+    level: "required"
+    howToCollect: "微信文字催告全责方垫付/配合走保险并截图；拨打自家保险客服申请代位追偿并开启通话录音。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "向保险公司提交《代位追偿申请书 / 定损核损异议函》"
+    description: "正式书面提交诉求与《事故认定书》、4S店维修明细，要求依据《保险法》第 60 条启动代位追偿，或依第 23 条在法定时限内给出合理核损回复。"
+    templateIds: ["tpl:insurance:motor-subrogation-apply"]
+  - step: 2
+    level: "complaint"
+    title: "保司推诿代位追偿或恶意压价：直接向 12378 实名投诉"
+    description: "在 12378 投诉单中写明报案号、理赔员拒办代位追偿或强制使用副厂件的录音事实，要求总部消保限期督办。"
+    templateIds: ["tpl:insurance:12378-complaint"]
+  - step: 3
+    level: "legal"
+    title: "协商无果：携带维修发票与事故认定书提起交通事故/保险诉讼"
+    description: "法院审查车损维修通常以正规 4S 店实际合理维修发票及司法鉴定为准，不会单方偏信保险公司的内部压价标准。"
+    templateIds: ["tpl:insurance:lawsuit-draft"]

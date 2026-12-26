@@ -1,0 +1,148 @@
+id: "scenario:labor:probation-and-pip"
+category: "labor"
+subCategory: "dismissal"
+title: "试用期突击辞退 & PIP（绩效改进计划）逼走套路"
+shortTitle: "试用期与PIP陷阱"
+summary: "入职满 58 天突然被通知「试用期不合格」，或老员工被恶意打低绩效塞进完不成的 PIP 逼离职时的反制策略与签字技巧。"
+searchTags: ["试用期辞退", "试用期开除", "PIP", "绩效改进计划", "不符合录用条件", "不胜任工作", "恶意打低绩效"]
+
+statuteOfLimitations:
+  duration: "1 年"
+  note: "劳动仲裁时效为 1 年；试用期被违法解除虽然工作不满半年（N = 0.5），但违法解除 2N 依然可以拿回 1 个月整工资！"
+
+firstActions:
+  - id: "fa-pp-1"
+    window: "被塞 PIP / 谈转正前"
+    title: "绝不盲签《PIP 绩效改进计划》或《自认不胜任说明》，先要求书面亮出「入职录用条件」"
+    detail: "谈话全程录音，直接礼貌追问：「请问我入职时签字确认的具体量化《录用条件》在哪里？能否发我一份书面对照？」对目标畸高、根本无法完成的 PIP 书面注明「对考核标准及结果有异议」。"
+    why: "试用期合法辞退必须证明「入职前已公示量化录用条件 + 客观不达标」，大多数公司根本拿不出，签了 PIP 反而等于亲手帮它补齐辞退证据！"
+  - id: "fa-pp-2"
+    window: "收到打低绩效通知 24 小时内"
+    title: "立刻抢救备份自己试用期全部工作产出、上线记录与好评截图"
+    detail: "把周报、项目交付文档、代码提交/成单数据、客户或同事的表扬邮件全部截屏归档到私人设备。"
+    why: "一旦被突然断网踢群，你手里留下的客观产出就是反驳「不符合录用条件」和「恶意打 C」的最强铁证。"
+  - id: "fa-pp-3"
+    window: "被口头劝退时"
+    title: "拒绝「好聚好散自己提离职」，要求公司出具盖章书面《解除劳动合同通知书》"
+    detail: "如果 HR 威胁「不自己离职背调不好看」，继续录音并平静表示自己遵守劳动法，请公司走正规书面解除流程。"
+    why: "试用期违法解除同样要赔 2N（满半年即 1~2 个月工资），只要你不主动签辞职，主动权就在你手里。"
+
+urgentWarnings:
+  - "【收到 PIP 千万别冲动拒签或大骂领导！】小红书/知乎无数人因为气愤直接拒签 PIP，结果被公司定性为「不服从工作安排严重违纪」零赔偿开除！正确做法：正常签收，并在签字旁手写注明「仅代表已知悉，本人对考核结果及指标合理性持有异议」！"
+  - "【试用期绝不是公司想开就开的免死金牌！】依据《劳动合同法》第 21 条，公司必须在入职时向你书面公示明确、可量化的「录用条件」，并举证你具体哪条不达标；拿不出公示录用条件直接辞退就是违法解除（2N）！"
+  - "【被通知当天绝不交电脑、不写自愿离职】在拿到盖公章的书面解除通知前照常打卡，立刻备份自己试用期/日常交付的项目邮件、日报周报和同事好评记录！"
+
+confrontationScripts:
+  - id: "sc-pp-1"
+    tag: "反杀试用期突击开除 · 逼公司亮出「录用条件」"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「领导觉得你试用期不太合适/沟通风格不太匹配，今天办一下离职手续吧，试用期没赔偿的。」"
+    sayThis: "HR/领导您好，依据《劳动合同法》第二十一条，试用期解除必须向劳动者说明法定理由，且公司必须拿出我入职时签字确认过的书面《录用条件》以及客观量化不合格的铁证，不能凭一句「觉得不合适」就辞退。麻烦请公司出具盖公章的书面《解除劳动合同通知书》，写明我具体不符合哪一条已公示的录用条件；如果拿不出来，公司单方辞退依法构成违法解除，需要按 2N 支付赔偿金！"
+    whyItWorks: "绝大多数中小公司根本没有做过严谨的「入职录用条件签字公示 + 客观量化考核」，你一精准点破《劳动合同法》第 21 条举证死穴，HR 立刻心虚！"
+  - id: "sc-pp-2"
+    tag: "化解 PIP 陷阱 · 留痕反击「不可能完成的指标」"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "「你上季度绩效打了 C，接下来进入 1 个月 PIP，指标是业绩翻三倍，达不到就按不胜任辞退！」"
+    sayThis: "领导/HR 您好，这份 PIP 通知我已签收知悉，但我在签收时已书面注明对前期考核结果及本次 PIP 指标的合理性持有异议：该指标远超同岗位正常平均水平且缺少必要资源支持。接下来我会照常积极履职并每日邮件同步工作进展与遇到的客观阻碍，同时请公司提供我过往绩效打 C 的具体量化打分依据。"
+    whyItWorks: "既避免了「拒签被反咬违纪」，又通过每天邮件留痕坐实「你积极履职 + 公司恶意设置不可能完成的指标」，哪怕公司事后拿 PIP 辞退，在仲裁庭上也极易被判违法解除 2N！"
+  - id: "sc-pp-3"
+    tag: "破「不胜任直接开除」法律红线"
+    channel: "现场/电话（建议录音）"
+    whenTheySay: "「你 PIP 没通过，证明不能胜任工作，今天直接解除合同，一分钱不赔！」"
+    sayThis: "即便公司真的能证明「不能胜任工作」，依据《劳动合同法》第四十条，公司也必须先经过培训或合理调岗，再次证明仍不能胜任后，还要提前 30 天书面通知并依法支付 N+1 经济补偿，绝不可能「一分钱不赔」！如果公司跳过法定程序今天强行辞退，就属于第八十七条违法解除，我要依法申请仲裁主张 2N！"
+    whyItWorks: "彻底戳破 HR 拿「不胜任工作」当「严重违纪零赔偿开除」来糊弄员工的常见偷换概念套路！"
+
+lawRefs:
+  - "law:lcl:21"
+  - "law:lcl:40"
+  - "law:lcl:47"
+  - "law:lcl:87"
+
+caseRefs:
+  - "case:labor:probation-no-criteria"
+
+questions:
+  - id: "trapType"
+    label: "1. 你目前正面临哪种辞退/考核套路？"
+    type: "single_choice"
+    defaultValue: "probation_no_criteria"
+    options:
+      - value: "probation_no_criteria"
+        label: "试用期被以「不合适/不符合录用条件」突然开除（入职未签具体量化录用条件）"
+      - value: "pip_trap"
+        label: "被恶意打低绩效并塞进指标离谱的 PIP（绩效改进计划）企图零赔偿/低价辞退"
+      - value: "probation_too_long"
+        label: "试用期约定违法超长（如 1 年合同却约了 6 个月试用期，或干完一个试用期又被延长）"
+  - id: "monthsWorked"
+    label: "2. 你在公司实际已工作了几个月？"
+    type: "number"
+    defaultValue: 3
+    min: 1
+    max: 360
+    unit: "个月"
+  - id: "monthlySalary"
+    label: "3. 你的税前月工资是多少？（元）"
+    type: "number"
+    defaultValue: 12000
+    min: 500
+    max: 500000
+    unit: "元/月"
+
+outcomes:
+  - id: "out-pp-probation"
+    when: "trapType == 'probation_no_criteria'"
+    severity: "high"
+    title: "极大概率构成「违法解除」！试用期照样可以主张 2N 赔偿金"
+    description: "公司拿不出入职签字公示的具体录用条件和客观不合格铁证，在试用期单方辞退依然违反《劳动合同法》第 21 条，依法应按第 87 条支付 2N 赔偿金（工作不满 6 个月 N=0.5，2N 即 1 个月整工资）。"
+    lawRefs: ["law:lcl:21", "law:lcl:87", "law:lcl:47"]
+    calculatorId: "labor-2n"
+
+  - id: "out-pp-pip"
+    when: "trapType == 'pip_trap'"
+    severity: "high"
+    title: "切勿拒签 PIP 也绝不自愿离职！带异议签收 + 留存积极履职邮件，逼出 N+1 或仲裁 2N"
+    description: "即便真的「不能胜任工作」，公司也必须依法走完「考核不胜任 → 培训或调岗 → 仍不胜任 → 提前 30 天书面通知（或 +1）+ 支付 N」的极严流程，一步走错即构成违法解除 2N！"
+    lawRefs: ["law:lcl:40", "law:lcl:87", "law:lcl:47"]
+    calculatorId: "labor-2n"
+
+  - id: "out-pp-long"
+    when: "trapType == 'probation_too_long'"
+    severity: "high"
+    title: "违法约定/延长试用期！依法可主张按转正工资补发差额 + 违法约定试用期赔偿金"
+    description: "依据《劳动合同法》第 19 条、第 83 条：合同满 3 个月不满 1 年试用期不得超 1 个月；满 1 年不满 3 年不得超 2 个月；3 年以上不得超 6 个月；同一用人单位与同一劳动者只能约定一次试用期！违法超出的试用期已履行的，公司须按转正工资标准额外支付赔偿金！"
+    lawRefs: ["law:lcl:21", "law:lcl:87"]
+    calculatorId: "labor-2n"
+
+evidences:
+  - id: "ev-pp-onboard"
+    name: "劳动合同、Offer、岗位说明书（核实是否有书面签字的录用条件）"
+    purpose: "证明公司入职时并未明确公示可量化的录用条件或试用期约定违法"
+    level: "required"
+    howToCollect: "翻出全部入职签署文件拍照留存，若未发劳动合同副本，立刻索要或录屏确认。"
+  - id: "ev-pp-work"
+    name: "日常工作交付记录、周报邮件、需求完成截图与同事/客户正向反馈"
+    purpose: "推翻公司主观抹黑「不能胜任工作 / 不符合录用条件」的借口"
+    level: "required"
+    howToCollect: "离职/收回权限前，把核心工作成果、带有异议备注的 PIP 签收页拍照或转发个人邮箱留证（注意绝不拷走公司商业机密代码/客户名单）。"
+  - id: "ev-pp-dismiss"
+    name: "HR/主管辞退谈话录音及盖章书面解除通知书"
+    purpose: "锁定公司单方解除理由与日期，防止被篡改为个人自愿离职"
+    level: "required"
+    howToCollect: "全程保持平和录音，引导对方亲口说出辞退原因与最后工作日。"
+
+actionSteps:
+  - step: 1
+    level: "negotiate"
+    title: "理性亮出第 21 / 40 条法条，发书面沟通函谈判"
+    description: "不撕破脸也不妥协，明确告知公司已核查入职文件与法律举证要求，争取体面协商补偿。"
+    templateIds: ["tpl:labor:dismissal-negotiate"]
+  - step: 2
+    level: "complaint"
+    title: "若同步存在扣薪/违法延长试用期，向 12333 劳动监察举报"
+    description: "违法约定超长试用期、克扣试用期工资可直接由劳动监察责令限期整改。"
+    templateIds: ["tpl:labor:12333-complaint"]
+  - step: 3
+    level: "legal"
+    title: "免费申请劳动仲裁，主张 2N 违法解除赔偿金"
+    description: "劳动仲裁零费用，携完整工作成果、工资流水与辞退录音即可向当地仲裁委提交申请。"
+    templateIds: ["tpl:labor:arbitration-app"]

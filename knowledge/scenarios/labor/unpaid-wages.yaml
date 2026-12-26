@@ -1,0 +1,144 @@
+id: "scenario:labor:unpaid-wages"
+category: "labor"
+subCategory: "wages"
+title: "拖欠工资 / 不签劳动合同 / 欠缴社保"
+shortTitle: "欠薪与未签合同"
+summary: "遇到发薪日一拖再拖、离职克扣工资、入职不签合同或不缴社保时，合法「被迫离职」并拿回工资与补偿。"
+searchTags: ["拖欠工资", "欠薪", "未签合同", "双倍工资", "不交社保", "被迫解除"]
+
+statuteOfLimitations:
+  duration: "1 年（拖欠工资在职期间不受 1 年限制）"
+  note: "劳动关系存续期间因拖欠劳动报酬发生争议的，不受 1 年仲裁时效限制；但劳动关系终止的，应当自终止之日起 1 年内提出。"
+
+firstActions:
+  - id: "fa-uw-1"
+    window: "发现欠薪/没签合同当天"
+    title: "第一时间盘点并备份能证明「我在这里上班+月薪多少」的三件套"
+    detail: "立刻导出银行/微信工资入账流水、截屏工作群沟通与派活记录、拍下工牌/考勤机/打卡页面及社保参保状态截图，全部同步云端备份。"
+    why: "没签书面合同时，黑心老板第一步就会否认「你是我们公司员工」；先把事实劳动关系钉死，双倍工资和欠薪才跑不掉。"
+  - id: "fa-uw-2"
+    window: "催薪沟通时"
+    title: "用微信文字或录音让老板/财务亲口确认「欠了哪几个月、一共多少钱」"
+    detail: "发一条平和的核对消息：「老板/财务您好，麻烦核对一下目前拖欠我 X 月至 X 月工资共 XXXX 元，预计什么时候能发？」引导对方回复确认具体金额或承认拖欠。"
+    why: "只要对方在文字或录音里承认了欠薪事实和金额，相当于白送你一张现成的欠条，劳动监察和仲裁直接一锤定音。"
+  - id: "fa-uw-3"
+    window: "决定离职追讨前"
+    title: "绝不草率提「个人原因辞职」，先定好路线再发 EMS《被迫解除劳动关系通知书》"
+    detail: "如果要拿 N 倍经济补偿，必须按法条写明因「未及时足额支付劳动报酬 / 未依法缴纳社保」被迫解除，并通过中国邮政 EMS 寄送公司注册地保留签收回执。"
+    why: "一旦手滑在系统里点了「个人原因离职」，几万块的 N 倍经济补偿金会直接作废！"
+
+urgentWarnings:
+  - "因为欠薪/不买社保想走人时，千万不要在 OA 里选「个人原因离职」！必须走《被迫解除劳动关系通知书》，否则白白丢掉 N 倍经济补偿！"
+  - "寄送《被迫解除劳动关系通知书》强烈建议用中国邮政 EMS 寄往公司工商注册地址，并在快递面单「内件品名」栏亲笔写清《被迫解除劳动关系通知书》。"
+  - "老板口头承诺「下个月一定发」不可轻信，务必让对方在微信里确认欠薪金额或签书面欠条。"
+
+confrontationScripts:
+  - id: "sc-uw-1"
+    tag: "套话固证 · 微信锁定精确欠薪金额"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "（老板总口头画饼：「最近回款慢，下周一定发，别急！」）"
+    sayThis: "X总，理解公司周转不容易，但我这边房租生活费确实顶不住了。我跟财务核对了一下，目前公司还拖欠我 X 月至 X 月工资共计人民币 XX 元，您看这个金额没错吧？具体最晚哪一天能到账，您给我个准信我也好安排。"
+    whyItWorks: "不直接掀桌子，先用「体谅+核对数字」让老板亲口在微信文字里承认欠薪月份与具体金额！一旦对方回「没错/下周五前发」，这张截图就是仲裁庭上铁板钉钉的自认欠条！"
+  - id: "sc-uw-2"
+    tag: "反杀「不签合同」与「主动离职陷阱」"
+    channel: "现场/电话/微信通用"
+    whenTheySay: "「不发工资你嫌慢可以自己提离职啊，门在那边！」"
+    sayThis: "我不会以个人原因主动离职。依据《劳动合同法》第三十八条、第四十六条，公司未及时足额支付劳动报酬且未依法缴纳社保，劳动者有权发送《被迫解除劳动关系通知书》，公司不仅要结清全部欠薪，还要依法支付 N 倍经济补偿；另外入职满 1 个月未签书面合同依法还涉及第八十二条双倍工资差额。希望公司本周内先把欠薪结清，避免把事情扩大到劳动监察和仲裁。"
+    whyItWorks: "老板故意拖薪就是想逼你「受不了自己辞职省下赔偿金」。你直接亮明懂《被迫解除》和《双倍工资》，彻底粉碎对方逼你白走的算盘。"
+  - id: "sc-uw-3"
+    tag: "最后通牒 · 亮出欠薪举报与 EMS 送达"
+    channel: "微信/文字（截图留证）"
+    whenTheySay: "（约定发薪日再次跳票，财务已读不回）"
+    sayThis: "X总/财务您好，约定发薪日已过，拖欠的 XX 元工资仍未到账。如果明天下午 5 点前仍未结清，我将同步通过「国务院客户端-全国根治欠薪线索反映平台」与 12333 实名举报，并正式通过 EMS 向公司注册地邮寄《被迫解除劳动关系通知书》提起劳动仲裁。"
+    whyItWorks: "全国根治欠薪平台直通当地人社执法大队，对恶意欠薪企业有直接约谈与信用惩戒威慑，明确截止时间点往往能逼出回款。"
+
+lawRefs:
+  - "law:lcl:38"
+  - "law:lcl:46"
+  - "law:lcl:47"
+  - "law:lcl:82"
+
+caseRefs:
+  - "case:labor:forced-resign-unpaid"
+
+questions:
+  - id: "unpaidAmount"
+    label: "1. 公司目前累计拖欠或克扣你多少工资？（元）"
+    type: "number"
+    defaultValue: 12000
+    min: 0
+    max: 1000000
+    unit: "元"
+  - id: "noSocialSecurity"
+    label: "2. 公司是否未依法为你缴纳社保（含漏缴、断缴）？"
+    type: "boolean"
+    defaultValue: true
+  - id: "hasWrittenContract"
+    label: "3. 入职满 1 个月后，公司和你签了书面劳动合同吗？"
+    type: "boolean"
+    defaultValue: false
+  - id: "monthsWorked"
+    label: "4. 你在这家公司一共工作了几个月？"
+    type: "number"
+    defaultValue: 8
+    min: 1
+    max: 360
+    unit: "个月"
+  - id: "monthlySalary"
+    label: "5. 你的月均应发税前工资大约是多少？（元）"
+    type: "number"
+    defaultValue: 8000
+    min: 500
+    max: 500000
+    unit: "元/月"
+
+outcomes:
+  - id: "out-forced-n"
+    when: "unpaidAmount > 0 || noSocialSecurity == true"
+    severity: "high"
+    title: "你可以依法发送《被迫解除劳动关系通知书》，拿回欠薪 + N 倍经济补偿！"
+    description: "依据《劳动合同法》第三十八条、第四十六条，公司未及时足额支付劳动报酬或未依法缴纳社保，你有权书面提出被迫解除劳动合同，除追讨全部欠薪外，还可主张经济补偿 N。"
+    lawRefs: ["law:lcl:38", "law:lcl:46", "law:lcl:47"]
+    calculatorId: "labor-unpaid-and-n"
+
+  - id: "out-unpaid-double-wage"
+    when: "hasWrittenContract == false && monthsWorked >= 2"
+    severity: "high"
+    title: "叠加武器：未签书面劳动合同，可额外主张双倍工资差额！"
+    description: "入职满 1 个月未签书面劳动合同，依法可从第 2 个月起主张每月额外 1 倍的工资差额（最多 11 个月）。"
+    lawRefs: ["law:lcl:82"]
+    calculatorId: "labor-double-wage"
+
+evidences:
+  - id: "ev-wage-contract"
+    name: "劳动关系与薪资约定证据（Offer、入职表、聊天定薪截图、工牌）"
+    purpose: "证明入职时间、岗位及约定工资标准"
+    level: "required"
+    howToCollect: "保存招聘软件沟通记录、录用通知、每月工资条照片或财务发薪截图。"
+  - id: "ev-bank-flow"
+    name: "银行工资流水及欠薪催讨记录"
+    purpose: "证明历史发薪规律及实际拖欠金额"
+    level: "required"
+    howToCollect: "微信文字向财务/老板核对：「X总，目前公司还欠我 X 月至 X 月工资共计 XX 元，请问什么时候发？」保留对方回复。"
+  - id: "ev-ss-record"
+    name: "社保参保缴费明细（若涉及欠缴/未缴）"
+    purpose: "证明公司未依法足额按时缴纳社会保险"
+    level: "recommended"
+    howToCollect: "在支付宝/微信「电子社保卡」或当地人社 App 一键下载参保缴费证明 PDF。"
+
+actionSteps:
+  - step: 1
+    level: "complaint"
+    title: "先走欠薪快速通道（12333 / 劳动监察）"
+    description: "单纯追讨欠薪，可先通过 12333 或微信「国务院客户端」欠薪线索反映平台实名举报，由劳动监察大队直接约谈公司限期支付。"
+    templateIds: ["tpl:labor:12333-complaint"]
+  - step: 2
+    level: "legal"
+    title: "邮寄《被迫解除劳动关系通知书》（固定被动离职证据）"
+    description: "决定离开并主张 N 倍经济补偿时，务必先用中国邮政 EMS 寄送书面通知书，确认公司签收后再正式交接离岗。"
+    templateIds: ["tpl:labor:forced-resignation"]
+  - step: 3
+    level: "legal"
+    title: "提起劳动仲裁，一并追讨欠薪 + N + 双倍工资"
+    description: "携带仲裁申请书、EMS 签收凭证、流水及证据清单，向当地劳动仲裁委免费申请立案。"
+    templateIds: ["tpl:labor:arbitration-app"]

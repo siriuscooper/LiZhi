@@ -1,0 +1,938 @@
+# 理直 (LiZhi) 大白话搜索映射词典（含保险 4 大垂直赛道 9 大真实场景词库）
+
+stopWords:
+  - "怎么办"
+  - "咋办"
+  - "气死我了"
+  - "好气"
+  - "无语"
+  - "求助"
+  - "请问"
+  - "各位"
+  - "大家"
+  - "真的"
+  - "太坑了"
+  - "能不能"
+  - "可以吗"
+  - "是不是"
+  - "为什么"
+
+exactPhrases:
+  # -------- 职场劳动 --------
+  - target: "scenario:labor:illegal-dismissal"
+    weight: 14
+    phrases:
+      - "口头辞退"
+      - "口头开除"
+      - "炒鱿鱼"
+      - "被优化"
+      - "暴力裁员"
+      - "违法辞退"
+      - "逼签自愿离职"
+      - "移出工作群"
+      - "踢出工作群"
+      - "变相逼走"
+      - "强制调岗降薪"
+      - "2N"
+      - "N+1"
+
+  - target: "scenario:labor:unpaid-wages"
+    weight: 14
+    phrases:
+      - "拖欠工资"
+      - "欠薪"
+      - "不发工资"
+      - "克扣工资"
+      - "没签合同"
+      - "未签劳动合同"
+      - "不签合同"
+      - "双倍工资"
+      - "不买社保"
+      - "不交社保"
+      - "欠缴社保"
+      - "被迫离职"
+      - "被迫解除"
+
+  - target: "scenario:labor:probation-and-pip"
+    weight: 16
+    phrases:
+      - "试用期辞退"
+      - "试用期开除"
+      - "不符合录用条件"
+      - "PIP"
+      - "绩效改进计划"
+      - "恶意打低绩效"
+      - "绩效打C"
+      - "延长试用期"
+
+  - target: "scenario:labor:year-end-bonus"
+    weight: 16
+    phrases:
+      - "年终奖"
+      - "十三薪"
+      - "克扣年终奖"
+      - "发放日不在职"
+      - "不发年终奖"
+      - "绩效奖金克扣"
+
+  - target: "scenario:labor:resignation-cert-and-noncompete"
+    weight: 16
+    phrases:
+      - "离职证明"
+      - "卡离职证明"
+      - "扣押离职证明"
+      - "不给开离职证明"
+      - "竞业协议"
+      - "竞业限制"
+      - "竞业补偿金"
+      - "背调威胁"
+
+  - target: "scenario:labor:overtime-and-annual-leave"
+    weight: 16
+    phrases:
+      - "加班费"
+      - "调休作废"
+      - "调休过期"
+      - "调休清零"
+      - "未休年假"
+      - "年假清零"
+      - "年假三倍工资"
+      - "销售提成"
+      - "克扣提成"
+
+  - target: "scenario:labor:maternity-protection"
+    weight: 16
+    phrases:
+      - "孕期辞退"
+      - "怀孕被辞退"
+      - "怀孕被开除"
+      - "三期女职工"
+      - "生育津贴"
+      - "产假工资"
+      - "保胎假"
+      - "哺乳期辞退"
+
+  - target: "scenario:labor:work-injury"
+    weight: 16
+    phrases:
+      - "工伤认定"
+      - "工伤赔偿"
+      - "上下班车祸"
+      - "上班受伤"
+      - "没买工伤保险"
+      - "停工留薪期"
+      - "劳动能力鉴定"
+
+  - target: "scenario:labor:medical-leave-protection"
+    weight: 16
+    phrases:
+      - "医疗期"
+      - "病假辞退"
+      - "请病假被开除"
+      - "病假工资"
+      - "请病假扣工资"
+      - "不批病假"
+
+  - target: "scenario:labor:malicious-transfer-paycut"
+    weight: 16
+    phrases:
+      - "恶意调岗"
+      - "单方降薪"
+      - "异地外派"
+      - "调岗降薪"
+      - "侮辱性调岗"
+      - "调岗不去算旷工"
+      - "N+0"
+
+  - target: "scenario:labor:social-security-violation"
+    weight: 16
+    phrases:
+      - "社保最低基数"
+      - "补缴社保"
+      - "公积金补缴"
+      - "不交公积金"
+      - "自愿放弃社保"
+      - "放弃社保声明"
+      - "社保补贴"
+      - "税务局举报社保"
+
+  - target: "scenario:labor:fake-contractor-outsourcing"
+    weight: 16
+    phrases:
+      - "签个体户"
+      - "注册个体工商户"
+      - "灵活用工"
+      - "承揽协议"
+      - "假外包真派遣"
+      - "确认事实劳动关系"
+      - "劳务派遣退回"
+
+  - target: "scenario:labor:offer-fine-training-trap"
+    weight: 16
+    phrases:
+      - "Offer毁约"
+      - "撤销Offer"
+      - "培训费违约金"
+      - "岗前培训违约金"
+      - "迟到罚款"
+      - "乐捐罚款"
+      - "违法扣工资"
+      - "三方毁约"
+
+  # -------- 租房居住 --------
+  - target: "scenario:rent:deposit-withheld"
+    weight: 14
+    phrases:
+      - "提灯定损"
+      - "不退押金"
+      - "扣押金"
+      - "恶意克扣押金"
+      - "房东扣押金"
+      - "中介扣押金"
+      - "正常损耗扣钱"
+      - "二房东扣押金"
+
+  - target: "scenario:rent:formaldehyde-chuanchuan"
+    weight: 16
+    phrases:
+      - "串串房"
+      - "甲醛超标"
+      - "甲醛房"
+      - "白血病套房"
+      - "CMA检测"
+      - "家电损坏房东拒修"
+      - "空调坏了房东不修"
+      - "热水器坏了房东不修"
+
+  - target: "scenario:rent:early-termination-penalty"
+    weight: 16
+    phrases:
+      - "提前退租"
+      - "天价违约金"
+      - "违约金过高"
+      - "租房违约金"
+      - "转租止损"
+
+  - target: "scenario:rent:sublandlord-runaway"
+    weight: 16
+    phrases:
+      - "二房东跑路"
+      - "长租公寓爆雷"
+      - "暴力换锁"
+      - "原房东赶人"
+      - "拉闸断电"
+      - "房东换锁"
+
+  # -------- 消费维权 --------
+  - target: "scenario:consumer:prepaid-refund"
+    weight: 14
+    phrases:
+      - "退一赔三"
+      - "预付卡退费"
+      - "办卡不退"
+      - "健身房跑路"
+      - "职业闭店人"
+      - "健身卡退费"
+      - "教培退费"
+      - "网购假货"
+      - "买到假货"
+      - "虚假宣传"
+      - "商家跑路"
+
+  - target: "scenario:consumer:food-safety-tenfold"
+    weight: 16
+    phrases:
+      - "食品安全"
+      - "十倍赔偿"
+      - "退一赔十"
+      - "一千元保底"
+      - "过期食品"
+      - "外卖吃出虫子"
+      - "吃出异物"
+      - "发霉变质"
+      - "三无食品"
+
+  - target: "scenario:consumer:concert-ticket-refund"
+    weight: 16
+    phrases:
+      - "演唱会退票"
+      - "柱子票"
+      - "大麦退票"
+      - "猫眼退票"
+      - "视线遮挡"
+      - "演出票不退"
+      - "退票手续费"
+
+  - target: "scenario:consumer:medical-beauty-refund"
+    weight: 16
+    phrases:
+      - "医美退费"
+      - "美容院退费"
+      - "拼房套路"
+      - "非法行医"
+      - "水光针"
+      - "热玛吉假货"
+      - "美容贷"
+      - "医美烂脸"
+
+  - target: "scenario:digital:telecom-portability"
+    weight: 16
+    phrases:
+      - "携号转网"
+      - "8元保号套餐"
+      - "改低价套餐"
+      - "12300"
+      - "工信部投诉"
+      - "静默扣费"
+      - "靓号低消"
+      - "老用户不能办"
+
+  - target: "scenario:digital:express-loss-valuation"
+    weight: 16
+    phrases:
+      - "快递丢件"
+      - "快递损坏"
+      - "快递保价"
+      - "保价陷阱"
+      - "12305"
+      - "国家邮政局"
+      - "三倍运费"
+      - "未经同意放驿站"
+      - "虚假签收"
+
+  - target: "scenario:digital:secondhand-refund-abuse"
+    weight: 16
+    phrases:
+      - "闲鱼到手刀"
+      - "到手刀"
+      - "恶意仅退款"
+      - "仅退款白嫖"
+      - "调包退货"
+      - "闲鱼小法庭"
+
+  - target: "scenario:digital:flight-hotel-refund"
+    weight: 16
+    phrases:
+      - "机票退改"
+      - "病退机票"
+      - "酒店不可取消"
+      - "大数据杀熟"
+      - "特价机票不给退"
+
+  - target: "scenario:digital:flight-delay-overbooking"
+    weight: 17
+    phrases:
+      - "航班延误"
+      - "航班取消"
+      - "航班超售"
+      - "超售甩客"
+      - "超售拒载"
+      - "行李摔坏"
+      - "托运行李损坏"
+      - "行李丢失"
+      - "备降不管住宿"
+      - "经停延误"
+      - "延误不给住宿"
+
+  - target: "scenario:digital:telecom-broadband-and-card-lock"
+    weight: 17
+    phrases:
+      - "宽带销户"
+      - "宽带拆机"
+      - "宽带违约金"
+      - "宽带自动续约"
+      - "光猫费"
+      - "强扣光猫"
+      - "异地销户"
+      - "保护性停机"
+      - "手机卡停机"
+      - "手机卡局停"
+      - "二次实名"
+      - "宽带网速不达标"
+      - "宽带限速"
+
+  - target: "scenario:rent:public-smoking-secondhand"
+    weight: 17
+    phrases:
+      - "公共场所吸烟"
+      - "公共场合吸烟"
+      - "室内抽烟"
+      - "室内吸烟"
+      - "餐厅抽烟"
+      - "饭店抽烟"
+      - "二手烟"
+      - "楼道抽烟"
+      - "电梯抽烟"
+      - "高铁抽烟"
+      - "高铁吸烟"
+      - "动车抽烟"
+      - "电子烟举报"
+
+  - target: "scenario:rent:property-power-cutoff"
+    weight: 16
+    phrases:
+      - "物业断水断电"
+      - "物业停电"
+      - "物业停水"
+      - "物业锁车"
+      - "停门禁卡"
+      - "停电梯卡"
+      - "公共收益不公示"
+
+  - target: "scenario:rent:renovation-hidden-costs"
+    weight: 16
+    phrases:
+      - "装修增项"
+      - "恶意增项"
+      - "低价全包"
+      - "装修停工"
+      - "闭口合同"
+      - "装修偷换材料"
+
+  - target: "scenario:consumer:training-loan-trap"
+    weight: 16
+    phrases:
+      - "培训贷"
+      - "先学后付"
+      - "0元入学"
+      - "副业培训骗局"
+      - "诚学信付"
+      - "分期退课"
+      - "包接单骗局"
+
+  - target: "scenario:consumer:appliance-repair-scam"
+    weight: 16
+    phrases:
+      - "维修刺客"
+      - "家电维修骗局"
+      - "空调加氟骗局"
+      - "开锁刺客"
+      - "疏通管道天价"
+      - "小病大修"
+
+  - target: "scenario:consumer:car-rental-and-used-car"
+    weight: 16
+    phrases:
+      - "租车划痕"
+      - "租车押金"
+      - "租车停运损失"
+      - "二手车调表"
+      - "事故车退一赔三"
+      - "4S店金融服务费"
+      - "按现状交付"
+
+  - target: "scenario:consumer:sick-pet-scam"
+    weight: 16
+    phrases:
+      - "星期狗"
+      - "星期猫"
+      - "买狗细小"
+      - "买猫猫瘟"
+      - "动物检疫合格证明"
+      - "免费领养猫粮分期"
+
+  # -------- 保险垂直赛道 ①：机动车保险 --------
+  - target: "scenario:insurance:motor-jiaoqiang-refusal"
+    weight: 15
+    phrases:
+      - "拒保交强险"
+      - "摩托车交强险"
+      - "电摩交强险"
+      - "捆绑驾意险"
+      - "搭售驾意险"
+      - "强制搭售"
+      - "单买交强险"
+      - "新能源车险拒保"
+      - "电车拒保"
+      - "车险好投保"
+
+  - target: "scenario:insurance:motor-tongchou-scam"
+    weight: 15
+    phrases:
+      - "车险统筹"
+      - "统筹险"
+      - "交通安全统筹"
+      - "安全统筹单"
+      - "互助服务协议"
+      - "假车险"
+      - "统筹退费"
+      - "统筹公司跑路"
+
+  - target: "scenario:insurance:motor-claim-subrogation"
+    weight: 15
+    phrases:
+      - "代位追偿"
+      - "压低定损"
+      - "定损压价"
+      - "强换副厂件"
+      - "副厂件"
+      - "拆车件"
+      - "核损通知书"
+      - "搁浅车"
+      - "对方全责不赔"
+      - "全责耍赖"
+      - "车险定损坑"
+
+  # -------- 保险垂直赛道 ②：人身健康险 --------
+  - target: "scenario:insurance:health-non-disclosure"
+    weight: 15
+    phrases:
+      - "健康告知"
+      - "未如实告知"
+      - "两年不可抗辩"
+      - "甲状腺结节拒赔"
+      - "体检异常拒赔"
+      - "倒推既往症"
+      - "等待期拒赔"
+      - "病历写错"
+      - "调查授权书"
+      - "医疗资料调查授权"
+
+  - target: "scenario:insurance:health-medicare-card-loan"
+    weight: 16
+    phrases:
+      - "医保卡外借"
+      - "借医保卡买药"
+      - "帮父母买药"
+      - "帮家人买降压药"
+      - "医保卡代买药"
+      - "医保刷卡拒赔"
+
+  - target: "scenario:insurance:health-external-drug"
+    weight: 16
+    phrases:
+      - "院外购药"
+      - "外购药拒赔"
+      - "靶向药拒赔"
+      - "院外特药"
+      - "指定药房"
+      - "院内无药"
+
+  - target: "scenario:insurance:motor-carpool-and-nonmedicare"
+    weight: 16
+    phrases:
+      - "顺风车拒赔"
+      - "改变使用性质"
+      - "非医保用药"
+      - "自费药免赔"
+      - "停运损失"
+      - "网约车拒赔"
+
+  - target: "scenario:insurance:lifestyle-delivery-rider"
+    weight: 16
+    phrases:
+      - "外卖骑手保险"
+      - "3元日结险"
+      - "众包险"
+      - "骑手猝死拒赔"
+      - "不在接单时段"
+      - "骑手保险拒赔"
+      - "新职伤"
+
+  - target: "scenario:insurance:health-clause-delay"
+    weight: 15
+    phrases:
+      - "免责条款拒赔"
+      - "不利解释原则"
+      - "理赔拖延"
+      - "拖延理赔"
+      - "30日核定"
+      - "不给拒赔通知书"
+      - "入院小结"
+      - "重疾定义拒赔"
+      - "暴发性心肌炎"
+
+  # -------- 保险垂直赛道 ③：互联网套路保 & 分红险误导 --------
+  - target: "scenario:insurance:misselling-auto-deduct"
+    weight: 15
+    phrases:
+      - "首月1元"
+      - "首月一元"
+      - "0元领保障"
+      - "自动扣费"
+      - "免密扣款"
+      - "骗老人买保险"
+      - "老人不知情扣费"
+      - "套路保"
+
+  - target: "scenario:insurance:misselling-dividend-refund"
+    weight: 15
+    phrases:
+      - "分红险退保"
+      - "万能险退保"
+      - "银行存款变保险"
+      - "存定期变买保险"
+      - "存款化包装"
+      - "销售误导退保"
+      - "代签名退保"
+      - "调取双录"
+      - "代理退保"
+      - "全额退保"
+
+  # -------- 保险垂直赛道 ④：意外险猝死 & 宠物险 --------
+  - target: "scenario:insurance:lifestyle-accident-sudden-death"
+    weight: 15
+    phrases:
+      - "意外险猝死"
+      - "猝死拒赔"
+      - "24小时内身故"
+      - "48小时内身故"
+      - "猝死不算意外"
+
+  - target: "scenario:insurance:lifestyle-pet-insurance"
+    weight: 15
+    phrases:
+      - "宠物险"
+      - "宠物医疗险"
+      - "宠物医保"
+      - "定点宠物医院"
+      - "猫狗保险拒赔"
+      - "宠物保险不赔"
+
+  # -------- 金融财产、网络与执行 --------
+  - target: "scenario:finance-cyber:bank-card-freeze"
+    weight: 16
+    phrases:
+      - "冻卡"
+      - "银行卡冻结"
+      - "银行卡被冻结"
+      - "异地公安冻结"
+      - "断卡误伤"
+      - "非柜面限制"
+      - "暂停非柜面"
+      - "限额冻结"
+      - "涉诈冻结"
+      - "12363"
+
+  - target: "scenario:finance-cyber:debt-collection-abuse"
+    weight: 16
+    phrases:
+      - "暴力催收"
+      - "爆通讯录"
+      - "骚扰亲友"
+      - "假传票"
+      - "假律师函"
+      - "软暴力催收"
+      - "催收骚扰单位"
+      - "冒充公检法催收"
+      - "网贷催收"
+
+  - target: "scenario:finance-cyber:cyberbullying-doxxing"
+    weight: 16
+    phrases:
+      - "开盒"
+      - "人肉搜索"
+      - "人肉开盒"
+      - "网暴"
+      - "网络暴力"
+      - "造黄谣"
+      - "盗图"
+      - "AI换脸"
+      - "12377"
+      - "通知删除"
+
+  - target: "scenario:finance-cyber:game-account-ban"
+    weight: 16
+    phrases:
+      - "游戏封号"
+      - "账号误封"
+      - "封号十年"
+      - "永久封号"
+      - "虚拟财产"
+      - "未成年充值退款"
+      - "小孩充值退费"
+      - "最终解释权归官方"
+
+  - target: "scenario:finance-cyber:judgment-enforcement"
+    weight: 16
+    phrases:
+      - "执行难"
+      - "胜诉拿不到钱"
+      - "老赖不还钱"
+      - "终本"
+      - "法律白条"
+      - "拒执罪"
+      - "报告财产令"
+      - "加倍迟延履行利息"
+      - "律师调查令"
+      - "12368"
+
+coOccurrences:
+  - target: "scenario:labor:illegal-dismissal"
+    weight: 16
+    mustHaveAnyA: ["老板", "公司", "单位", "领导", "主管", "HR", "人事"]
+    mustHaveAnyB: ["明天别来", "不用来了", "让我滚", "开除", "辞退", "裁员", "劝退", "滚蛋", "逼我离职", "签离职"]
+
+  - target: "scenario:labor:unpaid-wages"
+    weight: 16
+    mustHaveAnyA: ["老板", "公司", "单位", "包工头", "HR", "人事", "入职"]
+    mustHaveAnyB: ["工资", "薪水", "薪资", "发钱", "社保", "五险", "合同", "加班费"]
+
+  - target: "scenario:rent:deposit-withheld"
+    weight: 16
+    mustHaveAnyA: ["房东", "中介", "二房东", "公寓", "管家", "退房", "租房"]
+    mustHaveAnyB: ["押金", "不退", "扣钱", "扣费", "定损", "拉黑", "划痕", "磨损"]
+
+  - target: "scenario:consumer:prepaid-refund"
+    weight: 16
+    mustHaveAnyA: ["健身房", "美容院", "理发店", "培训班", "机构", "商家", "网店", "淘宝", "拼多多", "直播间"]
+    mustHaveAnyB: ["跑路", "倒闭", "闭店", "不退", "退费", "退卡", "假货", "山寨", "货不对板"]
+
+  - target: "scenario:insurance:motor-jiaoqiang-refusal"
+    weight: 17
+    mustHaveAnyA: ["摩托车", "摩托", "电摩", "两轮", "新能源", "电车", "交强险"]
+    mustHaveAnyB: ["拒保", "不给买", "不给办", "搭售", "捆绑", "驾意险", "座位险", "系统不支持", "单买"]
+
+  - target: "scenario:insurance:motor-tongchou-scam"
+    weight: 17
+    mustHaveAnyA: ["统筹", "汽车服务", "互助", "车险", "三者险"]
+    mustHaveAnyB: ["假保险", "不是保险", "冒充", "退费", "跑路", "统筹单", "银保信查不到"]
+
+  - target: "scenario:insurance:motor-claim-subrogation"
+    weight: 17
+    mustHaveAnyA: ["车险", "车损险", "撞车", "追尾", "事故", "定损", "理赔员"]
+    mustHaveAnyB: ["副厂件", "拆车件", "压价", "4S店", "全责", "老赖", "不赔", "代位", "误工费", "核损"]
+
+  - target: "scenario:insurance:health-non-disclosure"
+    weight: 17
+    mustHaveAnyA: ["重疾险", "医疗险", "百万医疗", "保险公司", "保单"]
+    mustHaveAnyB: ["如实告知", "结节", "体检", "既往症", "等待期", "医保卡", "病历写错", "两年", "三年", "解约"]
+
+  - target: "scenario:insurance:health-clause-delay"
+    weight: 17
+    mustHaveAnyA: ["重疾险", "医疗险", "百万医疗", "保险", "理赔"]
+    mustHaveAnyB: ["免责", "条款", "字眼", "定义", "拖延", "超过30天", "补材料", "不出拒赔通知书", "心肌炎", "糖尿病"]
+
+  - target: "scenario:insurance:misselling-auto-deduct"
+    weight: 17
+    mustHaveAnyA: ["老人", "爸妈", "父母", "奶奶", "爷爷", "微信", "支付宝", "短视频", "弹窗"]
+    mustHaveAnyB: ["扣费", "扣款", "免密", "自动续费", "1元", "一元", "百万保障", "保险"]
+
+  - target: "scenario:insurance:misselling-dividend-refund"
+    weight: 17
+    mustHaveAnyA: ["银行", "存钱", "定期存款", "分红险", "万能险", "寿险", "业务员", "客户经理"]
+    mustHaveAnyB: ["退保", "现金价值", "亏本", "保本", "误导", "忽悠", "代签", "双录", "回访"]
+
+  - target: "scenario:insurance:lifestyle-accident-sudden-death"
+    weight: 17
+    mustHaveAnyA: ["意外险", "人身意外", "综合意外"]
+    mustHaveAnyB: ["猝死", "心梗", "脑梗", "24小时", "48小时", "突发", "身故", "拒赔"]
+
+  - target: "scenario:insurance:lifestyle-pet-insurance"
+    weight: 17
+    mustHaveAnyA: ["宠物", "猫", "狗", "毛孩子", "宠医保"]
+    mustHaveAnyB: ["保险", "医保", "拒赔", "报销", "定点医院", "免责", "理赔"]
+
+  - target: "scenario:insurance:health-medicare-card-loan"
+    weight: 18
+    mustHaveAnyA: ["医保卡", "社保卡", "医保"]
+    mustHaveAnyB: ["外借", "借给", "父母", "爸妈", "家人", "代买", "降压药", "降糖药"]
+
+  - target: "scenario:insurance:health-external-drug"
+    weight: 18
+    mustHaveAnyA: ["外购药", "院外", "靶向药", "特效药", "抗癌药"]
+    mustHaveAnyB: ["拒赔", "不给报", "不报销", "指定药房", "白名单", "百万医疗"]
+
+  - target: "scenario:insurance:motor-carpool-and-nonmedicare"
+    weight: 18
+    mustHaveAnyA: ["顺风车", "拼车", "合乘", "私家车", "三者险", "商业险"]
+    mustHaveAnyB: ["改变使用性质", "营运", "非医保", "自费药", "进口钢板", "停运损失", "拒赔"]
+
+  - target: "scenario:insurance:lifestyle-delivery-rider"
+    weight: 18
+    mustHaveAnyA: ["外卖", "骑手", "众包", "跑腿", "美团", "饿了么", "3元"]
+    mustHaveAnyB: ["保险", "日结险", "拒赔", "猝死", "下线", "接单", "撞伤"]
+
+  - target: "scenario:labor:probation-and-pip"
+    weight: 18
+    mustHaveAnyA: ["试用期", "转正", "PIP", "绩效", "考核"]
+    mustHaveAnyB: ["开除", "辞退", "不合适", "录用条件", "打C", "逼走", "延长"]
+
+  - target: "scenario:labor:year-end-bonus"
+    weight: 18
+    mustHaveAnyA: ["年终奖", "十三薪", "年底双薪", "奖金"]
+    mustHaveAnyB: ["不发", "克扣", "不在职", "裁员", "离职", "拖欠"]
+
+  - target: "scenario:labor:resignation-cert-and-noncompete"
+    weight: 18
+    mustHaveAnyA: ["离职证明", "竞业", "竞业协议", "背调", "社保转移"]
+    mustHaveAnyB: ["不给开", "卡", "扣押", "威胁", "违约金", "补偿金", "基层", "应届生"]
+
+  - target: "scenario:rent:formaldehyde-chuanchuan"
+    weight: 18
+    mustHaveAnyA: ["串串房", "甲醛", "新装修", "刺鼻", "空调", "热水器", "洗衣机", "水管"]
+    mustHaveAnyB: ["超标", "头晕", "退租", "解约", "坏了", "不修", "拒修", "房东"]
+
+  - target: "scenario:rent:early-termination-penalty"
+    weight: 18
+    mustHaveAnyA: ["提前退租", "租期未满", "转租", "退房"]
+    mustHaveAnyB: ["违约金", "扣两个月", "扣三个月", "不给退", "太高", "没收"]
+
+  - target: "scenario:rent:sublandlord-runaway"
+    weight: 18
+    mustHaveAnyA: ["二房东", "托管", "长租公寓", "原房东"]
+    mustHaveAnyB: ["跑路", "爆雷", "换锁", "赶人", "断电", "断水", "失联", "扔东西"]
+
+  - target: "scenario:consumer:food-safety-tenfold"
+    weight: 18
+    mustHaveAnyA: ["外卖", "超市", "食品", "奶茶", "零食", "餐厅", "饭店"]
+    mustHaveAnyB: ["过期", "发霉", "变质", "虫子", "异物", "钢丝球", "拉肚子", "十倍", "1000"]
+
+  - target: "scenario:consumer:concert-ticket-refund"
+    weight: 18
+    mustHaveAnyA: ["演唱会", "演出", "音乐节", "大麦", "猫眼", "门票"]
+    mustHaveAnyB: ["柱子", "遮挡", "退票", "手续费", "不给退", "住院"]
+
+  - target: "scenario:consumer:medical-beauty-refund"
+    weight: 18
+    mustHaveAnyA: ["医美", "美容院", "整容", "水光针", "热玛吉", "微针", "整形"]
+    mustHaveAnyB: ["退费", "退款", "无资质", "烂脸", "拼房", "美容贷", "假货", "12320"]
+
+  - target: "scenario:labor:overtime-and-annual-leave"
+    weight: 18
+    mustHaveAnyA: ["加班", "调休", "年假", "年休假", "提成"]
+    mustHaveAnyB: ["作废", "清零", "不给", "不批", "三倍", "200%", "300%", "举证", "删考勤", "克扣"]
+
+  - target: "scenario:labor:maternity-protection"
+    weight: 18
+    mustHaveAnyA: ["怀孕", "孕期", "产假", "哺乳期", "三期", "保胎", "生育津贴"]
+    mustHaveAnyB: ["辞退", "开除", "调岗", "降薪", "克扣", "截留", "劝退", "逼走", "医疗期"]
+
+  - target: "scenario:labor:work-injury"
+    weight: 18
+    mustHaveAnyA: ["工伤", "上班受伤", "下班", "上班途中", "车间", "工地"]
+    mustHaveAnyB: ["车祸", "撞伤", "骨折", "不报", "私了", "认定", "评残", "停工留薪", "没买"]
+
+  - target: "scenario:labor:medical-leave-protection"
+    weight: 18
+    mustHaveAnyA: ["病假", "生病", "住院", "手术", "医疗期"]
+    mustHaveAnyB: ["辞退", "开除", "扣光", "事假", "不批", "旷工", "停医保"]
+
+  - target: "scenario:labor:malicious-transfer-paycut"
+    weight: 18
+    mustHaveAnyA: ["调岗", "外派", "异地", "跨省", "出差", "降薪"]
+    mustHaveAnyB: ["恶意", "强行", "单方", "保安", "保洁", "旷工", "不去", "逼我走"]
+
+  - target: "scenario:labor:social-security-violation"
+    weight: 18
+    mustHaveAnyA: ["社保", "五险", "公积金", "基数"]
+    mustHaveAnyB: ["最低", "少缴", "补缴", "放弃", "承诺书", "补贴", "税务", "不给交", "试用期"]
+
+  - target: "scenario:labor:fake-contractor-outsourcing"
+    weight: 18
+    mustHaveAnyA: ["个体户", "个体工商户", "外包", "劳务派遣", "承揽", "合作协议", "劳务协议"]
+    mustHaveAnyB: ["规避", "社保", "打卡", "退回", "甩锅", "劳动关系", "裁员"]
+
+  - target: "scenario:labor:offer-fine-training-trap"
+    weight: 18
+    mustHaveAnyA: ["offer", "录用通知", "培训费", "迟到", "乐捐", "罚款"]
+    mustHaveAnyB: ["毁约", "取消", "撤销", "违约金", "扣钱", "扣200", "扣工资", "裸辞"]
+
+  - target: "scenario:digital:telecom-portability"
+    weight: 18
+    mustHaveAnyA: ["移动", "联通", "电信", "运营商", "10086", "10010", "10000", "套餐", "手机号"]
+    mustHaveAnyB: ["携号转网", "8元", "保号", "降档", "不给改", "低消", "增值业务", "偷扣"]
+
+  - target: "scenario:digital:express-loss-valuation"
+    weight: 18
+    mustHaveAnyA: ["快递", "顺丰", "中通", "圆通", "韵达", "申通", "极兔", "驿站", "物流"]
+    mustHaveAnyB: ["丢件", "丢了", "摔坏", "破损", "保价", "3倍运费", "代签收", "虚假签收"]
+
+  - target: "scenario:digital:secondhand-refund-abuse"
+    weight: 18
+    mustHaveAnyA: ["闲鱼", "转转", "二手", "买家", "仅退款"]
+    mustHaveAnyB: ["到手刀", "砍价", "白嫖", "调包", "不退货", "小法庭", "空包"]
+
+  - target: "scenario:digital:flight-hotel-refund"
+    weight: 18
+    mustHaveAnyA: ["机票", "航班", "航司", "酒店", "携程", "去哪儿", "飞猪", "民宿"]
+    mustHaveAnyB: ["退票", "退改", "病退", "不可取消", "手续费", "杀熟", "老用户更贵"]
+
+  - target: "scenario:rent:property-power-cutoff"
+    weight: 18
+    mustHaveAnyA: ["物业", "小区", "物业费", "电梯卡", "门禁卡"]
+    mustHaveAnyB: ["停水", "停电", "断水", "断电", "锁车", "注销", "不让进", "公共收益"]
+
+  - target: "scenario:rent:renovation-hidden-costs"
+    weight: 18
+    mustHaveAnyA: ["装修", "工长", "全包", "家装", "水电改造"]
+    mustHaveAnyB: ["增项", "加价", "停工", "漏项", "偷换材料", "烂尾", "加钱"]
+
+  - target: "scenario:consumer:training-loan-trap"
+    weight: 18
+    mustHaveAnyA: ["培训", "剪辑", "原画", "配音", "网课", "兼职", "副业", "先学后付"]
+    mustHaveAnyB: ["分期", "贷款", "培训贷", "退课", "违约金", "征信", "包接单", "0元入学"]
+
+  - target: "scenario:consumer:appliance-repair-scam"
+    weight: 18
+    mustHaveAnyA: ["修空调", "修冰箱", "修洗衣机", "家电维修", "开锁", "通下水道", "管道疏通", "加氟"]
+    mustHaveAnyB: ["天价", "刺客", "小病大修", "乱收费", "拆机", "换主板", "山寨售后"]
+
+  - target: "scenario:consumer:car-rental-and-used-car"
+    weight: 18
+    mustHaveAnyA: ["租车", "神州", "一嗨", "二手车", "车商", "4S店"]
+    mustHaveAnyB: ["划痕", "停运损失", "押金", "调表", "事故车", "泡水", "金融服务费", "出库费"]
+
+  - target: "scenario:consumer:sick-pet-scam"
+    weight: 18
+    mustHaveAnyA: ["宠物店", "猫舍", "犬舍", "买狗", "买猫", "幼犬", "幼猫", "免费领养"]
+    mustHaveAnyB: ["星期狗", "星期猫", "细小", "犬瘟", "猫瘟", "死了", "发病", "检疫"]
+
+  - target: "scenario:finance-cyber:bank-card-freeze"
+    weight: 18
+    mustHaveAnyA: ["银行卡", "工资卡", "借记卡", "银行", "账户", "收货款", "卖U"]
+    mustHaveAnyB: ["冻结", "冻卡", "止付", "非柜面", "限额500", "涉诈", "解冻", "断卡"]
+
+  - target: "scenario:finance-cyber:debt-collection-abuse"
+    weight: 18
+    mustHaveAnyA: ["网贷", "催收", "信用卡", "逾期", "借贷", "放贷"]
+    mustHaveAnyB: ["爆通讯录", "爸妈", "父母", "单位", "同事", "传票", "律师函", "轰炸", "恐吓", "骚扰"]
+
+  - target: "scenario:finance-cyber:cyberbullying-doxxing"
+    weight: 18
+    mustHaveAnyA: ["网上", "微博", "小红书", "抖音", "贴吧", "照片", "自拍", "个人信息"]
+    mustHaveAnyB: ["开盒", "人肉", "网暴", "造谣", "黄谣", "盗图", "换脸", "挂人", "住址", "删帖"]
+
+  - target: "scenario:finance-cyber:game-account-ban"
+    weight: 18
+    mustHaveAnyA: ["游戏", "账号", "皮肤", "装备", "氪金", "腾讯", "网易", "小孩", "未成年"]
+    mustHaveAnyB: ["误封", "封号", "封禁", "十年", "永久", "退款", "退费", "充值", "作弊日志", "停服"]
+
+  - target: "scenario:finance-cyber:judgment-enforcement"
+    weight: 18
+    mustHaveAnyA: ["胜诉", "判决", "调解书", "老赖", "被执行人", "执行法官", "欠钱不还"]
+    mustHaveAnyB: ["执行难", "终本", "转移财产", "假离婚", "拒执", "拘留", "调查令", "限高", "不还钱", "失信"]
+
+  - target: "scenario:digital:flight-delay-overbooking"
+    weight: 19
+    mustHaveAnyA: ["航班", "飞机", "航司", "国航", "东航", "南航", "春秋", "托运", "登机口"]
+    mustHaveAnyB: ["延误", "取消", "超售", "甩客", "拒载", "备降", "经停", "行李摔坏", "行李箱摔裂", "行李丢", "不给住宿", "食宿"]
+
+  - target: "scenario:digital:telecom-broadband-and-card-lock"
+    weight: 19
+    mustHaveAnyA: ["宽带", "光猫", "路由器", "手机卡", "手机号", "移动", "联通", "电信"]
+    mustHaveAnyB: ["销户", "拆机", "自动续约", "异地销户", "保护性停机", "局停", "停机", "复机", "二次实名", "网速", "限速", "光猫费"]
+
+  - target: "scenario:rent:public-smoking-secondhand"
+    weight: 19
+    mustHaveAnyA: ["餐厅", "饭店", "商场", "网吧", "办公室", "楼道", "电梯", "阳台", "高铁", "动车", "公共场合", "公共场所"]
+    mustHaveAnyB: ["吸烟", "抽烟", "二手烟", "烟灰缸", "电子烟", "禁烟", "控烟"]
+
+termExpansions:
+  "炒鱿鱼": ["违法解除", "辞退", "赔偿金"]
+  "没签合同": ["未订立书面劳动合同", "二倍工资"]
+  "提灯定损": ["租赁物正常损耗", "押金", "不承担赔偿责任"]
+  "假货": ["欺诈", "退一赔三", "增加赔偿"]
+  "拒保": ["交强险", "不得拒绝或者拖延承保", "强制搭售"]
+  "统筹": ["欺诈", "撤销合同", "交通安全统筹"]
+  "代位": ["代位追偿", "保险法第六十条", "车损险"]
+  "结节": ["如实告知", "不可抗辩", "因果关系"]
+  "扣费": ["自动续费", "免密", "退还保费", "明确说明"]
+  "猝死": ["意外险", "免责条款", "明确说明", "不利解释"]
+  "冻卡": ["银行账户冻结", "及时解冻", "反电信网络诈骗法", "申诉"]
+  "爆通讯录": ["私人生活安宁", "隐私权", "个人信息保护法", "违法催收"]
+  "开盒": ["非法公开个人信息", "隐私权", "通知删除", "网暴"]
+  "终本": ["强制执行", "报告财产令", "加倍迟延履行利息", "拒执罪"]
+  "超售": ["拒绝登机", "自愿者征集", "航班正常管理规定", "12326"]
+  "二手烟": ["室内公共场所禁止吸烟", "经营者劝阻", "控烟", "相邻关系"]
+  "局停": ["保护性停机", "电信条例", "无正当理由中止", "12300"]
