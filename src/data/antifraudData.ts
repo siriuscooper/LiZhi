@@ -557,8 +557,8 @@ export const ANTIFRAUD_SCENARIO_GUIDES: Record<string, ScenarioAntiFraudGuide> =
     scenarioId: 'scenario:antifraud:elder-family-rescue',
     audiences: ['elder', 'adult'],
     audienceLabel: '子女必存 · 父母长辈专属救急',
-    plainTitle: '发现家里父母/长辈被骗了怎么办？（劝醒爸妈 · 黄金止付 · 防轻生安抚）',
-    oneLineVerdict: '发现父母被骗千万别一上来就骂「老糊涂」！先温柔抱住安抚防藏手机和轻生，未转钱打 96110 请民警劝阻，已转钱子女立刻锁卡并在 30 分钟内陪报 110 止付！',
+    plainTitle: '发现家里父母/长辈被骗了怎么办？（劝醒爸妈 · 黄金止付 · 情绪安抚）',
+    oneLineVerdict: '发现父母被骗千万别一上来就骂「老糊涂」！先温柔抱住安抚、稳住老人情绪防隐瞒，未转钱打 96110 请民警劝阻，已转钱子女立刻锁卡并在 30 分钟内陪报 110 止付！',
     scamSteps: [
       {
         step: '第 1 步 · 专挑孤独与恐慌',
@@ -571,9 +571,9 @@ export const ANTIFRAUD_SCENARIO_GUIDES: Record<string, ScenarioAntiFraudGuide> =
         detail: '发来 PS 的国家部委红头文件、假国务院津贴卡，或者把老人拉进全是托儿晒领钱截图的微信群，哄老人交几千上万「解冻金、激活费、税费」或者去买金条寄走。',
       },
       {
-        step: '第 3 步 · 掏空养老钱甚至诱发悲剧',
-        title: '老人发现被骗后因羞愧绝望，最怕儿女责骂，极易隐瞒或走极端',
-        detail: '父母一辈子省吃俭用，突然被骗光养老钱内心极度崩溃。如果子女这时还痛骂指责，轻则老人把剩下的事瞒死不报警错过止付，重则引发血压飙升或轻生悲剧！',
+        step: '第 3 步 · 掏空养老钱，最怕雪上加霜',
+        title: '老人发现被骗后自责难安，最怕儿女责骂，容易隐瞒真相或情绪崩溃',
+        detail: '父母一辈子省吃俭用，突然损失养老钱内心本就万分自责。如果子女这时还痛骂指责，轻则老人把剩下的事瞒死不报警错过止付，重则引发血压飙升、心脑血管意外，甚至一时想不开！',
       },
     ],
     redFlags: [

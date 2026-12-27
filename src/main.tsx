@@ -9,6 +9,9 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
+// React 接管渲染后清理首屏内联骨架样式，保持运行时 DOM 零冗余
+document.getElementById('lz-boot-style')?.remove();
+
 // 仅在生产构建中注册纯本地 PWA 离线缓存 Service Worker，避免影响本地热更新开发
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

@@ -13,25 +13,670 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <style id="lz-boot-style">
+      :root {
+        color-scheme: light dark;
+        --lz-page: #f5f5f3;
+        --lz-card: #ffffff;
+        --lz-glass: rgba(245, 245, 243, 0.86);
+        --lz-bone: #e8e6e0;
+        --lz-bone-soft: #f0eee9;
+        --lz-ink-1: #111827;
+        --lz-ink-2: #4b5563;
+        --lz-ink-3: #596373;
+        --lz-border: rgba(17, 24, 39, 0.1);
+        --lz-border-strong: rgba(17, 24, 39, 0.2);
+        --lz-accent: #1e3a5f;
+        --lz-danger: #b91c1c;
+        --lz-danger-bg: #fef2f2;
+        --lz-danger-border: rgba(185, 28, 28, 0.24);
+        --lz-danger-text: #991b1b;
+        --lz-danger-bone: rgba(185, 28, 28, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --lz-page: #0c0f14;
+          --lz-card: #161a22;
+          --lz-glass: rgba(18, 22, 30, 0.88);
+          --lz-bone: #242b38;
+          --lz-bone-soft: #1d2330;
+          --lz-ink-1: #f3f4f6;
+          --lz-ink-2: #cbd5e1;
+          --lz-ink-3: #94a3b8;
+          --lz-border: rgba(255, 255, 255, 0.1);
+          --lz-border-strong: rgba(255, 255, 255, 0.2);
+          --lz-accent: #2563eb;
+          --lz-danger: #c81e1e;
+          --lz-danger-bg: rgba(239, 68, 68, 0.13);
+          --lz-danger-border: rgba(248, 113, 113, 0.3);
+          --lz-danger-text: #fca5a5;
+          --lz-danger-bone: rgba(248, 113, 113, 0.22);
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        :root {
+          --lz-glass: var(--lz-card);
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        background-color: var(--lz-page);
+        color: var(--lz-ink-1);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .lz-boot,
+      .lz-boot * {
+        box-sizing: border-box;
+      }
+      .lz-boot {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--lz-page);
+        color: var(--lz-ink-1);
+      }
+      .lz-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding-top: env(safe-area-inset-top, 0px);
+        background: var(--lz-glass);
+        border-bottom: 1px solid var(--lz-border);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+      .lz-header-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .lz-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+      }
+      .lz-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 12px;
+        background: var(--lz-accent);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .lz-brand-title {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .lz-serif {
+        font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+      }
+      .lz-name {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+      }
+      .lz-en {
+        display: none;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--lz-ink-3);
+      }
+      .lz-tagline {
+        display: none;
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--lz-ink-3);
+        line-height: 1.3;
+      }
+      .lz-nav-bones {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .lz-nav-pill {
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid var(--lz-border);
+        background: var(--lz-card);
+      }
+      .lz-nav-pill--sm {
+        width: 68px;
+      }
+      .lz-nav-pill--md {
+        width: 92px;
+      }
+      .lz-main {
+        flex: 1;
+        width: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      .lz-hero {
+        max-width: 768px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .lz-h1 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+      .lz-sub {
+        margin: 10px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--lz-ink-2);
+      }
+      .lz-search {
+        margin-top: 20px;
+        height: 54px;
+        border-radius: 16px;
+        border: 1px solid var(--lz-border-strong);
+        background: var(--lz-card);
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .lz-search-icon {
+        width: 18px;
+        height: 18px;
+        color: var(--lz-ink-3);
+        flex-shrink: 0;
+      }
+      .lz-kbd {
+        display: none;
+        margin-left: auto;
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--lz-border);
+        background: var(--lz-bone-soft);
+        color: var(--lz-ink-3);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .lz-chips {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow: hidden;
+      }
+      .lz-chip {
+        height: 32px;
+        border-radius: 999px;
+        border: 1px solid var(--lz-border);
+        background: var(--lz-card);
+        flex-shrink: 0;
+      }
+      .lz-section {
+        margin-top: 32px;
+      }
+      .lz-section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .lz-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .lz-banner {
+        grid-column: 1 / -1;
+        border-radius: 16px;
+        border: 1px solid var(--lz-danger-border);
+        border-left: 4px solid var(--lz-danger);
+        background: var(--lz-danger-bg);
+        padding: 16px;
+      }
+      .lz-banner-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .lz-banner-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--lz-danger);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .lz-banner-lines {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .lz-card {
+        border-radius: 16px;
+        border: 1px solid var(--lz-border);
+        background: var(--lz-card);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lz-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .lz-card-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--lz-bone-soft);
+      }
+      .lz-bar {
+        display: block;
+        border-radius: 6px;
+        background: var(--lz-bone);
+      }
+      .lz-bar--danger {
+        background: var(--lz-danger-bone);
+      }
+      /* 延迟 250ms 启动低对比柔和呼吸，快网命中缓存时彻底零闪烁 */
+      .lz-pulse {
+        animation: lz-breathe 2.2s ease-in-out 0.25s infinite;
+      }
+      @keyframes lz-breathe {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.56;
+        }
+      }
+      /* 3 秒弱网兜底：0~3s 完全不可点且不占位，仅真弱网超过 3s 时安静浮现 110 / 96110 急救直拨 */
+      .lz-slow-fallback {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+        overflow: hidden;
+        pointer-events: none;
+        border-top: 1px solid transparent;
+        animation: lz-slow-reveal 0.35s ease-out 3s forwards;
+      }
+      @keyframes lz-slow-reveal {
+        0% {
+          opacity: 0;
+          max-height: 0;
+          margin-top: 0;
+          padding-top: 0;
+          border-top-color: transparent;
+          pointer-events: none;
+        }
+        100% {
+          opacity: 1;
+          max-height: 180px;
+          margin-top: 14px;
+          padding-top: 12px;
+          border-top-color: var(--lz-danger-border);
+          pointer-events: auto;
+        }
+      }
+      .lz-slow-note {
+        margin: 0 0 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--lz-danger-text);
+      }
+      .lz-call-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .lz-call-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .lz-call-btn:focus-visible {
+        outline: 2px solid var(--lz-accent);
+        outline-offset: 2px;
+      }
+      .lz-call-btn--primary {
+        background: var(--lz-danger);
+        color: #ffffff;
+      }
+      .lz-call-btn--secondary {
+        background: var(--lz-card);
+        color: var(--lz-danger-text);
+        border: 1px solid var(--lz-danger-border);
+      }
+      /* 深链接直达工作台/反诈专题模式：避免先闪首页再跳变 */
+      .lz-detail-view {
+        display: none;
+        max-width: 896px;
+        margin: 0 auto;
+      }
+      .lz-boot[data-mode="detail"] .lz-home-view {
+        display: none;
+      }
+      .lz-boot[data-mode="detail"] .lz-detail-view {
+        display: block;
+      }
+      .lz-detail-card {
+        border-radius: 20px;
+        border: 1px solid var(--lz-border);
+        background: var(--lz-card);
+        padding: 20px;
+      }
+      .lz-detail-steps {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .lz-detail-step {
+        height: 54px;
+        border-radius: 12px;
+        background: var(--lz-bone-soft);
+      }
+      @media (min-width: 640px) {
+        .lz-header-inner {
+          padding: 12px 24px;
+        }
+        .lz-logo {
+          width: 36px;
+          height: 36px;
+        }
+        .lz-name {
+          font-size: 20px;
+        }
+        .lz-en,
+        .lz-tagline,
+        .lz-kbd {
+          display: inline-block;
+        }
+        .lz-tagline {
+          display: block;
+        }
+        .lz-nav-pill {
+          height: 36px;
+        }
+        .lz-nav-pill--sm {
+          width: 104px;
+        }
+        .lz-nav-pill--md {
+          width: 124px;
+        }
+        .lz-main {
+          padding: 44px 24px 56px;
+        }
+        .lz-h1 {
+          font-size: 36px;
+        }
+        .lz-sub {
+          margin-top: 12px;
+          font-size: 16px;
+        }
+        .lz-search {
+          margin-top: 28px;
+          height: 58px;
+        }
+        .lz-chips {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+        .lz-section {
+          margin-top: 40px;
+        }
+        .lz-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .lz-banner {
+          padding: 18px 20px;
+        }
+        .lz-card {
+          padding: 16px;
+        }
+        .lz-detail-steps {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lz-pulse {
+          animation: none !important;
+          opacity: 1 !important;
+        }
+        .lz-slow-fallback {
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body class="bg-[var(--surface-page)] text-[var(--ink-1)] antialiased selection:bg-[var(--accent-tint)] selection:text-[var(--accent-text)]">
     <div id="root">
-      <!-- 零白屏首屏极速骨架（JS 挂载后自动无缝替换） -->
-      <div
-        style="max-width:960px;margin:0 auto;padding:56px 20px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;text-align:center;"
-      >
-        <div
-          style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(30,58,95,0.08);color:#1e3a5f;font-size:13px;font-weight:700;"
-        >
-          理直 LiZhi · 免费开源 · 纯本地零隐私上传
-        </div>
-        <h1 style="margin:18px 0 10px;font-size:28px;font-weight:800;letter-spacing:-0.01em;">
-          遇到不公，先看哪条法律能护你
-        </h1>
-        <p style="margin:0 auto;max-width:480px;font-size:14px;line-height:1.7;opacity:0.72;">
-          正在加载本地离线法律武器库与反诈急救指南，请稍候片刻…
-        </p>
+      <!-- 零白屏 App Shell 内联骨架（React 挂载后无缝替换；弱网超 3s 自动递出 110 / 96110 直拨） -->
+      <div id="lz-boot" class="lz-boot" role="status" aria-busy="true" aria-label="正在打开理直法律武器库">
+        <header class="lz-header">
+          <div class="lz-header-inner">
+            <div class="lz-brand">
+              <span class="lz-logo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="M7 21h10" />
+                  <path d="M12 3v18" />
+                  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                </svg>
+              </span>
+              <div>
+                <div class="lz-brand-title">
+                  <span class="lz-serif lz-name">理直</span>
+                  <span class="lz-en">LiZhi</span>
+                </div>
+                <p class="lz-tagline">免费开源 · 本地运行的普通人法律武器库</p>
+              </div>
+            </div>
+            <div class="lz-nav-bones" aria-hidden="true">
+              <span class="lz-nav-pill lz-nav-pill--sm lz-pulse"></span>
+              <span class="lz-nav-pill lz-nav-pill--md lz-pulse"></span>
+            </div>
+          </div>
+        </header>
+
+        <main class="lz-main">
+          <!-- 首页壳层 -->
+          <div class="lz-home-view">
+            <section class="lz-hero">
+              <h1 class="lz-serif lz-h1">遇到不公，先看哪条法律能护你</h1>
+              <p class="lz-sub">
+                用大白话直接搜你的委屈——纯本地秒查首步急救保障、现场对峙话术、金额精算与规范文书。
+              </p>
+              <div class="lz-search" aria-hidden="true">
+                <svg class="lz-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <span class="lz-bar lz-pulse" style="width:52%;max-width:260px;height:14px;"></span>
+                <span class="lz-kbd">⌘K</span>
+              </div>
+              <div class="lz-chips" aria-hidden="true">
+                <span class="lz-chip lz-pulse" style="width:96px;"></span>
+                <span class="lz-chip lz-pulse" style="width:118px;"></span>
+                <span class="lz-chip lz-pulse" style="width:104px;"></span>
+                <span class="lz-chip lz-pulse" style="width:88px;"></span>
+                <span class="lz-chip lz-pulse" style="width:110px;"></span>
+              </div>
+            </section>
+
+            <section class="lz-section">
+              <div class="lz-section-head" aria-hidden="true">
+                <div style="display:flex;flex-direction:column;gap:8px;width:220px;">
+                  <span class="lz-bar lz-pulse" style="width:144px;height:20px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:200px;height:12px;"></span>
+                </div>
+                <span class="lz-bar lz-pulse" style="width:84px;height:28px;border-radius:8px;"></span>
+              </div>
+
+              <div class="lz-grid">
+                <!-- 反诈通栏占位 + 3s 真弱网急救兜底 -->
+                <div class="lz-banner">
+                  <div class="lz-banner-top" aria-hidden="true">
+                    <span class="lz-banner-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                        <path d="M12 8v4" />
+                        <path d="M12 16h.01" />
+                      </svg>
+                    </span>
+                    <div class="lz-banner-lines">
+                      <span class="lz-bar lz-bar--danger lz-pulse" style="width:46%;max-width:210px;height:16px;"></span>
+                      <span class="lz-bar lz-bar--danger lz-pulse" style="width:82%;max-width:440px;height:12px;"></span>
+                    </div>
+                  </div>
+                  <div class="lz-slow-fallback">
+                    <p class="lz-slow-note">当前网络较慢，如遇诈骗紧急止付或劝阻可直接拨打：</p>
+                    <div class="lz-call-row">
+                      <a href="tel:110" class="lz-call-btn lz-call-btn--primary" aria-label="紧急拨打 110 报警止付">拨打 110 紧急止付</a>
+                      <a href="tel:96110" class="lz-call-btn lz-call-btn--secondary" aria-label="拨打 96110 全国反诈劝阻专线">拨打 96110 反诈劝阻</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6 大领域卡片矩阵占位 -->
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:68%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:92%;height:11px;margin-top:8px;"></span>
+                </div>
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:62%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:88%;height:11px;margin-top:8px;"></span>
+                </div>
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:72%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:90%;height:11px;margin-top:8px;"></span>
+                </div>
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:66%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:86%;height:11px;margin-top:8px;"></span>
+                </div>
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:70%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:94%;height:11px;margin-top:8px;"></span>
+                </div>
+                <div class="lz-card" aria-hidden="true">
+                  <div class="lz-card-top">
+                    <span class="lz-card-icon lz-pulse"></span>
+                    <span class="lz-bar lz-pulse" style="width:52px;height:12px;"></span>
+                  </div>
+                  <span class="lz-bar lz-pulse" style="width:64%;height:15px;margin-top:12px;"></span>
+                  <span class="lz-bar lz-pulse" style="width:85%;height:11px;margin-top:8px;"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 深链接直达工作台/反诈专题壳层（#scenario= / #antifraud） -->
+          <div class="lz-detail-view">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;" aria-hidden="true">
+              <span class="lz-bar lz-pulse" style="width:96px;height:36px;border-radius:12px;"></span>
+              <div style="display:flex;gap:8px;">
+                <span class="lz-bar lz-pulse" style="width:72px;height:36px;border-radius:12px;"></span>
+                <span class="lz-bar lz-pulse" style="width:72px;height:36px;border-radius:12px;"></span>
+              </div>
+            </div>
+            <div class="lz-detail-card" aria-hidden="true">
+              <div style="display:flex;gap:8px;">
+                <span class="lz-bar lz-pulse" style="width:96px;height:22px;border-radius:999px;"></span>
+                <span class="lz-bar lz-pulse" style="width:160px;height:22px;border-radius:999px;"></span>
+              </div>
+              <span class="lz-bar lz-pulse" style="width:74%;height:26px;margin-top:16px;"></span>
+              <span class="lz-bar lz-pulse" style="width:94%;height:14px;margin-top:12px;"></span>
+              <span class="lz-bar lz-pulse" style="width:68%;height:14px;margin-top:8px;"></span>
+              <div class="lz-detail-steps">
+                <span class="lz-detail-step lz-pulse"></span>
+                <span class="lz-detail-step lz-pulse"></span>
+                <span class="lz-detail-step lz-pulse"></span>
+                <span class="lz-detail-step lz-pulse"></span>
+                <span class="lz-detail-step lz-pulse"></span>
+              </div>
+            </div>
+            <div class="lz-banner" style="margin-top:16px;">
+              <div class="lz-banner-top" aria-hidden="true">
+                <div class="lz-banner-lines">
+                  <span class="lz-bar lz-bar--danger lz-pulse" style="width:42%;max-width:200px;height:15px;"></span>
+                  <span class="lz-bar lz-bar--danger lz-pulse" style="width:86%;max-width:480px;height:12px;"></span>
+                </div>
+              </div>
+              <div class="lz-slow-fallback">
+                <p class="lz-slow-note">当前网络较慢，如遇诈骗紧急止付或劝阻可直接拨打：</p>
+                <div class="lz-call-row">
+                  <a href="tel:110" class="lz-call-btn lz-call-btn--primary" aria-label="紧急拨打 110 报警止付">拨打 110 紧急止付</a>
+                  <a href="tel:96110" class="lz-call-btn lz-call-btn--secondary" aria-label="拨打 96110 全国反诈劝阻专线">拨打 96110 反诈劝阻</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
+      <script>
+        (function () {
+          var h = location.hash || '';
+          if (h.indexOf('#scenario=') === 0 || h === '#antifraud') {
+            var el = document.getElementById('lz-boot');
+            if (el) el.setAttribute('data-mode', 'detail');
+          }
+        })();
+      </script>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -29,6 +29,7 @@ import { knowledge } from './data/knowledge';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
 import { LawCard } from './components/LawCard';
+import { WorkbenchSkeleton } from './components/WorkbenchSkeleton';
 
 const AntiFraudHub = lazy(() =>
   import('./components/AntiFraudHub').then((m) => ({ default: m.AntiFraudHub })),
@@ -291,7 +292,7 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--surface-page)] text-[var(--ink-1)]">
       {/* 顶部功能栏：半透明毛玻璃仅用于导航功能层 */}
-      <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
@@ -364,9 +365,13 @@ export function App() {
         {activeScenario ? (
           <Suspense
             fallback={
-              <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-[var(--ink-3)]">
-                正在打开急救工作台…
-              </div>
+              <WorkbenchSkeleton
+                variant={
+                  activeScenario.category === 'antifraud'
+                    ? 'antifraud'
+                    : 'scenario'
+                }
+              />
             }
           >
             {activeScenario.category === 'antifraud' ? (
@@ -389,13 +394,7 @@ export function App() {
             )}
           </Suspense>
         ) : showAntiFraudHub ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-[var(--ink-3)]">
-                正在打开全民反诈公益专题…
-              </div>
-            }
-          >
+          <Suspense fallback={<WorkbenchSkeleton variant="antifraud" />}>
             <AntiFraudHub
               scenarios={antiFraudScenarios}
               largeText={antiFraudLargeText}

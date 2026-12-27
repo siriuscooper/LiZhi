@@ -137,6 +137,20 @@
   display: none;
 }
 
+/* 站内骨架统一低对比轻柔呼吸（延迟 250ms 启动，避免缓存命中时闪烁） */
+@keyframes lz-skeleton-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+.lz-skeleton-breathe {
+  animation: lz-skeleton-breathe 2.2s ease-in-out 0.25s infinite;
+}
+
 /* 响应系统「减弱动态效果」无障碍设置 */
 @media (prefers-reduced-motion: reduce) {
   *,
