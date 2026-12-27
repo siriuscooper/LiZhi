@@ -27,20 +27,20 @@ import { ScenarioWorkbench } from './components/ScenarioWorkbench';
 
 const EXAMPLE_QUERIES = [
   '试用期快满被口头辞退或塞PIP',
-  '摩托车买交强险强制搭售驾意险',
+  '物业以消防安全为由拒盖充电桩证明',
+  '熟人微信转账借钱没写借条不还',
   '银行卡收货款被异地公安冻卡',
-  '胜诉拿不到钱老赖转移财产终本',
-  '室内餐厅抽烟老板不管怎么举报',
-  '航班延误超售或行李箱摔坏',
+  '跟团游强制买玉石怎么30天内退货',
+  '充电宝无3C认证召回不退或共享扣99',
 ];
 
 const DOMAIN_HINTS: Record<string, string> = {
   labor: '辞退 2N · 欠薪 · 社保 · 竞业',
   insurance: '交强险 · 统筹 · 健康告知 · 自动扣费',
-  consumer: '职业闭店 · 食安十倍 · 医美 · 培训贷',
-  rent: '提灯定损 · 串串房 · 物业断电 · 控烟',
-  digital: '12300 宽带转网 · 快递保价 · 航班延误',
-  'finance-cyber': '银行冻卡 · 暴力催收 · 开盒 · 拒执',
+  consumer: '私域割老人 · 4S定金 · 跟团购物 · 婚介',
+  rent: '充电桩 · 漏水噪音 · 精装减配 · 押金控烟',
+  digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
+  'finance-cyber': '借钱无借条 · 征信24% · 理财双录 · 冻卡拒执',
 };
 
 function CategoryIcon({ icon, className }: { icon: string; className?: string }) {

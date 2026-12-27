@@ -657,6 +657,151 @@ exactPhrases:
       - "律师调查令"
       - "12368"
 
+  # -------- 12 个新增深度垂直场景 --------
+  - target: "scenario:consumer:elder-livestream-scam"
+    weight: 17
+    phrases:
+      - "直播割老人"
+      - "私域直播骗老人"
+      - "免费领鸡蛋"
+      - "会销保健品"
+      - "老人买玉石退费"
+      - "私域打卡群"
+      - "压片糖果冒充神药"
+      - "非遗大师骗局"
+
+  - target: "scenario:consumer:dealer-deposit-trap"
+    weight: 17
+    phrases:
+      - "买车定金"
+      - "买车订金不退"
+      - "意向金不退"
+      - "4S店定金退还"
+      - "双倍返还定金"
+      - "4S店强制装潢"
+      - "高息高返"
+      - "车贷提前还款违约金"
+
+  - target: "scenario:consumer:tour-shopping-hotel-fraud"
+    weight: 17
+    phrases:
+      - "跟团强制购物"
+      - "旅游购物退货"
+      - "旅游法35条"
+      - "旅行社先行垫付"
+      - "30日退货"
+      - "导游强制消费"
+      - "低价游购物"
+      - "酒店图文不符"
+      - "民宿货不对板"
+
+  - target: "scenario:consumer:matchmaking-emotion-scam"
+    weight: 17
+    phrases:
+      - "婚介退费"
+      - "相亲机构退费"
+      - "小黑屋洗脑"
+      - "婚托骗局"
+      - "情感挽回退费"
+      - "情感咨询骗局"
+      - "见一面不退费"
+      - "世纪佳缘退费"
+      - "珍爱网退费"
+
+  - target: "scenario:rent:ev-charger-property"
+    weight: 17
+    phrases:
+      - "安装充电桩"
+      - "物业不让装充电桩"
+      - "充电桩物业盖章"
+      - "允许施工证明"
+      - "车位装桩"
+      - "新能源充电桩"
+      - "物业拒盖章"
+
+  - target: "scenario:rent:upstairs-leak-noise"
+    weight: 17
+    phrases:
+      - "楼上漏水"
+      - "楼上漏水不修"
+      - "天花板漏水"
+      - "闭水试验"
+      - "楼上噪音"
+      - "邻里噪音扰民"
+      - "设备房低频噪音"
+      - "水泵房噪音"
+      - "震楼器"
+
+  - target: "scenario:rent:new-home-delivery-defect"
+    weight: 17
+    phrases:
+      - "精装减配"
+      - "新房货不对板"
+      - "延期交房"
+      - "延期交房违约金"
+      - "竣工验收备案表"
+      - "先交物业费再验房"
+      - "开发商强制交房"
+      - "样板间货不对板"
+
+  - target: "scenario:finance-cyber:private-loan-recovery"
+    weight: 17
+    phrases:
+      - "熟人借钱不还"
+      - "朋友借钱不还"
+      - "没写借条"
+      - "无借条起诉"
+      - "微信转账电子凭证"
+      - "微信红包借钱"
+      - "四倍LPR"
+      - "借钱不还起诉"
+
+  - target: "scenario:finance-cyber:credit-report-and-card-cap"
+    weight: 17
+    phrases:
+      - "个人征信异议"
+      - "征信修复"
+      - "征信误报逾期"
+      - "央行一次性信用修复"
+      - "小额信用修复"
+      - "信用卡超24%"
+      - "息费核减"
+      - "征信洗白骗局"
+
+  - target: "scenario:finance-cyber:bank-fee-and-wealth-mis-selling"
+    weight: 17
+    phrases:
+      - "银行隐形年费"
+      - "银行乱扣费"
+      - "信用卡年费退还"
+      - "小额账户管理费"
+      - "银行理财亏损"
+      - "理财风险错配"
+      - "适当性义务"
+      - "调取银行双录"
+
+  - target: "scenario:digital:ridehailing-overcharge-ban"
+    weight: 17
+    phrases:
+      - "网约车绕路"
+      - "网约车双倍扣费"
+      - "网约车虚加高速费"
+      - "聚合平台甩锅"
+      - "网约车司机封号"
+      - "算法误封司机"
+      - "12328"
+
+  - target: "scenario:digital:powerbank-recall-overcharge"
+    weight: 17
+    phrases:
+      - "充电宝召回"
+      - "无3C认证充电宝"
+      - "无3C充电宝"
+      - "充电宝禁登机"
+      - "共享充电宝扣99"
+      - "共享充电宝买断"
+      - "归还充电宝仍扣费"
+
 coOccurrences:
   - target: "scenario:labor:illegal-dismissal"
     weight: 16
@@ -918,6 +1063,66 @@ coOccurrences:
     mustHaveAnyA: ["餐厅", "饭店", "商场", "网吧", "办公室", "楼道", "电梯", "阳台", "高铁", "动车", "公共场合", "公共场所"]
     mustHaveAnyB: ["吸烟", "抽烟", "二手烟", "烟灰缸", "电子烟", "禁烟", "控烟"]
 
+  - target: "scenario:consumer:elder-livestream-scam"
+    weight: 19
+    mustHaveAnyA: ["老人", "爸妈", "父母", "爷爷", "奶奶", "私域", "直播间", "会销", "领鸡蛋"]
+    mustHaveAnyB: ["保健品", "神药", "压片糖果", "玉石", "古玩", "理疗仪", "解散群", "洗脑"]
+
+  - target: "scenario:consumer:dealer-deposit-trap"
+    weight: 19
+    mustHaveAnyA: ["4S店", "买车", "订车", "新车", "车贷"]
+    mustHaveAnyB: ["定金", "订金", "意向金", "装潢", "强加", "高息高返", "提前还款", "双倍"]
+
+  - target: "scenario:consumer:tour-shopping-hotel-fraud"
+    weight: 19
+    mustHaveAnyA: ["跟团", "旅行社", "导游", "旅游", "玉器", "乳胶", "酒店", "民宿"]
+    mustHaveAnyB: ["强制购物", "30日", "垫付", "退货", "图文不符", "货不对板", "发霉", "低价游"]
+
+  - target: "scenario:consumer:matchmaking-emotion-scam"
+    weight: 19
+    mustHaveAnyA: ["婚介", "相亲", "红娘", "世纪佳缘", "珍爱", "情感挽回", "情感咨询"]
+    mustHaveAnyB: ["退费", "退款", "婚托", "小黑屋", "洗脑", "30%", "见一面", "包挽回"]
+
+  - target: "scenario:rent:ev-charger-property"
+    weight: 19
+    mustHaveAnyA: ["充电桩", "新能源", "电车", "车位", "国网", "南网"]
+    mustHaveAnyB: ["物业", "盖章", "施工证明", "不让装", "阻挠", "电容", "接电费"]
+
+  - target: "scenario:rent:upstairs-leak-noise"
+    weight: 19
+    mustHaveAnyA: ["楼上", "邻居", "卫生间", "天花板", "水泵房", "设备房", "电梯机房"]
+    mustHaveAnyB: ["漏水", "渗水", "泡坏", "闭水", "噪音", "扰民", "低频", "跑跳", "震楼器"]
+
+  - target: "scenario:rent:new-home-delivery-defect"
+    weight: 19
+    mustHaveAnyA: ["开发商", "精装", "新房", "期房", "交房", "收房", "样板间"]
+    mustHaveAnyB: ["减配", "货不对板", "延期", "违约金", "备案表", "空鼓", "物业费", "降档"]
+
+  - target: "scenario:finance-cyber:private-loan-recovery"
+    weight: 19
+    mustHaveAnyA: ["熟人", "朋友", "亲戚", "同事", "借钱", "借款"]
+    mustHaveAnyB: ["不还", "没借条", "无借条", "微信转账", "红包", "拉黑", "起诉", "LPR"]
+
+  - target: "scenario:finance-cyber:credit-report-and-card-cap"
+    weight: 19
+    mustHaveAnyA: ["征信", "央行", "信用卡", "消金", "逾期"]
+    mustHaveAnyB: ["异议", "修复", "误报", "24%", "息费", "核减", "洗白", "一万元"]
+
+  - target: "scenario:finance-cyber:bank-fee-and-wealth-mis-selling"
+    weight: 19
+    mustHaveAnyA: ["银行", "储蓄卡", "白金卡", "理财", "客户经理", "网点"]
+    mustHaveAnyB: ["年费", "管理费", "短信费", "乱扣费", "风险错配", "双录", "适当性", "亏损"]
+
+  - target: "scenario:digital:ridehailing-overcharge-ban"
+    weight: 19
+    mustHaveAnyA: ["网约车", "滴滴", "高德打车", "聚合平台", "打车", "司机"]
+    mustHaveAnyB: ["绕路", "双倍扣费", "线下扫码", "高速费", "加价", "封号", "冻结余额", "12328"]
+
+  - target: "scenario:digital:powerbank-recall-overcharge"
+    weight: 19
+    mustHaveAnyA: ["充电宝", "移动电源", "共享充电宝", "怪兽", "街电", "小电", "美团充电宝"]
+    mustHaveAnyB: ["3C", "召回", "登机", "不给退", "扣99", "99元", "买断", "归还"]
+
 termExpansions:
   "炒鱿鱼": ["违法解除", "辞退", "赔偿金"]
   "没签合同": ["未订立书面劳动合同", "二倍工资"]
@@ -936,3 +1141,9 @@ termExpansions:
   "超售": ["拒绝登机", "自愿者征集", "航班正常管理规定", "12326"]
   "二手烟": ["室内公共场所禁止吸烟", "经营者劝阻", "控烟", "相邻关系"]
   "局停": ["保护性停机", "电信条例", "无正当理由中止", "12300"]
+  "充电桩": ["绿色原则", "物业协助义务", "允许施工证明", "民法典第九条"]
+  "会销": ["老年人消费保护", "消保法实施条例第十五条", "虚假宣传"]
+  "定金": ["双倍返还定金", "订金", "民法典第五百八十七条"]
+  "征信": ["征信业管理条例第二十五条", "20日核查", "一次性信用修复"]
+  "双录": ["卖方适当性义务", "理财风险错配", "12378"]
+  "3C": ["强制性产品认证", "产品质量法第四十条", "缺陷召回"]

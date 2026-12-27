@@ -643,6 +643,148 @@ export function runCalculator(
       ];
     }
 
+    case 'deposit-double-return': {
+      const paid = Math.max(0, Number(answers.paidAmount) || 0);
+      if (paid <= 0) return [];
+      const isStatutoryDeposit = answers.carTrapType === 'dealer_breach_deposit';
+      if (isStatutoryDeposit) {
+        const doubled = Math.round(paid * 2);
+        return [
+          {
+            label: '4S 店违约应「双倍返还定金」参考总额',
+            amount: doubled,
+            formula: `2 × 已交法定定金 ¥${formatYuan(paid)} = ¥${formatYuan(doubled)}`,
+            note: '依据《民法典》第 586、587 条：定金数额不得超购车总价 20%，超额部分按原额退还、不适用双倍罚则。',
+          },
+        ];
+      }
+      return [
+        {
+          label: '主张全额退还的「订金/意向金」或违规加装/金融差价款',
+          amount: Math.round(paid),
+          formula: `已付订金/意向金或违规加价款 ¥${formatYuan(paid)}`,
+          note: '「订金/意向金/认购金」并非法定定金，依法不产生没收效力，协商不成可退还全款！',
+        },
+      ];
+    }
+
+    case 'new-home-delay-penalty': {
+      const delayDays = Math.max(0, Number(answers.delayDays) || 0);
+      const housePrice = Math.max(0, Number(answers.housePrice) || 0);
+      const defectLoss = Math.max(0, Number(answers.defectLoss) || 0);
+      const lines: CalculationLine[] = [];
+      if (delayDays > 0 && housePrice > 0) {
+        const penalty = Math.round(housePrice * 0.0001 * delayDays);
+        lines.push({
+          label: '逾期交房参考违约金（按常见日万分之 1 基准测算，具体以合同或同地段租金为准）',
+          amount: penalty,
+          formula: `购房总价 ¥${formatYuan(housePrice)} × 0.01%/日 × 逾期 ${delayDays} 天 = ¥${formatYuan(penalty)}`,
+          note: '依据《商品房买卖司法解释》第 13 条，合同未约定的可按同地段同类房屋市场租金标准索赔；约定过低的也可请求调增。',
+        });
+      }
+      if (defectLoss > 0) {
+        lines.push({
+          label: '精装减配差价 / 空鼓渗水修复或退差价参考标的',
+          amount: Math.round(defectLoss),
+          formula: `第三方验房核估减配差价与整改维修损失 ¥${formatYuan(defectLoss)}`,
+          note: '依据《民法典》第 582 条与《商品房买卖司法解释》第 3 条，开发商须限期整改或按减配差价赔偿。',
+        });
+      }
+      return lines;
+    }
+
+    case 'private-loan-recovery': {
+      const principal = Math.max(0, Number(answers.loanPrincipal) || 0);
+      const months = Math.max(0, Number(answers.overdueMonths) || 0);
+      const lines: CalculationLine[] = [];
+      if (principal > 0) {
+        lines.push({
+          label: '应全额偿还的借款本金',
+          amount: Math.round(principal),
+          formula: `实际交付本金 ¥${formatYuan(principal)}`,
+        });
+      }
+      if (principal > 0 && months > 0) {
+        if (answers.hasInterestAgreement === true) {
+          const capInterest = Math.round(principal * 0.124 * (months / 12));
+          lines.push({
+            label: '约定利息司法保护上限参考（按 4 倍 1 年期 LPR 约 12.4%/年测算）',
+            amount: capInterest,
+            formula: `¥${formatYuan(principal)} × 12.4% × (${months} 个月 ÷ 12) ≈ ¥${formatYuan(capInterest)}`,
+            note: '依据《民间借贷司法解释》第 25 条，最终精确上限以「借款成立当月」央行发布的 1 年期 LPR × 4 为准。',
+          });
+        } else {
+          const overdueInterest = Math.round(principal * 0.031 * (months / 12));
+          lines.push({
+            label: '未约定利息时可主张的逾期资金占用利息（按 1 年期 LPR 约 3.1%/年测算）',
+            amount: overdueInterest,
+            formula: `¥${formatYuan(principal)} × 3.1% × (逾期 ${months} 个月 ÷ 12) ≈ ¥${formatYuan(overdueInterest)}`,
+            note: '依据《民法典》第 680 条，自然人未约定借期内利息视为无息，但逾期未还后依法可主张 LPR 逾期利息！',
+          });
+        }
+      }
+      return lines;
+    }
+
+    case 'credit-card-cap-check': {
+      const principal = Math.max(0, Number(answers.principalAmount) || 0);
+      const chargedFee = Math.max(0, Number(answers.chargedFee) || 0);
+      const usedMonths = Math.max(1, Number(answers.usedMonths) || 12);
+      if (chargedFee <= 0) return [];
+      const cap24 = Math.round(principal * 0.24 * (usedMonths / 12));
+      const excess = Math.max(0, Math.round(chargedFee - cap24));
+      const lines: CalculationLine[] = [];
+      if (excess > 0) {
+        lines.push({
+          label: '超出年化 24% 司法保护参考红线、可主张核减/退还的综合息费',
+          amount: excess,
+          formula: `实收/被索综合息费 ¥${formatYuan(chargedFee)} − 24% 红线基准 ¥${formatYuan(cap24)}（本金 ¥${formatYuan(principal)} × 24% × ${usedMonths}/12 月）= ¥${formatYuan(excess)}`,
+          note: '参照最高法金融审判精神，持牌金融机构利息、复利、罚息与违约金等总计一般以年化 24% 为司法保护上限，超出部分可重点协商核减！',
+        });
+      } else {
+        lines.push({
+          label: '当前核对综合息费暂未超过年化 24% 参考上限（可重点核查隐形年费或申请个性化分期）',
+          amount: Math.round(chargedFee),
+          formula: `当前息费 ¥${formatYuan(chargedFee)}（同周期 24% 参考基准为 ¥${formatYuan(cap24)}）`,
+          note: '若涉及无故误报征信或符合央行一次性小额信用修复政策，请优先走免费官方征信异议通道！',
+        });
+      }
+      return lines;
+    }
+
+    case 'shared-powerbank-claim': {
+      const amt = Math.max(0, Number(answers.paidAmount) || 0);
+      if (amt <= 0) return [];
+      if (answers.pbIssueType === 'fake_3c_fraud') {
+        const tripleRaw = Math.round(amt * 3);
+        const penalty = Math.max(500, tripleRaw);
+        return [
+          {
+            label: '退还无 3C / 冒充 3C 认证充电宝货款（退一）',
+            amount: Math.round(amt),
+            formula: `原购货价款 ¥${formatYuan(amt)}`,
+          },
+          {
+            label: '虚标伪造 3C 认证构成欺诈惩罚性赔偿（赔三，保底 500 元）',
+            amount: penalty,
+            formula:
+              tripleRaw < 500
+                ? `3 × ¥${formatYuan(amt)} = ¥${formatYuan(tripleRaw)}（不足 500 元，依法按保底 ¥500 计算）`
+                : `3 × ¥${formatYuan(amt)} = ¥${formatYuan(penalty)}`,
+            note: '依据《消法》第 55 条与《产品质量法》第 26、40 条；如仅为召回瑕疵非恶意伪造，至少可依法无条件全额退货且商家承担运费。',
+          },
+        ];
+      }
+      return [
+        {
+          label: '主张全额退还的召回缺陷充电宝货款 / 共享充电宝多扣买断费',
+          amount: Math.round(amt),
+          formula: `涉案货款或被扣买断费 ¥${formatYuan(amt)}（退货运费依法由商家承担）`,
+          note: '依据《产品质量法》第 40 条与《消保法实施条例》第 17 条，归还失败自动扣 99 元买断可提供机柜现场图全额退回多扣部分！',
+        },
+      ];
+    }
+
     default:
       return [];
   }

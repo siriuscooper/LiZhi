@@ -10,6 +10,11 @@ scenarioIds:
   - "scenario:consumer:appliance-repair-scam"
   - "scenario:consumer:car-rental-and-used-car"
   - "scenario:consumer:sick-pet-scam"
+  - "scenario:consumer:elder-livestream-scam"
+  - "scenario:consumer:dealer-deposit-trap"
+  - "scenario:consumer:tour-shopping-hotel-fraud"
+  - "scenario:consumer:matchmaking-emotion-scam"
+  - "scenario:digital:powerbank-recall-overcharge"
 extraFields:
   - key: "consumerName"
     label: "消费者姓名（留空手写）"

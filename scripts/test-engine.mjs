@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log('--- 1. 测试全部 6 大领域 52 个垂直场景大白话搜索精准命中 ---');
+console.log('--- 1. 测试全部 6 大领域 64 个垂直场景大白话搜索精准命中 ---');
 
 const allTestCases = [
   // 保险 13 场景
@@ -83,6 +83,26 @@ const allTestCases = [
   ['网上被人恶意开盒曝光家庭住址身份证还造黄谣盗图AI换脸', 'scenario:finance-cyber:cyberbullying-doxxing'],
   ['充值上万的游戏账号被系统误封十年客服甩最终解释权拒给作弊日志', 'scenario:finance-cyber:game-account-ban'],
   ['打赢官司胜诉拿不到钱老赖转移财产案件快终本怎么追究拒执罪', 'scenario:finance-cyber:judgment-enforcement'],
+  // 新增 12 个深度垂直场景（覆盖消费+4、居住+3、金融+3、通信出行+2）
+  ['家里老人被微信私域直播间免费领鸡蛋洗脑买了几千元普通压片糖果保健品怎么退', 'scenario:consumer:elder-livestream-scam'],
+  ['在4S店交了一万块订金意向金现在反悔不买了店里拒退怎么办', 'scenario:consumer:dealer-deposit-trap'],
+  ['4S店收了定金提车时强加一万二装潢还忽悠办高息高返车贷能双倍退定金吗', 'scenario:consumer:dealer-deposit-trap'],
+  ['参加低价跟团游被导游洗脑买了一万八玉手镯回来十天怎么找旅行社30日内先行垫付退货', 'scenario:consumer:tour-shopping-hotel-fraud'],
+  ['订的网红民宿酒店到店发霉图文不符货不对板平台说特价不可取消不给退', 'scenario:consumer:tour-shopping-hotel-fraud'],
+  ['相亲机构小黑屋洗脑签了三万八高端婚介合同用婚托敷衍说见一面扣30%不退费', 'scenario:consumer:matchmaking-emotion-scam'],
+  ['失恋找情感挽回导师交了两万全是模板话术根本没用怎么要求退费', 'scenario:consumer:matchmaking-emotion-scam'],
+  ['买了新能源电车自有车位申请安装家用充电桩物业拿消防隐患电容不够拒盖允许施工证明', 'scenario:rent:ev-charger-property'],
+  ['楼上卫生间漏水泡坏我家天花板吊顶推诿不修还不配合做闭水试验怎么办', 'scenario:rent:upstairs-leak-noise'],
+  ['楼上深夜跑跳拖家具和小区的二次供水泵房低频噪音长期扰民睡不着觉怎么维权', 'scenario:rent:upstairs-leak-noise'],
+  ['精装新房交付大面积空鼓品牌严重减配货不对板延期交房还逼先交物业费再验房', 'scenario:rent:new-home-delivery-defect'],
+  ['熟人朋友微信转账借钱两万没写纸质借条现在装死拉黑怎么取证起诉追回', 'scenario:finance-cyber:private-loan-recovery'],
+  ['银行误报非恶意年费逾期黑了征信怎么走免费个人征信异议和央行小额信用修复', 'scenario:finance-cyber:credit-report-and-card-cap'],
+  ['信用卡分期利息加违约金综合年化超24%怎么合法申请息费核减协商分期', 'scenario:finance-cyber:credit-report-and-card-cap'],
+  ['银行卡被悄悄扣了多年隐形年费短信费还有网点客户经理卖理财风险错配亏损怎么调取双录', 'scenario:finance-cyber:bank-fee-and-wealth-mis-selling'],
+  ['打聚合网约车司机故意绕路虚加高速费还诱我线下扫码导致双倍扣费平台踢皮球', 'scenario:digital:ridehailing-overcharge-ban'],
+  ['网约车合规司机正常接单被平台算法无故永久封号冻结余额拒不给证据怎么申诉', 'scenario:digital:ridehailing-overcharge-ban'],
+  ['网购的充电宝没有3C认证又在国家召回名单不能上飞机商家说超7天找厂家不给退', 'scenario:digital:powerbank-recall-overcharge'],
+  ['共享充电宝明明插回机柜了第二天还是被免密自动扣款99元买断费怎么退回来', 'scenario:digital:powerbank-recall-overcharge'],
 ];
 
 for (const [query, expectedId] of allTestCases) {
@@ -150,7 +170,50 @@ assert.equal(
   700,
   '延误6小时参考补偿200 + 实际损失500 = 700',
 );
-console.log('✓ N/2N、加班与未休年假、年终奖比例、竞业30%、食安保底1000、违约金调减、冻卡限额释放、加倍迟延利息、航班延误赔付全部精确通过');
+assert.equal(
+  runCalculator('deposit-double-return', {
+    carTrapType: 'dealer_breach_deposit',
+    paidAmount: 10000,
+  })[0].amount,
+  20000,
+  '4S店违约应双倍返还定金 20000',
+);
+assert.equal(
+  runCalculator('new-home-delay-penalty', {
+    housePrice: 2000000,
+    delayDays: 100,
+    defectLoss: 30000,
+  }).reduce((s, l) => s + l.amount, 0),
+  50000,
+  '200万延期100天日万分之1违约金2万 + 减配修复3万 = 5万',
+);
+assert.equal(
+  runCalculator('private-loan-recovery', {
+    loanPrincipal: 100000,
+    overdueMonths: 12,
+    hasInterestAgreement: true,
+  }).reduce((s, l) => s + l.amount, 0),
+  112400,
+  '10万借款满1年按4倍LPR参考上限12.4%合计112400',
+);
+assert.equal(
+  runCalculator('credit-card-cap-check', {
+    principalAmount: 30000,
+    chargedFee: 11200,
+    usedMonths: 12,
+  })[0].amount,
+  4000,
+  '3万本金1年24%上限7200，实收11200可主张核减超额部分4000',
+);
+assert.equal(
+  runCalculator('shared-powerbank-claim', {
+    pbIssueType: 'fake_3c_fraud',
+    paidAmount: 100,
+  })[1].amount,
+  500,
+  '虚标假3C充电宝100元欺诈退一赔三保底500',
+);
+console.log('✓ 全站核心法律精算器（含新增定金双倍、精装延期、4倍LPR借贷、24%信用卡息费核减、假3C保底500）全部精确通过');
 
 console.log('\n--- 4. 全量校验首步保障、场景话术与三级文书模板零残留占位符 ---');
 let renderedCount = 0;
@@ -193,4 +256,4 @@ console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCou
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 13, '应包含至少 13 条官方维权热线');
 console.log(`✓ 官方维权热线速查台 (${bundle.hotlines.length} 条) 校验通过`);
-console.log('\n🎉 全站 6 大领域 52 个垂直场景校验与自测全部通过！');
+console.log('\n🎉 全站 6 大领域 64 个垂直场景校验与自测全部通过！');

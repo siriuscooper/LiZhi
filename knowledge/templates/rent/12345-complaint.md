@@ -9,6 +9,9 @@ scenarioIds:
   - "scenario:rent:sublandlord-runaway"
   - "scenario:rent:property-power-cutoff"
   - "scenario:rent:renovation-hidden-costs"
+  - "scenario:rent:ev-charger-property"
+  - "scenario:rent:upstairs-leak-noise"
+  - "scenario:rent:new-home-delivery-defect"
 extraFields:
   - key: "tenantName"
     label: "投诉人姓名"
