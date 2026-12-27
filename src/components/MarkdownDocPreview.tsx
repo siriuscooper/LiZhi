@@ -9,7 +9,7 @@ function renderInlineBold(text: string): ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-slate-950">
+        <strong key={idx} className="font-semibold text-[var(--ink-1)]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -35,7 +35,7 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
       blocks.push(
         <h1
           key={i}
-          className="font-serif-cn mb-5 text-center text-xl font-bold tracking-wide text-slate-950"
+          className="font-serif-cn mb-5 text-center text-xl font-bold tracking-wide text-[var(--ink-1)]"
         >
           {line.slice(2).trim()}
         </h1>,
@@ -48,7 +48,7 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
       blocks.push(
         <h2
           key={i}
-          className="font-serif-cn mt-5 mb-2.5 text-base font-bold text-slate-900"
+          className="font-serif-cn mt-5 mb-2.5 text-base font-bold text-[var(--ink-1)]"
         >
           {line.slice(3).trim()}
         </h2>,
@@ -58,7 +58,9 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
     }
 
     if (line === '---') {
-      blocks.push(<hr key={i} className="my-5 border-slate-300" />);
+      blocks.push(
+        <hr key={i} className="my-5 border-[var(--border-strong)]" />,
+      );
       i++;
       continue;
     }
@@ -83,13 +85,13 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
         const [header, ...bodyRows] = rows;
         blocks.push(
           <div key={`tbl-${i}`} className="my-3 overflow-x-auto">
-            <table className="w-full border-collapse border border-slate-400 text-sm">
+            <table className="w-full border-collapse border border-[var(--border-strong)] text-sm">
               <thead>
-                <tr className="bg-slate-100">
+                <tr className="bg-[var(--surface-subtle)]">
                   {header.map((cell, ci) => (
                     <th
                       key={ci}
-                      className="border border-slate-400 px-3 py-2 text-left font-semibold text-slate-900"
+                      className="border border-[var(--border-strong)] px-3 py-2 text-left font-semibold text-[var(--ink-1)]"
                     >
                       {cell}
                     </th>
@@ -102,7 +104,7 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
                     {row.map((cell, ci) => (
                       <td
                         key={ci}
-                        className="border border-slate-400 px-3 py-2 align-top text-slate-800"
+                        className="border border-[var(--border-strong)] px-3 py-2 align-top text-[var(--ink-2)]"
                       >
                         {cell}
                       </td>
@@ -119,7 +121,10 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
 
     if (line.startsWith('- ')) {
       blocks.push(
-        <p key={i} className="my-1.5 pl-4 text-sm leading-7 text-slate-800">
+        <p
+          key={i}
+          className="my-1.5 pl-4 text-sm leading-7 text-[var(--ink-2)]"
+        >
           • {renderInlineBold(line.slice(2))}
         </p>,
       );
@@ -128,7 +133,7 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
     }
 
     blocks.push(
-      <p key={i} className="my-2 text-sm leading-7 text-slate-800">
+      <p key={i} className="my-2 text-sm leading-7 text-[var(--ink-2)]">
         {renderInlineBold(line)}
       </p>,
     );
@@ -136,9 +141,9 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
   }
 
   return (
-    <div className="print-only-sheet break-words rounded-xl border border-[#dcd9cf] bg-white px-4 py-5 shadow-sm sm:px-10 sm:py-10">
+    <div className="print-only-sheet break-words rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 py-6 shadow-sm sm:px-10 sm:py-10">
       {blocks}
-      <p className="mt-6 border-t border-dashed border-slate-200 pt-3 text-[11px] leading-relaxed text-slate-400 sm:mt-8">
+      <p className="mt-6 border-t border-dashed border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--ink-3)] sm:mt-8">
         注：本文书由免费开源工具「理直 (LiZhi)」在您的浏览器本地生成，仅提供法律条文整理与格式排版参考，不构成正式法律意见。
       </p>
     </div>

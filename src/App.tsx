@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   Briefcase,
+  ChevronRight,
   Home,
   Landmark,
   Layers,
@@ -25,13 +26,22 @@ import { LawLibraryModal } from './components/LawLibraryModal';
 import { ScenarioWorkbench } from './components/ScenarioWorkbench';
 
 const EXAMPLE_QUERIES = [
-  '摩托车单买交强险网点强制捆绑驾意险',
-  '试用期快满公司突然口头辞退或塞PIP',
-  '银行卡收货款被异地公安冻卡怎么申诉解冻',
-  '胜诉拿不到钱老赖转移财产快终本怎么办',
-  '租到网红串串房甲醛超标怎么无条件退租',
-  '网友恶意开盒泄露住址或网贷爆通讯录怎么办',
+  '试用期快满被口头辞退或塞PIP',
+  '摩托车买交强险强制搭售驾意险',
+  '银行卡收货款被异地公安冻卡',
+  '胜诉拿不到钱老赖转移财产终本',
+  '室内餐厅抽烟老板不管怎么举报',
+  '航班延误超售或行李箱摔坏',
 ];
+
+const DOMAIN_HINTS: Record<string, string> = {
+  labor: '辞退 2N · 欠薪 · 社保 · 竞业',
+  insurance: '交强险 · 统筹 · 健康告知 · 自动扣费',
+  consumer: '职业闭店 · 食安十倍 · 医美 · 培训贷',
+  rent: '提灯定损 · 串串房 · 物业断电 · 控烟',
+  digital: '12300 宽带转网 · 快递保价 · 航班延误',
+  'finance-cyber': '银行冻卡 · 暴力催收 · 开盒 · 拒执',
+};
 
 function CategoryIcon({ icon, className }: { icon: string; className?: string }) {
   switch (icon) {
@@ -62,13 +72,14 @@ function resolveScenarioFromHash(): Scenario | null {
 
 export function App() {
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('insurance');
+  const [selectedCategory, setSelectedCategory] = useState<string>('labor');
   const [selectedSubCategory, setSelectedSubCategory] = useState<string>('all');
   const [activeScenario, setActiveScenario] = useState<Scenario | null>(() =>
     resolveScenarioFromHash(),
   );
   const [showLawLibrary, setShowLawLibrary] = useState(false);
   const [showHotlines, setShowHotlines] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const openScenario = useCallback((sc: Scenario) => {
     setActiveScenario(sc);
@@ -82,7 +93,11 @@ export function App() {
   const closeScenario = useCallback(() => {
     setActiveScenario(null);
     if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      window.history.pushState(
+        null,
+        '',
+        window.location.pathname + window.location.search,
+      );
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -96,10 +111,42 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  // 桌面端 Cmd+K / Ctrl+K 快捷聚焦搜索框
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (activeScenario) {
+          closeScenario();
+        }
+        setShowHotlines(false);
+        setShowLawLibrary(false);
+        setTimeout(() => searchInputRef.current?.focus(), 40);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeScenario, closeScenario]);
+
   const searchResult = useMemo(
     () => searchKnowledge(knowledge, query),
     [query],
   );
+
+  // 按场景普适度排序展示 6 大领域（职场排首，消除“只做保险”误解）
+  const orderedCategories = useMemo(() => {
+    const order = [
+      'labor',
+      'insurance',
+      'consumer',
+      'rent',
+      'digital',
+      'finance-cyber',
+    ];
+    return [...knowledge.categories].sort(
+      (a, b) => order.indexOf(a.id) - order.indexOf(b.id),
+    );
+  }, []);
 
   const currentCategoryObj = useMemo(
     () => knowledge.categories.find((c) => c.id === selectedCategory) ?? null,
@@ -111,7 +158,6 @@ export function App() {
     setSelectedSubCategory('all');
   };
 
-  // 按垂直子专题分组渲染，突出“做深做垂直”
   const groupedScenarios = useMemo(() => {
     const base =
       selectedCategory === 'all'
@@ -123,7 +169,10 @@ export function App() {
         ? base
         : base.filter((s) => s.subCategory === selectedSubCategory);
 
-    if (currentCategoryObj && (currentCategoryObj.subCategories?.length ?? 0) > 0) {
+    if (
+      currentCategoryObj &&
+      (currentCategoryObj.subCategories?.length ?? 0) > 0
+    ) {
       const groups: Array<{
         id: string;
         title: string;
@@ -158,45 +207,45 @@ export function App() {
   const isSearching = query.trim().length > 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#fafaf8] text-slate-800">
-      {/* 顶部栏 */}
-      <header className="no-print sticky top-0 z-30 border-b border-[#e5e2da] bg-[#fafaf8]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5">
+    <div className="flex min-h-screen flex-col bg-[var(--surface-page)] text-[var(--ink-1)]">
+      {/* 顶部功能栏：半透明毛玻璃仅用于导航功能层 */}
+      <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={() => {
               closeScenario();
               setQuery('');
             }}
-            className="flex min-w-0 shrink-0 items-center gap-2 text-left sm:gap-2.5"
+            className="flex min-h-[40px] min-w-0 shrink-0 items-center gap-2.5 rounded-xl text-left transition active:scale-[0.98]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#1e3a5f] text-white shadow-xs sm:h-9 sm:w-9">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white shadow-xs sm:h-9 sm:w-9">
               <Scale className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5">
-                <span className="font-serif-cn text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+                <span className="font-serif-cn text-lg font-bold tracking-tight text-[var(--ink-1)] sm:text-xl">
                   理直
                 </span>
-                <span className="hidden text-xs font-semibold tracking-wider text-[#1e3a5f]/70 xs:inline sm:inline">
+                <span className="hidden text-xs font-semibold tracking-wider text-[var(--ink-3)] sm:inline">
                   LiZhi
                 </span>
               </div>
-              <p className="hidden text-[11px] text-slate-500 sm:block">
-                免费开源 · 深度垂直的普通人法律武器库
+              <p className="hidden text-xs text-[var(--ink-3)] sm:block">
+                免费开源 · 本地运行的普通人法律武器库
               </p>
             </div>
           </button>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-            <span className="hidden items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 md:inline-flex">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <span className="hidden items-center gap-1 rounded-full border border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] px-2.5 py-1 text-xs font-medium text-[var(--sig-safe-text)] md:inline-flex">
               <Lock className="h-3 w-3" />
-              纯前端本地运行 · 零隐私上传
+              纯前端本地 · 零隐私上传
             </span>
             <button
               type="button"
               onClick={() => setShowHotlines(true)}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#1e3a5f]/35 bg-[#1e3a5f]/8 px-2.5 py-1.5 text-xs font-semibold text-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white sm:gap-1.5 sm:px-3"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition hover:bg-[var(--accent)] hover:text-white active:scale-[0.98] sm:min-h-[36px] sm:px-3.5"
             >
               <Phone className="h-3.5 w-3.5 shrink-0" />
               <span className="sm:hidden">热线</span>
@@ -205,7 +254,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setShowLawLibrary(true)}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#dcd9cf] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#1e3a5f] hover:text-[#1e3a5f] sm:gap-1.5 sm:px-3"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-1)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] active:scale-[0.98] sm:min-h-[36px] sm:px-3.5"
             >
               <BookOpen className="h-3.5 w-3.5 shrink-0" />
               <span className="sm:hidden">法条({knowledge.articles.length})</span>
@@ -227,47 +276,55 @@ export function App() {
             onBack={closeScenario}
           />
         ) : (
-          <div className="mx-auto max-w-5xl px-3.5 py-6 sm:px-6 sm:py-12">
+          <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-11">
             {/* Hero + 大白话搜索框 */}
             <section className="mx-auto max-w-3xl text-center">
-              <h1 className="font-serif-cn text-[24px] leading-snug font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <h1 className="font-serif-cn text-[26px] leading-tight font-bold tracking-tight text-[var(--ink-1)] sm:text-4xl">
                 遇到不公，先看哪条法律能护你
               </h1>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                拒绝正确废话，专注真实世界的高频垂直大坑——用大白话直接搜你的委屈，纯本地秒查法律武器、算清金额、一键生成三级规范文书。
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-2)] sm:mt-3 sm:text-base">
+                用大白话直接搜你的委屈——纯本地秒查首步急救保障、现场对峙话术、金额精算与规范文书。
               </p>
 
-              {/* 搜索输入（16px 防 iOS Safari 聚焦自动缩放） */}
+              {/* 搜索输入（16px 防止 iOS 自动放大，支持 Cmd/Ctrl+K） */}
               <div className="relative mt-5 sm:mt-7">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 sm:left-4 sm:h-5 sm:w-5" />
+                <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[var(--ink-3)]" />
                 <input
-                  type="text"
+                  ref={searchInputRef}
+                  type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="用大白话说，如：提灯定损、被冻卡、航班延误、抽烟..."
-                  className="w-full rounded-2xl border-2 border-[#d8d4c8] bg-white py-3.5 pr-10 pl-10 text-base text-slate-900 shadow-sm transition placeholder:text-sm placeholder:text-slate-400 focus:border-[#1e3a5f] focus:outline-none sm:py-4 sm:pr-12 sm:pl-12 sm:placeholder:text-base"
+                  aria-label="用大白话搜索你遇到的维权问题"
+                  placeholder="直接用大白话说，如：提灯定损、被冻卡、航班延误、抽烟..."
+                  className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] py-3.5 pr-12 pl-11 text-base text-[var(--ink-1)] shadow-xs transition placeholder:text-sm placeholder:text-[var(--ink-3)] focus:border-[var(--accent-text)] focus:outline-none sm:py-4 sm:pr-16 sm:pl-12 sm:placeholder:text-[15px]"
                 />
-                {query && (
+                {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="清空搜索"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 sm:right-4"
+                    className="absolute top-1/2 right-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--ink-3)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-1)] active:scale-95"
                   >
                     <X className="h-4 w-4" />
                   </button>
+                ) : (
+                  <kbd className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-md border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-3)] sm:inline-block">
+                    ⌘K
+                  </kbd>
                 )}
               </div>
 
-              {/* 示例委屈：手机端单行横向滑动，桌面端居中折行 */}
-              <div className="no-scrollbar -mx-3.5 mt-3 flex items-center gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:mt-3.5 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
-                <span className="shrink-0 text-xs text-slate-400">试试搜：</span>
+              {/* 示例委屈：手机端横滑，桌面端居中折行 */}
+              <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-3.5 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+                <span className="shrink-0 text-xs font-medium text-[var(--ink-3)]">
+                  试试搜：
+                </span>
                 {EXAMPLE_QUERIES.map((example) => (
                   <button
                     key={example}
                     type="button"
                     onClick={() => setQuery(example)}
-                    className="shrink-0 whitespace-nowrap rounded-full border border-[#e5e2da] bg-white px-3 py-1.5 text-xs text-slate-600 transition hover:border-[#1e3a5f]/50 hover:text-[#1e3a5f] sm:py-1"
+                    className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-1 text-xs font-medium text-[var(--ink-2)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] active:scale-[0.98]"
                   >
                     {example}
                   </button>
@@ -277,55 +334,59 @@ export function App() {
 
             {/* ---------------- 搜索结果视图 ---------------- */}
             {isSearching ? (
-              <section className="mx-auto mt-10 max-w-4xl space-y-6">
+              <section className="mx-auto mt-8 max-w-4xl space-y-6 sm:mt-10">
                 {searchResult.detectedMultiPoints && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-[#1e3a5f]/25 bg-[#1e3a5f]/8 px-4 py-3 text-sm text-[#1e3a5f]">
+                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-4 py-3 text-sm text-[var(--accent-text)]">
                     <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>检测到复合维权点：</strong>
-                      从你的描述中，识别出{' '}
+                      识别出{' '}
                       <strong>
                         {searchResult.scenarios.length} 个可同时主张的维权场景
                       </strong>
-                      ，建议逐一核对并叠加你的法定诉求！
+                      ，建议逐一核对并叠加法定诉求。
                     </span>
                   </div>
                 )}
 
                 {searchResult.scenarios.length > 0 && (
                   <div>
-                    <h2 className="mb-3 text-sm font-bold tracking-wide text-slate-500 uppercase">
-                      匹配的垂直维权向导（{searchResult.scenarios.length}）
+                    <h2 className="mb-3 text-xs font-bold tracking-wider text-[var(--ink-3)] uppercase">
+                      匹配的垂直维权急救箱（{searchResult.scenarios.length}）
                     </h2>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-3.5 sm:grid-cols-2">
                       {searchResult.scenarios.map(
                         ({ scenario, matchedSignals }) => (
                           <button
                             key={scenario.id}
                             type="button"
                             onClick={() => openScenario(scenario)}
-                            className="group flex flex-col justify-between rounded-2xl border border-[#e5e2da] bg-white p-5 text-left shadow-xs transition hover:border-[#1e3a5f] hover:shadow-md"
+                            className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 text-left shadow-xs transition hover:border-[var(--accent-border)] hover:shadow-sm active:scale-[0.99] sm:p-5"
                           >
                             <div>
                               <div className="flex flex-wrap items-center gap-1.5">
                                 {matchedSignals.map((sig) => (
                                   <span
                                     key={sig}
-                                    className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800"
+                                    className="rounded-md bg-[var(--sig-safe-bg)] px-2 py-0.5 text-xs font-medium text-[var(--sig-safe-text)]"
                                   >
                                     命中：{sig}
                                   </span>
                                 ))}
                               </div>
-                              <h3 className="mt-2.5 text-lg font-bold text-slate-900 group-hover:text-[#1e3a5f]">
+                              <h3 className="mt-2.5 text-base leading-snug font-bold text-[var(--ink-1)] group-hover:text-[var(--accent-text)]">
                                 {scenario.title}
                               </h3>
-                              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-2)]">
                                 {scenario.summary}
                               </p>
                             </div>
-                            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-[#1e3a5f]">
-                              <span>进入垂直向导（先做保障 + 话术 + 算账 + 文书）</span>
+                            <div className="mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent-text)]">
+                              <span>
+                                {scenario.firstActions.length} 步保障 ·{' '}
+                                {scenario.confrontationScripts.length} 条话术 ·{' '}
+                                {scenario.lawRefs.length} 条法条
+                              </span>
                               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                             </div>
                           </button>
@@ -337,7 +398,7 @@ export function App() {
 
                 {searchResult.articles.length > 0 && (
                   <div>
-                    <h2 className="mb-3 text-sm font-bold tracking-wide text-slate-500 uppercase">
+                    <h2 className="mb-3 text-xs font-bold tracking-wider text-[var(--ink-3)] uppercase">
                       对应法律武器（{searchResult.articles.length}）
                     </h2>
                     <div className="space-y-3">
@@ -350,19 +411,19 @@ export function App() {
 
                 {searchResult.cases.length > 0 && (
                   <div>
-                    <h2 className="mb-3 text-sm font-bold tracking-wide text-slate-500 uppercase">
+                    <h2 className="mb-3 text-xs font-bold tracking-wider text-[var(--ink-3)] uppercase">
                       相关真实裁判参考（{searchResult.cases.length}）
                     </h2>
                     <div className="space-y-3">
                       {searchResult.cases.map((c) => (
                         <div
                           key={c.id}
-                          className="rounded-xl border border-[#e5e2da] bg-white p-4"
+                          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
                         >
-                          <h3 className="text-sm font-bold text-slate-900">
+                          <h3 className="text-sm font-bold text-[var(--ink-1)]">
                             {c.title}
                           </h3>
-                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-2)]">
                             {c.summary}
                           </p>
                         </div>
@@ -373,17 +434,17 @@ export function App() {
 
                 {searchResult.scenarios.length === 0 &&
                   searchResult.articles.length === 0 && (
-                    <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-                      <p className="text-base font-semibold text-slate-800">
-                        当前知识树暂未匹配到「{query}」
+                    <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-8 text-center">
+                      <p className="text-base font-semibold text-[var(--ink-1)]">
+                        暂未匹配到「{query}」
                       </p>
-                      <p className="mt-2 text-sm text-slate-500">
-                        你可以点击下方清空搜索按领域浏览全部 {knowledge.scenarios.length} 个垂直场景，或向理直开源仓库提交脱敏委屈帮助完善词典！
+                      <p className="mt-2 text-sm text-[var(--ink-2)]">
+                        可清空搜索按六大领域浏览全部 {knowledge.scenarios.length} 个垂直场景，或在开源仓库提 Issue 补充新词典。
                       </p>
                       <button
                         type="button"
                         onClick={() => setQuery('')}
-                        className="mt-4 rounded-xl bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white"
+                        className="mt-4 min-h-[40px] rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
                       >
                         浏览全部垂直专题
                       </button>
@@ -391,70 +452,96 @@ export function App() {
                   )}
               </section>
             ) : (
-              /* ---------------- 三层垂直专题浏览视图 ---------------- */
-              <section className="mt-7 sm:mt-12">
-                {/* 一级领域导航 */}
-                <div className="space-y-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:space-y-0 sm:gap-3">
+              /* ---------------- 六大领域全景入口 + 渐进展开场景 ---------------- */
+              <section className="mt-7 sm:mt-10">
+                <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <h2 className="font-serif-cn text-lg font-bold text-slate-900 sm:text-xl">
-                      垂直维权专题库（{knowledge.scenarios.length} 个场景）
+                    <h2 className="font-serif-cn text-lg font-bold text-[var(--ink-1)] sm:text-xl">
+                      按领域查找急救箱
                     </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                      六大领域深度垂直：职场(13) · 保险(13) · 消费(8) · 居住公共(7) · 通信出行(6) · 金融执行(5)
+                    <p className="mt-0.5 text-xs text-[var(--ink-3)] sm:text-sm">
+                      已收录 {knowledge.categories.length} 大硬核领域 ·{' '}
+                      {knowledge.scenarios.length} 个深度垂直场景
                     </p>
                   </div>
-
-                  {/* 手机端横向滑动 Tab，桌面端自由换行 */}
-                  <div className="no-scrollbar -mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-                    {knowledge.categories.map((cat) => {
-                      const count = knowledge.scenarios.filter(
-                        (s) => s.category === cat.id,
-                      ).length;
-                      return (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          onClick={() => handleSelectCategory(cat.id)}
-                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                            selectedCategory === cat.id
-                              ? 'bg-[#1e3a5f] text-white shadow-xs'
-                              : 'bg-white text-slate-600 ring-1 ring-[#e5e2da] hover:text-[#1e3a5f]'
-                          }`}
-                        >
-                          <CategoryIcon icon={cat.icon} className="h-3.5 w-3.5" />
-                          {cat.shortName} ({count})
-                        </button>
-                      );
-                    })}
-                    <button
-                      type="button"
-                      onClick={() => handleSelectCategory('all')}
-                      className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                        selectedCategory === 'all'
-                          ? 'bg-[#1e3a5f] text-white'
-                          : 'bg-white text-slate-600 ring-1 ring-[#e5e2da] hover:text-[#1e3a5f]'
-                      }`}
-                    >
-                      全部 ({knowledge.scenarios.length})
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectCategory('all')}
+                    className={`min-h-[34px] shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.98] ${
+                      selectedCategory === 'all'
+                        ? 'bg-[var(--accent)] text-white'
+                        : 'text-[var(--accent-text)] hover:bg-[var(--accent-tint)]'
+                    }`}
+                  >
+                    查看全部 ({knowledge.scenarios.length})
+                  </button>
                 </div>
 
-                {/* 二级垂直子专题快速筛选栏：手机端横向滑条不占满屏 */}
+                {/* 6 大领域全景 2x3 / 3x2 入口宫格：首屏一眼看清全站能力 */}
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                  {orderedCategories.map((cat) => {
+                    const count = knowledge.scenarios.filter(
+                      (s) => s.category === cat.id,
+                    ).length;
+                    const active = selectedCategory === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => handleSelectCategory(cat.id)}
+                        aria-pressed={active}
+                        className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition active:scale-[0.98] sm:p-4 ${
+                          active
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-tint)] ring-1 ring-[var(--accent-border)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
+                        }`}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span
+                            className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                              active
+                                ? 'bg-[var(--accent)] text-white'
+                                : 'bg-[var(--surface-subtle)] text-[var(--accent-text)]'
+                            }`}
+                          >
+                            <CategoryIcon icon={cat.icon} className="h-4 w-4" />
+                          </span>
+                          <span
+                            className={`text-xs font-semibold ${
+                              active
+                                ? 'text-[var(--accent-text)]'
+                                : 'text-[var(--ink-3)]'
+                            }`}
+                          >
+                            {count} 个场景
+                          </span>
+                        </div>
+                        <span className="mt-2.5 text-sm font-bold text-[var(--ink-1)] sm:text-[15px]">
+                          {cat.name}
+                        </span>
+                        <span className="mt-1 line-clamp-1 text-xs text-[var(--ink-3)]">
+                          {DOMAIN_HINTS[cat.id] ?? cat.description}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 二级垂直子赛道筛选条 */}
                 {currentCategoryObj &&
                   (currentCategoryObj.subCategories?.length ?? 0) > 1 && (
-                    <div className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[#e5e2da] bg-white px-3 py-2.5 sm:mt-4 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-4 sm:py-3">
-                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500">
+                    <div className="no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-4 sm:py-2.5">
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--ink-3)]">
                         <Layers className="h-3.5 w-3.5" />
                         子赛道：
                       </span>
                       <button
                         type="button"
                         onClick={() => setSelectedSubCategory('all')}
-                        className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.98] ${
                           selectedSubCategory === 'all'
-                            ? 'bg-[#1e3a5f]/10 font-semibold text-[#1e3a5f]'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
+                            : 'text-[var(--ink-2)] hover:bg-[var(--surface-subtle)]'
                         }`}
                       >
                         全部
@@ -464,10 +551,10 @@ export function App() {
                           key={sub.id}
                           type="button"
                           onClick={() => setSelectedSubCategory(sub.id)}
-                          className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.98] ${
                             selectedSubCategory === sub.id
-                              ? 'bg-[#1e3a5f]/10 font-semibold text-[#1e3a5f]'
-                              : 'text-slate-600 hover:bg-slate-100'
+                              ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
+                              : 'text-[var(--ink-2)] hover:bg-[var(--surface-subtle)]'
                           }`}
                         >
                           {sub.name}
@@ -476,60 +563,51 @@ export function App() {
                     </div>
                   )}
 
-                {/* 分组卡片列表 */}
-                <div className="mt-5 space-y-6 sm:mt-6 sm:space-y-8">
+                {/* 分组卡片列表（克制精简，砍掉重复冗余底栏） */}
+                <div className="mt-6 space-y-6 sm:space-y-8">
                   {groupedScenarios.map((group) => (
                     <div key={group.id}>
-                      <div className="mb-3 flex flex-col gap-1 border-b border-[#e5e2da] pb-2 sm:mb-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2">
-                        <h3 className="text-[15px] font-bold text-slate-900 sm:text-base">
+                      <div className="mb-3 flex flex-col gap-1 border-b border-[var(--border-subtle)] pb-2 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2">
+                        <h3 className="text-[15px] font-bold text-[var(--ink-1)] sm:text-base">
                           {group.title}
                         </h3>
-                        <span className="text-xs leading-relaxed text-slate-500">
+                        <span className="text-xs leading-relaxed text-[var(--ink-3)]">
                           {group.description}
                         </span>
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-                        {group.scenarios.map((sc) => {
-                          const cat = knowledge.categories.find(
-                            (c) => c.id === sc.category,
-                          );
-                          return (
-                            <button
-                              key={sc.id}
-                              type="button"
-                              onClick={() => openScenario(sc)}
-                              className="group flex flex-col justify-between rounded-2xl border border-[#e5e2da] bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#1e3a5f] hover:shadow-md sm:p-5"
-                            >
-                              <div>
-                                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                  <span
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-white"
-                                    style={{
-                                      backgroundColor: cat?.color ?? '#1e3a5f',
-                                    }}
-                                  >
-                                    {sc.shortTitle}
-                                  </span>
-                                  <span className="text-[11px] text-slate-400">
-                                    {sc.firstActions.length} 保障 · {sc.confrontationScripts.length} 话术 · {sc.lawRefs.length} 法条
-                                  </span>
-                                </div>
-                                <h4 className="mt-2.5 text-[15px] leading-snug font-bold text-slate-900 group-hover:text-[#1e3a5f] sm:mt-3">
-                                  {sc.title}
-                                </h4>
-                                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:mt-2">
-                                  {sc.summary}
-                                </p>
+                        {group.scenarios.map((sc) => (
+                          <button
+                            key={sc.id}
+                            type="button"
+                            onClick={() => openScenario(sc)}
+                            className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 text-left shadow-2xs transition hover:border-[var(--accent-border)] hover:shadow-sm active:scale-[0.99] sm:p-5"
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="inline-flex shrink-0 items-center rounded-md bg-[var(--accent-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-text)]">
+                                  {sc.shortTitle}
+                                </span>
+                                <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-3)] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent-text)]" />
                               </div>
+                              <h4 className="mt-2.5 text-[15px] leading-snug font-bold text-[var(--ink-1)] group-hover:text-[var(--accent-text)]">
+                                {sc.title}
+                              </h4>
+                              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--ink-2)]">
+                                {sc.summary}
+                              </p>
+                            </div>
 
-                              <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-[#1e3a5f] sm:mt-4 sm:pt-3">
-                                <span>打开垂直急救箱</span>
-                                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                              </div>
-                            </button>
-                          );
-                        })}
+                            <div className="mt-3 flex items-center gap-2 text-xs font-medium text-[var(--ink-3)]">
+                              <span>{sc.firstActions.length} 步保障</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{sc.confrontationScripts.length} 条话术</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{sc.lawRefs.length} 条法条</span>
+                            </div>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   ))}
@@ -540,20 +618,22 @@ export function App() {
         )}
       </main>
 
-      {/* 底部免责与开源信息 */}
-      <footer className="no-print mt-12 border-t border-[#e5e2da] bg-white/70">
-        <div className="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-slate-500 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      {/* 底部免责与开源信息（留足 Safe Area 底部空间） */}
+      <footer className="no-print mt-12 border-t border-[var(--border-subtle)] bg-[var(--surface-card)] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-[var(--ink-2)] sm:px-6">
+          <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
             <div>
-              <strong className="text-slate-700">理直 (LiZhi)</strong> · 遵循{' '}
-              <span className="font-mono font-medium text-slate-700">
+              <strong className="text-[var(--ink-1)]">理直 (LiZhi)</strong> · 遵循{' '}
+              <span className="font-mono font-medium text-[var(--ink-1)]">
                 AGPL-3.0
               </span>{' '}
               开源协议 · 纯前端本地运行，绝不收集任何个人数据。
             </div>
-            <div>公共法律服务热线：12348 · 银行保险监管投诉：12378</div>
+            <div className="text-[var(--ink-3)]">
+              公共法律服务：12348 · 金融监管投诉：12378
+            </div>
           </div>
-          <p className="mt-2 text-[11px] text-slate-400">
+          <p className="mt-2 text-xs text-[var(--ink-3)]">
             免责声明：本开源工具仅提供公开法律条文检索、维权流程整理与文书排版辅助，不构成《律师法》意义上的执业法律服务或正式法律意见。重大或复杂争议请及时咨询专业执业律师。
           </p>
         </div>

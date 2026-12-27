@@ -1,5 +1,95 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light dark;
+
+  /* Light Mode: 冷静克制的现代法治卷宗质感（全部文字色对经 WCAG ≥ 4.5:1 校验） */
+  --surface-page: #f5f5f3;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f0ec;
+  --surface-elevated: #ffffff;
+  --surface-glass: rgba(245, 245, 243, 0.82);
+
+  --ink-1: #111827;
+  --ink-2: #4b5563;
+  --ink-3: #596373;
+
+  --border-subtle: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(17, 24, 39, 0.2);
+
+  --accent: #1e3a5f;
+  --accent-hover: #162d4b;
+  --accent-tint: rgba(30, 58, 95, 0.08);
+  --accent-border: rgba(30, 58, 95, 0.28);
+  --accent-text: #1e3a5f;
+
+  --sig-safe: #047857;
+  --sig-safe-hover: #065f46;
+  --sig-safe-bg: #ecfdf5;
+  --sig-safe-border: rgba(4, 120, 87, 0.24);
+  --sig-safe-text: #065f46;
+
+  --sig-danger: #b91c1c;
+  --sig-danger-hover: #991b1b;
+  --sig-danger-bg: #fef2f2;
+  --sig-danger-border: rgba(185, 28, 28, 0.24);
+  --sig-danger-text: #991b1b;
+
+  --sig-warn-bg: #fffbeb;
+  --sig-warn-border: rgba(180, 83, 9, 0.24);
+  --sig-warn-text: #92400e;
+
+  --grabber: rgba(17, 24, 39, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page: #0c0f14;
+    --surface-card: #161a22;
+    --surface-subtle: #1e2430;
+    --surface-elevated: #1c212b;
+    --surface-glass: rgba(18, 22, 30, 0.84);
+
+    --ink-1: #f3f4f6;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-tint: rgba(96, 165, 250, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.34);
+    --accent-text: #7db4ff;
+
+    --sig-safe: #047857;
+    --sig-safe-hover: #065f46;
+    --sig-safe-bg: rgba(16, 185, 129, 0.12);
+    --sig-safe-border: rgba(52, 211, 153, 0.28);
+    --sig-safe-text: #6ee7b7;
+
+    --sig-danger: #c81e1e;
+    --sig-danger-hover: #9b1c1c;
+    --sig-danger-bg: rgba(239, 68, 68, 0.13);
+    --sig-danger-border: rgba(248, 113, 113, 0.3);
+    --sig-danger-text: #fca5a5;
+
+    --sig-warn-bg: rgba(245, 158, 11, 0.12);
+    --sig-warn-border: rgba(251, 191, 36, 0.28);
+    --sig-warn-text: #fcd34d;
+
+    --grabber: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* 响应系统「降低透明度」无障碍设置：将毛玻璃自动降级为清晰实色表面 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface-glass: var(--surface-card);
+  }
+}
+
 @layer base {
   html,
   body {
@@ -8,18 +98,25 @@
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", "Segoe UI", sans-serif;
-    background-color: #fafaf8;
-    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background-color: var(--surface-page);
+    color: var(--ink-1);
   }
 
   .font-serif-cn {
     font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
   }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
 }
 
-/* 移动端丝滑横向滚动条（隐藏丑陋滚动条但保留触控滑动） */
+/* 移动端丝滑横向滚动条（隐藏滚动条保留触控惯性） */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -29,8 +126,24 @@
   display: none;
 }
 
-/* 规范 A4 法律文书打印样式：点击打印/存 PDF 时仅保留文书纸面 */
+/* 响应系统「减弱动态效果」无障碍设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 规范 A4 法律文书打印样式：无论系统是否开启深色模式，打印/存 PDF 始终输出纯白黑字 A4 公文 */
 @media print {
+  :root {
+    color-scheme: light !important;
+  }
+
   body {
     background: #ffffff !important;
     color: #000000 !important;
@@ -41,6 +154,7 @@
   }
 
   .print-only-sheet {
+    background: #ffffff !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;
@@ -50,6 +164,12 @@
     font-size: 12pt !important;
     line-height: 1.85 !important;
     color: #000000 !important;
+  }
+
+  .print-only-sheet * {
+    color: #000000 !important;
+    border-color: #333333 !important;
+    background: transparent !important;
   }
 
   @page {
