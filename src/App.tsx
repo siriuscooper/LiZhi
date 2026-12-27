@@ -4,6 +4,8 @@ import {
   BookOpen,
   Briefcase,
   ChevronRight,
+  Code2,
+  ExternalLink,
   Home,
   Landmark,
   Layers,
@@ -18,6 +20,11 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import {
+  buildCorrectionIssueUrl,
+  LICENSE_URL,
+  REPO_URL,
+} from './config/repo';
 import { knowledge } from './data/knowledge';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
@@ -300,6 +307,17 @@ export function App() {
               <Lock className="h-3 w-3" />
               纯前端本地 · 零隐私上传
             </span>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="查看 GitHub 开源源码仓库"
+              title="查看 GitHub 开源源码（AGPL-3.0）"
+              className="hidden min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] active:scale-[0.98] sm:inline-flex"
+            >
+              <Code2 className="h-3.5 w-3.5 shrink-0" />
+              <span>开源源码</span>
+            </a>
             <button
               type="button"
               onClick={() => setShowHotlines(true)}
@@ -763,23 +781,47 @@ export function App() {
         )}
       </main>
 
-      {/* 底部免责与开源信息（留足 Safe Area 底部空间） */}
+      {/* 底部免责与开源合规信息（留足 Safe Area 底部空间，提供显式 AGPL-3.0 源码与纠错入口） */}
       <footer className="no-print mt-12 border-t border-[var(--border-subtle)] bg-[var(--surface-card)] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-[var(--ink-2)] sm:px-6">
           <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
-            <div>
-              <strong className="text-[var(--ink-1)]">理直 (LiZhi)</strong> · 遵循{' '}
-              <span className="font-mono font-medium text-[var(--ink-1)]">
-                AGPL-3.0
-              </span>{' '}
-              开源协议 · 纯前端本地运行，绝不收集任何个人数据。
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <strong className="text-[var(--ink-1)]">理直 (LiZhi)</strong>
+              <span aria-hidden="true">·</span>
+              <a
+                href={LICENSE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono font-semibold text-[var(--accent-text)] hover:underline"
+              >
+                AGPL-3.0 开源协议
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)] hover:underline"
+              >
+                GitHub 源码仓库（可核验零隐私上传）
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={buildCorrectionIssueUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[var(--ink-1)] hover:text-[var(--accent-text)] hover:underline"
+              >
+                发现法条修订/口径偏差？提 Issue 纠错
+              </a>
             </div>
             <div className="text-[var(--ink-3)]">
               反诈预警：96110 · 报警止付：110 · 公共法律服务：12348 · 金融监管：12378
             </div>
           </div>
           <p className="mt-2 text-xs text-[var(--ink-3)]">
-            免责声明：本开源工具仅提供公开法律条文检索、维权流程整理与文书排版辅助，不构成《律师法》意义上的执业法律服务或正式法律意见。重大或复杂争议请及时咨询专业执业律师。
+            免责声明：本开源工具纯前端本地运行、绝不收集个人数据；仅提供公开法律条文检索、维权流程整理与文书排版辅助，不构成《律师法》意义上的执业法律服务或正式法律意见。各地司法裁审口径可能存在差异，重大或复杂争议请及时咨询专业执业律师。
           </p>
         </div>
       </footer>

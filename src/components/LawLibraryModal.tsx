@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import type { KnowledgeBundle, LawFile } from '../types/knowledge';
+import { buildCorrectionIssueUrl } from '../config/repo';
 import { LawCard } from './LawCard';
 
 interface LawLibraryModalProps {
@@ -364,15 +365,25 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
 
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-xs text-[var(--ink-3)] sm:px-5">
           <span>依据《著作权法》第五条，法律法规原文属公有领域。</span>
-          <a
-            href="https://flk.npc.gov.cn/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)] hover:underline"
-          >
-            前往国家法律法规数据库核对
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={buildCorrectionIssueUrl('法条武器库')}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[var(--ink-2)] hover:text-[var(--accent-text)] hover:underline"
+            >
+              法条过期纠错
+            </a>
+            <a
+              href="https://flk.npc.gov.cn/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)] hover:underline"
+            >
+              前往国家法律法规数据库核对
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

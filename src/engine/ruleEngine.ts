@@ -82,6 +82,39 @@ export function calcLaborNMonths(monthsWorked: number): number {
   return fullYears + 0.5;
 }
 
+export const LABOR_CAP_CALCULATORS = new Set([
+  'labor-2n',
+  'labor-n',
+  'labor-n-plus-1',
+  'labor-unpaid-and-n',
+  'labor-ss-gjj-gap',
+]);
+
+/**
+ * 依据《劳动合同法》第四十七条第二款核算经济补偿基数与年限封顶：
+ * 若月薪高于当地上年度社平工资 3 倍（用户手动填入 localSalaryCap3x > 0），
+ * 则月工资按 3 倍封顶，且经济补偿年限最高不超过 12 年。
+ */
+export function calcCappedLaborBase(
+  monthsWorked: number,
+  monthlySalary: number,
+  localSalaryCap3x: number,
+): {
+  rawN: number;
+  effectiveN: number;
+  effectiveMonthly: number;
+  isCapped: boolean;
+  isYearsCapped: boolean;
+} {
+  const rawN = calcLaborNMonths(monthsWorked);
+  const cap = Math.max(0, Number(localSalaryCap3x) || 0);
+  const isCapped = cap > 0 && monthlySalary > cap;
+  const effectiveMonthly = isCapped ? cap : monthlySalary;
+  const isYearsCapped = isCapped && rawN > 12;
+  const effectiveN = isYearsCapped ? 12 : rawN;
+  return { rawN, effectiveN, effectiveMonthly, isCapped, isYearsCapped };
+}
+
 export function formatYuan(amount: number): string {
   return Math.round(amount).toLocaleString('zh-CN');
 }
@@ -94,47 +127,65 @@ export function runCalculator(
 
   const monthsWorked = Math.max(0, Number(answers.monthsWorked) || 0);
   const monthlySalary = Math.max(0, Number(answers.monthlySalary) || 0);
-  const n = calcLaborNMonths(monthsWorked);
+  const localSalaryCap3x = Math.max(0, Number(answers.localSalaryCap3x) || 0);
+  const { rawN, effectiveN, effectiveMonthly, isCapped, isYearsCapped } =
+    calcCappedLaborBase(monthsWorked, monthlySalary, localSalaryCap3x);
 
   switch (calculatorId) {
     case 'labor-2n': {
-      const amount = Math.round(2 * n * monthlySalary);
+      const amount = Math.round(2 * effectiveN * effectiveMonthly);
       return [
         {
-          label: '违法解除劳动合同赔偿金（2N）',
+          label: isCapped
+            ? '违法解除劳动合同赔偿金（2N · 已按 3 倍社平封顶）'
+            : '违法解除劳动合同赔偿金（2N）',
           amount,
-          formula: `2 × ${n} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(monthlySalary)}/月`,
-          note: '依据《劳动合同法》第 47 条、第 87 条；如月薪高于当地上年度社平工资 3 倍，按 3 倍封顶。',
+          formula: isCapped
+            ? `2 × ${effectiveN} 个月${isYearsCapped ? `（原折算 ${rawN} 个月，高薪上限 12 年）` : `（工作 ${monthsWorked} 个月折算）`} × ¥${formatYuan(effectiveMonthly)}/月（已按当地 3 倍社平封顶）`
+            : `2 × ${effectiveN} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(effectiveMonthly)}/月`,
+          note: isCapped
+            ? '依据《劳动合同法》第 47 条第 2 款、第 87 条，已应用当地 3 倍社平与最高 12 年封顶；各地（如北上广深）对 2N 是否分段计算或年终奖计入基数存在裁审口径差异，请结合当地标准核对。'
+            : '依据《劳动合同法》第 47 条、第 87 条（默认未触发封顶）；如月薪高于当地上年度社平工资 3 倍，请在左侧填入封顶基数。各地裁审口径可能存在差异。',
         },
       ];
     }
 
     case 'labor-n': {
-      const amount = Math.round(n * monthlySalary);
+      const amount = Math.round(effectiveN * effectiveMonthly);
       return [
         {
-          label: '解除劳动合同经济补偿金（N）',
+          label: isCapped
+            ? '解除劳动合同经济补偿金（N · 已按 3 倍社平封顶）'
+            : '解除劳动合同经济补偿金（N）',
           amount,
-          formula: `${n} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(monthlySalary)}/月`,
-          note: '依据《劳动合同法》第 46 条、第 47 条。',
+          formula: isCapped
+            ? `${effectiveN} 个月${isYearsCapped ? `（原折算 ${rawN} 个月，高薪上限 12 年）` : `（工作 ${monthsWorked} 个月折算）`} × ¥${formatYuan(effectiveMonthly)}/月（已按当地 3 倍社平封顶）`
+            : `${effectiveN} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(effectiveMonthly)}/月`,
+          note: isCapped
+            ? '依据《劳动合同法》第 46 条、第 47 条第 2 款，已按 3 倍社平及 12 年封顶；各地对税前/年终奖计入基数口径可能不同。'
+            : '依据《劳动合同法》第 46 条、第 47 条（默认按实发应得月薪计算，未触发封顶）；高薪人群可在左侧填入当地 3 倍社平封顶基数。',
         },
       ];
     }
 
     case 'labor-n-plus-1': {
-      const amountN = Math.round(n * monthlySalary);
+      const amountN = Math.round(effectiveN * effectiveMonthly);
       const amount1 = Math.round(monthlySalary);
       return [
         {
-          label: '解除劳动合同经济补偿金（N）',
+          label: isCapped
+            ? '解除劳动合同经济补偿金（N · 已按 3 倍社平封顶）'
+            : '解除劳动合同经济补偿金（N）',
           amount: amountN,
-          formula: `${n} 个月 × ¥${formatYuan(monthlySalary)}/月`,
+          formula: isCapped
+            ? `${effectiveN} 个月${isYearsCapped ? `（高薪上限 12 年）` : ''} × ¥${formatYuan(effectiveMonthly)}/月（已按 3 倍社平封顶）`
+            : `${effectiveN} 个月 × ¥${formatYuan(effectiveMonthly)}/月`,
         },
         {
           label: '未提前 30 日书面通知代通知金（+1）',
           amount: amount1,
-          formula: `1 个月 × ¥${formatYuan(monthlySalary)}/月（上月工资标准）`,
-          note: '依据《劳动合同法》第 40 条。',
+          formula: `1 个月 × ¥${formatYuan(monthlySalary)}/月（上月工资标准，通常不适用 3 倍封顶）`,
+          note: '依据《劳动合同法》第 40 条及《实施条例》第 20 条；多数地区（如京沪）代通知金按上月实发标准不受 3 倍封顶限制，但各地仲裁口径仍有差异。',
         },
       ];
     }
@@ -147,14 +198,14 @@ export function runCalculator(
           label: '未签书面劳动合同二倍工资差额',
           amount,
           formula: `${penaltyMonths} 个月（自第 2 个月起算，上限 11 个月）× ¥${formatYuan(monthlySalary)}/月`,
-          note: '依据《劳动合同法》第 82 条；部分城市对二倍工资差额逐月计算 1 年仲裁时效，请尽快主张。',
+          note: '依据《劳动合同法》第 82 条；部分城市对二倍工资差额逐月计算 1 年仲裁时效且计算基数口径不同，请尽快主张。',
         },
       ];
     }
 
     case 'labor-unpaid-and-n': {
       const unpaid = Math.max(0, Number(answers.unpaidAmount) || 0);
-      const amountN = Math.round(n * monthlySalary);
+      const amountN = Math.round(effectiveN * effectiveMonthly);
       const lines: CalculationLine[] = [];
       if (unpaid > 0) {
         lines.push({
@@ -164,10 +215,14 @@ export function runCalculator(
         });
       }
       lines.push({
-        label: '被迫解除劳动合同经济补偿金（N）',
+        label: isCapped
+          ? '被迫解除劳动合同经济补偿金（N · 已按 3 倍社平封顶）'
+          : '被迫解除劳动合同经济补偿金（N）',
         amount: amountN,
-        formula: `${n} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(monthlySalary)}/月`,
-        note: '须依法邮寄《被迫解除劳动关系通知书》，切勿主动签「个人原因离职」。',
+        formula: isCapped
+          ? `${effectiveN} 个月${isYearsCapped ? `（高薪上限 12 年）` : `（工作 ${monthsWorked} 个月折算）`} × ¥${formatYuan(effectiveMonthly)}/月（已按 3 倍社平封顶）`
+          : `${effectiveN} 个月（工作 ${monthsWorked} 个月折算）× ¥${formatYuan(effectiveMonthly)}/月`,
+        note: '须依法邮寄《被迫解除劳动关系通知书》，切勿主动签「个人原因离职」；各地对欠薪被迫解除的认定口径存在细微差异。',
       });
       return lines;
     }
@@ -464,11 +519,15 @@ export function runCalculator(
         });
       }
       if (answers.ssProblem === 'no_ss_at_all') {
-        const amountN = Math.round(n * monthlySalary);
+        const amountN = Math.round(effectiveN * effectiveMonthly);
         lines.push({
-          label: '完全未缴社保发《被迫解除通知书》可主张经济补偿（N）',
+          label: isCapped
+            ? '完全未缴社保发《被迫解除通知书》可主张经济补偿（N · 已按 3 倍社平封顶）'
+            : '完全未缴社保发《被迫解除通知书》可主张经济补偿（N）',
           amount: amountN,
-          formula: `${n} 个月 × ¥${formatYuan(monthlySalary)}/月`,
+          formula: isCapped
+            ? `${effectiveN} 个月${isYearsCapped ? '（高薪上限 12 年）' : ''} × ¥${formatYuan(effectiveMonthly)}/月（已按当地 3 倍社平封顶）`
+            : `${effectiveN} 个月 × ¥${formatYuan(effectiveMonthly)}/月`,
         });
       }
       return lines;

@@ -10,6 +10,7 @@ import {
   Copy,
   Download,
   FileText,
+  Image as ImageIcon,
   MessageSquareQuote,
   Mic,
   Printer,
@@ -30,15 +31,19 @@ import {
   evaluateScenario,
   formatYuan,
   getDefaultAnswers,
+  LABOR_CAP_CALCULATORS,
 } from '../engine/ruleEngine';
+import { buildCorrectionIssueUrl } from '../config/repo';
 import {
   downloadAsDocx,
   markdownToPlainText,
   renderDocumentMarkdown,
 } from '../engine/templateEngine';
+import { generateScenarioLegalPoster } from '../utils/posterGenerator';
 import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
+import { PosterModal } from './PosterModal';
 
 interface ScenarioWorkbenchProps {
   bundle: KnowledgeBundle;
@@ -75,8 +80,12 @@ export function ScenarioWorkbench({
   onBack,
 }: ScenarioWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<TabKey>('guide');
+  const [scriptStageFilter, setScriptStageFilter] = useState<
+    'all' | 'evidence' | 'pressure'
+  >('all');
   const [liveStatus, setLiveStatus] = useState('');
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const [posterUrl, setPosterUrl] = useState<string | null>(null);
 
   const announce = (msg: string) => {
     setLiveStatus('');
@@ -395,6 +404,44 @@ export function ScenarioWorkbench({
     (checkedIds.length / Math.max(1, scenario.evidences.length)) * 100,
   );
 
+  const hasLaborCapCalculator = useMemo(
+    () =>
+      scenario.outcomes.some(
+        (o) => o.calculatorId && LABOR_CAP_CALCULATORS.has(o.calculatorId),
+      ),
+    [scenario.outcomes],
+  );
+
+  const hasAnyCalculator = useMemo(
+    () => scenario.outcomes.some((o) => Boolean(o.calculatorId)),
+    [scenario.outcomes],
+  );
+
+  const orderedScripts = useMemo(() => {
+    const withStage = scenario.confrontationScripts.map((sc) => ({
+      ...sc,
+      resolvedStage:
+        sc.stage ??
+        (/套话|留痕|引导|确认|核实|询问/.test(sc.tag) ? 'evidence' : 'pressure'),
+    }));
+    const rank = (s: 'evidence' | 'pressure') => (s === 'evidence' ? 0 : 1);
+    return withStage.sort(
+      (a, b) => rank(a.resolvedStage) - rank(b.resolvedStage),
+    );
+  }, [scenario.confrontationScripts]);
+
+  const evidenceScriptCount = orderedScripts.filter(
+    (s) => s.resolvedStage === 'evidence',
+  ).length;
+  const pressureScriptCount = orderedScripts.filter(
+    (s) => s.resolvedStage === 'pressure',
+  ).length;
+
+  const visibleScripts =
+    scriptStageFilter === 'all'
+      ? orderedScripts
+      : orderedScripts.filter((s) => s.resolvedStage === scriptStageFilter);
+
   const tabs: Array<{
     key: TabKey;
     num: string;
@@ -405,7 +452,7 @@ export function ScenarioWorkbench({
     {
       key: 'scripts',
       num: '02',
-      label: `现场对峙话术 (${scenario.confrontationScripts.length})`,
+      label: `取证与交涉话术 (${scenario.confrontationScripts.length})`,
       mobileLabel: '话术',
     },
     { key: 'wizard', num: '03', label: '案情分诊算账', mobileLabel: '算账' },
@@ -454,6 +501,24 @@ export function ScenarioWorkbench({
           </button>
 
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setPosterUrl(
+                  generateScenarioLegalPoster(
+                    scenario,
+                    category,
+                    scenarioLaws,
+                    isMissedBranch,
+                  ),
+                )
+              }
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition hover:bg-[var(--accent)] hover:text-white active:scale-[0.98]"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              <span className="sm:hidden">长图</span>
+              <span className="hidden sm:inline">生成急救长图</span>
+            </button>
             <button
               type="button"
               onClick={handleShareScenario}
@@ -507,11 +572,18 @@ export function ScenarioWorkbench({
               <span>时效：{scenario.statuteOfLimitations.duration}</span>
             </span>
           </div>
-          {category && (
-            <p className="mt-2 text-xs leading-relaxed text-[var(--ink-3)]">
-              官方热线：{category.hotline}
-            </p>
-          )}
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-[var(--ink-3)]">
+            {category && <span>官方热线：{category.hotline}</span>}
+            <span>最后核验：{scenario.lastVerifiedAt}</span>
+            <a
+              href={buildCorrectionIssueUrl(scenario.shortTitle)}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[var(--accent-text)] hover:underline"
+            >
+              发现法条修订/口径偏差？提交纠错
+            </a>
+          </div>
 
           <h1 className="font-serif-cn mt-2.5 text-[22px] leading-snug font-bold text-[var(--ink-1)] sm:mt-3 sm:text-3xl">
             {scenario.title}
@@ -790,7 +862,7 @@ export function ScenarioWorkbench({
                 className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--sig-danger-hover)] active:scale-[0.98]"
               >
                 <MessageSquareQuote className="h-3.5 w-3.5" />
-                正在现场对峙？直接看反击话术 →
+                正在沟通/对峙？看两阶段取证与交涉话术 →
               </button>
             </div>
           </section>
@@ -850,32 +922,78 @@ export function ScenarioWorkbench({
               onClick={() => switchTab('scripts')}
               className="min-h-[44px] w-full rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:w-auto"
             >
-              下一步：查看现场对峙与施压话术 →
+              下一步：查看两阶段取证与交涉话术 →
             </button>
           </div>
         </div>
       )}
 
-      {/* ---------------- TAB 2: 现场对峙施压话术（招牌「冷静提词器」卡片） ---------------- */}
+      {/* ---------------- TAB 2: 两阶段取证与交涉话术（先套话留痕 → 固证后再施压） ---------------- */}
       {activeTab === 'scripts' && (
         <div className="no-print mt-5 space-y-5 sm:mt-6">
-          <div className="flex items-start gap-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent)] p-4 text-white shadow-xs sm:p-5">
-            <Mic className="mt-0.5 h-5 w-5 shrink-0 text-amber-200" />
-            <div>
-              <h2 className="text-sm font-bold sm:text-base">
-                对峙前 3 秒心法（冷静施压 + 顺手固证）
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-white/90 sm:text-sm">
-                先悄悄打开手机录音 → 语气平稳不争吵、不辱骂 →{' '}
-                <strong>绝不敲诈索要法外钱财</strong>
-                ，只平静陈述法定条款与监管投诉/诉讼路径。下面每条话术都可直接照念或一键复制！
-              </p>
+          <div className="space-y-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent)] p-4 text-white shadow-xs sm:p-5">
+            <div className="flex items-start gap-3">
+              <Mic className="mt-0.5 h-5 w-5 shrink-0 text-amber-200" />
+              <div>
+                <h2 className="text-sm font-bold sm:text-base">
+                  两阶段沟通心法：先温和套话留痕，证据稳了再亮法条施压！
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-white/90 sm:text-sm">
+                  <strong>切忌没拿稳铁证就先翻脸！</strong>{' '}
+                  面对老油条 HR、无赖房东或强势商家，先保持礼貌用提问引导对方亲口承认事实（留录音/文字），防止打草惊蛇被踢群删证或激化冲突；<strong>证据固定后</strong>再平静陈述法定条款与监管投诉路径。
+                </p>
+              </div>
+            </div>
+            <div className="rounded-xl bg-white/10 px-3.5 py-2.5 text-xs leading-relaxed text-white/95">
+              <strong>合法录音录像与安全边界：</strong>
+              本人直接参与的通话或现场沟通过程，单方完整录音一般可作为合法民事证据；但
+              <strong>严禁窃听他人私密谈话、严禁剪辑拼接音频、严禁威胁敲诈索要法外财物</strong>
+              。如对方情绪失控有暴力倾向，人身安全第一，立刻撤离并拨打 110！
             </div>
           </div>
 
+          {evidenceScriptCount > 0 && pressureScriptCount > 0 && (
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5">
+              {[
+                {
+                  key: 'all' as const,
+                  label: `全部话术 (${orderedScripts.length})`,
+                },
+                {
+                  key: 'evidence' as const,
+                  label: `阶段一 · 先温和套话留痕 (${evidenceScriptCount})`,
+                },
+                {
+                  key: 'pressure' as const,
+                  label: `阶段二 · 固证后正式施压 (${pressureScriptCount})`,
+                },
+              ].map((item) => {
+                const active = scriptStageFilter === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setScriptStageFilter(item.key)}
+                    className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-[0.98] ${
+                      active
+                        ? item.key === 'evidence'
+                          ? 'bg-[var(--sig-safe)] text-white'
+                          : 'bg-[var(--accent)] text-white'
+                        : 'bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="space-y-4">
-            {scenario.confrontationScripts.map((sc, idx) => {
+            {visibleScripts.map((sc, idx) => {
               const isCopied = copiedScriptId === sc.id;
+              const isEvidenceStage = sc.resolvedStage === 'evidence';
               return (
                 <div
                   key={sc.id}
@@ -883,8 +1001,25 @@ export function ScenarioWorkbench({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-4 py-3 sm:px-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-white">
+                      <span
+                        className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white ${
+                          isEvidenceStage
+                            ? 'bg-[var(--sig-safe)]'
+                            : 'bg-[var(--accent)]'
+                        }`}
+                      >
                         {idx + 1}
+                      </span>
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                          isEvidenceStage
+                            ? 'bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
+                            : 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
+                        }`}
+                      >
+                        {isEvidenceStage
+                          ? '阶段一 · 温和套话留痕'
+                          : '阶段二 · 固证后正式施压'}
                       </span>
                       <span className="text-sm font-bold text-[var(--ink-1)]">
                         {sc.tag}
@@ -1067,6 +1202,64 @@ export function ScenarioWorkbench({
                     </div>
                   );
                 })}
+
+                {hasLaborCapCalculator && (
+                  <div className="rounded-xl border border-[var(--sig-warn-border)] bg-[var(--sig-warn-bg)] p-3.5">
+                    <label
+                      htmlFor="local-salary-cap-3x"
+                      className="block text-xs font-bold text-[var(--sig-warn-text)] sm:text-sm"
+                    >
+                      高薪封顶与地域基数设置（可选 ·《劳动合同法》第 47 条）
+                    </label>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">
+                      如你的税前月均工资高于<strong>当地上年度职工月平均工资 3 倍</strong>，N / 2N 依法按 3 倍封顶且补偿年限最高 12 年（未超过或不清楚填 0 即可，当地最新 3 倍标准可拨 12333 或查当地人社局官网）。
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                      <input
+                        id="local-salary-cap-3x"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        max={200000}
+                        value={Number(answers.localSalaryCap3x ?? 0)}
+                        placeholder="0 表示未超封顶线"
+                        onChange={(e) =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            localSalaryCap3x: Math.max(
+                              0,
+                              Number(e.target.value) || 0,
+                            ),
+                          }))
+                        }
+                        className="min-h-[42px] w-44 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-3.5 py-2 text-base font-semibold text-[var(--ink-1)] focus:border-[var(--accent-text)] focus:outline-none sm:text-sm"
+                      />
+                      <span className="text-xs font-semibold text-[var(--ink-2)]">
+                        元/月（当地 3 倍社平封顶线）
+                      </span>
+                      {Number(answers.localSalaryCap3x ?? 0) > 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setAnswers((prev) => ({
+                              ...prev,
+                              localSalaryCap3x: 0,
+                            }))
+                          }
+                          className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                        >
+                          重置不封顶
+                        </button>
+                      )}
+                    </div>
+                    {Number(answers.monthlySalary ?? 0) >= 25000 &&
+                      !(Number(answers.localSalaryCap3x ?? 0) > 0) && (
+                        <p className="mt-2 rounded-lg bg-[var(--surface-card)] px-3 py-2 text-xs font-semibold text-[var(--sig-danger-text)]">
+                          提示：你填写的月薪较高（¥{formatYuan(Number(answers.monthlySalary))}），请确认是否超过当地上年度 3 倍社平工资；若已超过，填入上方封顶线可避免测算偏高。
+                        </p>
+                      )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -1081,9 +1274,18 @@ export function ScenarioWorkbench({
                 ¥ {formatYuan(grandTotal)}
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-                金额依据现行公开法律公式测算，并将在第 5 步自动填入你的维权文书。
+                金额依据全国通用公开法律公式测算，并将在第 5 步自动填入你的维权文书。
               </p>
             </div>
+
+            {hasAnyCalculator && (
+              <div className="rounded-xl border border-[var(--sig-warn-border)] bg-[var(--sig-warn-bg)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--sig-warn-text)]">
+                <strong>各地裁审口径提示：</strong>
+                {scenario.category === 'labor'
+                  ? '北京、上海、深圳等地对 3 倍社平封顶、加班费基数、年终奖折算及竞业补偿存在不同裁审口径；测算值仅作维权参考，正式立案前建议核对当地人社 12333 或咨询本地律师。'
+                  : '各地监管调解与法院对违约金调减、实际损失举证及利息起算点的裁量尺度可能存在差异，本金额仅作依法主张的参考基数。'}
+              </div>
+            )}
 
             {evaluatedOutcomes.map(({ outcome, calculation }) => (
               <div
@@ -1450,6 +1652,17 @@ export function ScenarioWorkbench({
             </div>
           </div>
         </div>
+      )}
+
+      {posterUrl && (
+        <PosterModal
+          title={`维权急救长图：${scenario.shortTitle}`}
+          fileName={`理直_维权急救长图_${scenario.shortTitle}`}
+          dataUrl={posterUrl}
+          theme="accent"
+          shareText={`【${scenario.shortTitle}】遇事别慌，先看这 3 步急救与法律依据！`}
+          onClose={() => setPosterUrl(null)}
+        />
       )}
     </div>
   );

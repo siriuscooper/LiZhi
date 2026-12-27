@@ -65,11 +65,14 @@ const LawArticleSchema = z.object({
   tags: z.array(z.string()).default([]),
 });
 
+const DEFAULT_VERIFIED_AT = '2026-12-27';
+
 const LawFileSchema = z.object({
   lawId: z.string().min(1),
   title: z.string().min(1),
   shortTitle: z.string().min(1),
   effectiveDate: z.string().min(1),
+  lastVerifiedAt: z.string().min(1).default(DEFAULT_VERIFIED_AT),
   sourceName: z.string().min(1),
   sourceUrl: z.string().url(),
   articles: z.array(LawArticleSchema).min(1),
@@ -154,6 +157,7 @@ const FirstActionBranchesSchema = z.object({
 
 const ConfrontationScriptSchema = z.object({
   id: z.string().min(1),
+  stage: z.enum(['evidence', 'pressure']).optional(),
   tag: z.string().min(1),
   channel: z.enum([
     '现场/电话（建议录音）',
@@ -172,6 +176,7 @@ const ScenarioSchema = z.object({
   title: z.string().min(1),
   shortTitle: z.string().min(1),
   summary: z.string().min(1),
+  lastVerifiedAt: z.string().min(1).default(DEFAULT_VERIFIED_AT),
   searchTags: z.array(z.string()).default([]),
   statuteOfLimitations: z.object({
     duration: z.string().min(1),
@@ -286,6 +291,7 @@ for (const file of lawFiles) {
       lawTitle: law.title,
       lawShortTitle: law.shortTitle,
       effectiveDate: law.effectiveDate,
+      lastVerifiedAt: law.lastVerifiedAt,
       sourceName: law.sourceName,
       sourceUrl: law.sourceUrl,
     });

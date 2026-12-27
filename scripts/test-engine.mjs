@@ -148,6 +148,16 @@ console.log('✓ 复合委屈精准拆分（零跨领域噪声）:', multiIds.jo
 console.log('\n--- 3. 测试全领域法律金额精算器 ---');
 assert.equal(calcLaborNMonths(18), 2);
 assert.equal(runCalculator('labor-2n', { monthsWorked: 18, monthlySalary: 10000 })[0].amount, 40000);
+assert.equal(
+  runCalculator('labor-2n', { monthsWorked: 180, monthlySalary: 50000, localSalaryCap3x: 35000 })[0].amount,
+  840000,
+  '工作15年(180月)月薪5万、当地3倍社平3.5万，2N应按3.5万且最高12年封顶: 2*12*35000=840000',
+);
+assert.equal(
+  runCalculator('labor-n-plus-1', { monthsWorked: 36, monthlySalary: 45000, localSalaryCap3x: 35000 }).reduce((s, l) => s + l.amount, 0),
+  150000,
+  '工作3年月薪4.5万、3倍社平3.5万: N按3*35000=105000 + 代通知金45000 = 150000',
+);
 assert.equal(runCalculator('labor-bonus-prorated', { annualBonusAmount: 24000, workedMonthsInYear: 11 })[0].amount, 22000);
 assert.equal(runCalculator('labor-noncompete-monthly', { monthlySalary: 12000 })[0].amount, 3600);
 assert.equal(runCalculator('consumer-triple', { paidAmount: 100 })[1].amount, 500);

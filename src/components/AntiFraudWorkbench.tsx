@@ -13,6 +13,7 @@ import {
   Eye,
   FileText,
   HeartHandshake,
+  Image as ImageIcon,
   MessageSquareQuote,
   Phone,
   PhoneCall,
@@ -34,9 +35,12 @@ import {
   ANTIFRAUD_PHONE_GROUPS,
   ANTIFRAUD_SCENARIO_GUIDES,
 } from '../data/antifraudData';
+import { buildCorrectionIssueUrl } from '../config/repo';
+import { generateScenarioAntiFraudPoster } from '../utils/posterGenerator';
 import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
+import { PosterModal } from './PosterModal';
 
 interface AntiFraudWorkbenchProps {
   bundle: KnowledgeBundle;
@@ -65,6 +69,7 @@ export function AntiFraudWorkbench({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [sharedCopied, setSharedCopied] = useState(false);
   const [docxLoading, setDocxLoading] = useState(false);
+  const [posterUrl, setPosterUrl] = useState<string | null>(null);
 
   // 状态分支：还没转钱（prepared）vs 已经转钱/被控（missed）
   const storageModeKey = `lizhi:firstActionMode:${scenario.id}`;
@@ -339,6 +344,17 @@ export function AntiFraudWorkbench({
 
           <button
             type="button"
+            onClick={() =>
+              setPosterUrl(generateScenarioAntiFraudPoster(scenario, guide))
+            }
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[var(--sig-danger-hover)] sm:text-sm"
+          >
+            <ImageIcon className="h-4 w-4" />
+            生成本篇防骗长图
+          </button>
+
+          <button
+            type="button"
             onClick={handleShareScenario}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] px-3 py-1.5 text-xs font-bold text-[var(--sig-safe-text)] sm:text-sm"
           >
@@ -402,6 +418,17 @@ export function AntiFraudWorkbench({
                 适合人群：{guide.audienceLabel}
               </span>
             )}
+            <span className="text-xs text-[var(--ink-3)]">
+              最后核验：{scenario.lastVerifiedAt}
+            </span>
+            <a
+              href={buildCorrectionIssueUrl(scenario.shortTitle)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+            >
+              纠错反馈
+            </a>
           </div>
 
           <h1
@@ -1303,6 +1330,15 @@ export function AntiFraudWorkbench({
             </section>
           )}
         </div>
+      )}
+
+      {posterUrl && (
+        <PosterModal
+          title={`防骗长图：${scenario.shortTitle}`}
+          fileName={`理直_反诈长图_${scenario.shortTitle}`}
+          dataUrl={posterUrl}
+          onClose={() => setPosterUrl(null)}
+        />
       )}
     </div>
   );

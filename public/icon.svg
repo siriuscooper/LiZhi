@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="理直 LiZhi">
+  <rect width="512" height="512" rx="112" fill="#1e3a5f"/>
+  <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="112" x2="256" y2="388"/>
+    <line x1="172" y1="388" x2="340" y2="388"/>
+    <line x1="120" y1="168" x2="392" y2="168"/>
+    <path d="M120 168 L84 268 Q120 306 156 268 Z" fill="rgba(255,255,255,0.14)"/>
+    <path d="M392 168 L356 268 Q392 306 428 268 Z" fill="rgba(255,255,255,0.14)"/>
+  </g>
+  <circle cx="256" cy="112" r="18" fill="#fbbf24"/>
+</svg>

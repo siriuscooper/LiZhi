@@ -22,7 +22,7 @@ export function LawCard({ article, defaultExpanded = false }: LawCardProps) {
             </span>
           </span>
           <span className="text-xs text-[var(--ink-3)]">
-            生效：{article.effectiveDate}
+            生效：{article.effectiveDate} · 核验：{article.lastVerifiedAt}
           </span>
         </div>
         <button

@@ -8,6 +8,7 @@ import {
   Copy,
   Eye,
   HeartHandshake,
+  Image as ImageIcon,
   Phone,
   PhoneCall,
   Search,
@@ -30,6 +31,8 @@ import {
   type AgeAudienceId,
   type PhoneGroupId,
 } from '../data/antifraudData';
+import { generateFamilyAntiFraudPoster } from '../utils/posterGenerator';
+import { PosterModal } from './PosterModal';
 
 interface AntiFraudHubProps {
   scenarios: Scenario[];
@@ -54,6 +57,7 @@ export function AntiFraudHub({
   const [phoneQuery, setPhoneQuery] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sharedCopied, setSharedCopied] = useState(false);
+  const [posterUrl, setPosterUrl] = useState<string | null>(null);
 
   const [doneShieldIds, setDoneShieldIds] = useState<string[]>(() => {
     try {
@@ -195,6 +199,15 @@ export function AntiFraudHub({
           >
             <Eye className="h-4 w-4" />
             {largeText ? '大字长辈模式：已开' : '开启大字长辈模式'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPosterUrl(generateFamilyAntiFraudPoster())}
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3.5 py-2 text-sm font-extrabold text-white shadow-xs transition hover:bg-[var(--sig-danger-hover)] active:scale-[0.98]"
+          >
+            <ImageIcon className="h-4 w-4" />
+            生成全家防骗长图
           </button>
 
           <button
@@ -971,6 +984,15 @@ export function AntiFraudHub({
           })}
         </div>
       </section>
+
+      {posterUrl && (
+        <PosterModal
+          title="发给全家人的反诈救命长图"
+          fileName="理直_全家反诈救命长图"
+          dataUrl={posterUrl}
+          onClose={() => setPosterUrl(null)}
+        />
+      )}
     </div>
   );
 }

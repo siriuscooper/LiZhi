@@ -45,6 +45,7 @@ export interface LawArticle {
   lawTitle: string;
   lawShortTitle: string;
   effectiveDate: string;
+  lastVerifiedAt: string;
   sourceName: string;
   sourceUrl: string;
 }
@@ -54,6 +55,7 @@ export interface LawFile {
   title: string;
   shortTitle: string;
   effectiveDate: string;
+  lastVerifiedAt: string;
   sourceName: string;
   sourceUrl: string;
   articles: Array<{
@@ -133,6 +135,7 @@ export interface FirstActionBranches {
 
 export interface ConfrontationScript {
   id: string;
+  stage?: 'evidence' | 'pressure';
   tag: string;
   channel: '现场/电话（建议录音）' | '微信/文字（截图留证）' | '现场/电话/微信通用';
   whenTheySay: string;
@@ -147,6 +150,7 @@ export interface Scenario {
   title: string;
   shortTitle: string;
   summary: string;
+  lastVerifiedAt: string;
   searchTags: string[];
   statuteOfLimitations: {
     duration: string;
