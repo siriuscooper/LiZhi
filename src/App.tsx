@@ -12,6 +12,7 @@ import {
   Scale,
   Search,
   ShieldAlert,
+  ShieldCheck,
   ShoppingBag,
   Smartphone,
   Sparkles,
@@ -40,7 +41,9 @@ const DOMAIN_HINTS: Record<string, string> = {
   consumer: '私域割老人 · 4S定金 · 跟团购物 · 婚介',
   rent: '充电桩 · 漏水噪音 · 精装减配 · 押金控烟',
   digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
-  'finance-cyber': '96110 反诈止付 · 银行冻卡 · 借钱 · 拒执',
+  'finance-cyber': '银行冻卡 · 借钱无借条 · 征信24% · 拒执',
+  antifraud:
+    '刷单邮寄黄金 · 百万保障屏幕共享 · AI换脸 · 假网贷校园贷 · 游戏皮肤 · 帮信罪 · 反二次诈骗',
 };
 
 function CategoryIcon({ icon, className }: { icon: string; className?: string }) {
@@ -53,6 +56,8 @@ function CategoryIcon({ icon, className }: { icon: string; className?: string })
       return <ShoppingBag className={className} />;
     case 'ShieldAlert':
       return <ShieldAlert className={className} />;
+    case 'ShieldCheck':
+      return <ShieldCheck className={className} />;
     case 'Smartphone':
       return <Smartphone className={className} />;
     case 'Landmark':
@@ -133,9 +138,10 @@ export function App() {
     [query],
   );
 
-  // 按场景普适度排序展示 6 大领域（职场排首，消除“只做保险”误解）
+  // 按普适度排序：独立「反诈与防骗」公益通栏大板块置顶 + 6 大维权领域 2x3 / 3x2 极致对称
   const orderedCategories = useMemo(() => {
     const order = [
+      'antifraud',
       'labor',
       'insurance',
       'consumer',
@@ -439,7 +445,7 @@ export function App() {
                         暂未匹配到「{query}」
                       </p>
                       <p className="mt-2 text-sm text-[var(--ink-2)]">
-                        可清空搜索按六大领域浏览全部 {knowledge.scenarios.length} 个垂直场景，或在开源仓库提 Issue 补充新词典。
+                        可清空搜索按 {knowledge.categories.length} 大领域浏览全部 {knowledge.scenarios.length} 个垂直场景，或在开源仓库提 Issue 补充新词典。
                       </p>
                       <button
                         type="button"
@@ -477,13 +483,60 @@ export function App() {
                   </button>
                 </div>
 
-                {/* 6 大领域全景 2x3 / 3x2 入口宫格：首屏一眼看清全站能力 */}
+                {/* 7 大领域全景入口：反诈与防骗独立通栏大板块置顶 + 6 大维权领域 2x3 / 3x2 极致对称 */}
                 <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
                   {orderedCategories.map((cat) => {
                     const count = knowledge.scenarios.filter(
                       (s) => s.category === cat.id,
                     ).length;
                     const active = selectedCategory === cat.id;
+                    const isAntiFraud = cat.id === 'antifraud';
+
+                    if (isAntiFraud) {
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => handleSelectCategory(cat.id)}
+                          aria-pressed={active}
+                          className={`col-span-2 flex flex-col justify-between gap-2 rounded-2xl border border-l-4 border-l-[var(--sig-danger)] p-3.5 text-left transition active:scale-[0.99] sm:col-span-3 sm:flex-row sm:items-center sm:px-5 sm:py-4 ${
+                            active
+                              ? 'border-[var(--sig-danger-border)] bg-[var(--sig-danger-bg)] ring-1 ring-[var(--sig-danger-border)]'
+                              : 'border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--sig-danger-border)]'
+                          }`}
+                        >
+                          <div className="flex items-start gap-3 sm:items-center">
+                            <span
+                              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:mt-0 sm:h-10 sm:w-10 ${
+                                active
+                                  ? 'bg-[var(--sig-danger)] text-white'
+                                  : 'bg-[var(--sig-danger-bg)] text-[var(--sig-danger-text)]'
+                              }`}
+                            >
+                              <CategoryIcon icon={cat.icon} className="h-5 w-5" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-sm font-bold text-[var(--ink-1)] sm:text-base">
+                                  {cat.name}
+                                </span>
+                                <span className="rounded-md bg-[var(--sig-danger-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--sig-danger-text)]">
+                                  全民反诈宣传 · 黄金 30 分钟止付
+                                </span>
+                              </div>
+                              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)] sm:line-clamp-1">
+                                {DOMAIN_HINTS[cat.id] ?? cat.description}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex shrink-0 items-center justify-between gap-2 pl-12 text-xs font-bold text-[var(--sig-danger-text)] sm:pl-0">
+                            <span>{count} 个反诈专题</span>
+                            <ChevronRight className="h-4 w-4" />
+                          </div>
+                        </button>
+                      );
+                    }
+
                     return (
                       <button
                         key={cat.id}

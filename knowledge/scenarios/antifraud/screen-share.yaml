@@ -1,6 +1,6 @@
-id: "scenario:finance-cyber:antifraud-screen-share"
-category: "finance-cyber"
-subCategory: "anti-fraud"
+id: "scenario:antifraud:screen-share"
+category: "antifraud"
+subCategory: "high-freq-scams"
 title: "反诈宣传：假冒「百万保障」扣费 / 公检法 & 「屏幕共享」黑屏控机 10 秒急救"
 shortTitle: "百万保障与屏幕共享急救"
 summary: "骗子冒充微信/支付宝/抖音客服恐吓「百万保障到期每月扣 2000 元」，或冒充公检法称涉嫌洗钱，诱骗下载陌生会议软件开启「屏幕共享」甚至远程黑屏操控手机盗刷时的识破指南与 10 秒物理断网急救法。"
@@ -80,7 +80,7 @@ lawRefs:
   - "law:crim:266"
 
 caseRefs:
-  - "case:finance-cyber:antifraud-screen-share"
+  - "case:antifraud:screen-share"
 
 questions:
   - id: "controlStatus"
@@ -141,14 +141,14 @@ actionSteps:
     level: "negotiate"
     title: "10 秒物理拔卡断网强重启 + 用他人手机紧急挂失银行卡改密码"
     description: "彻底切断骗子远程操控通道，防止账户余额与微粒贷/借呗授信被继续清空。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 2
     level: "complaint"
     title: "黄金 30 分钟内拨打 110 / 96110 并递交《紧急止付信息清单》报案立案"
     description: "第一时间报出被盗刷去的精确收款账号、户名与时间，尽快冻结一级涉案资金。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 3
     level: "legal"
     title: "留存派出所《受案回执》，对接反诈民警跟进涉案资金依法返还"
     description: "切勿轻信任何付费追损广告，同时对被植入木马的手机彻底备份照片后恢复出厂设置确保安全。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]

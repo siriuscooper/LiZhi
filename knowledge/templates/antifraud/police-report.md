@@ -1,11 +1,14 @@
 ---
-id: "tpl:finance-cyber:anti-fraud-police-report"
+id: "tpl:antifraud:police-report"
 title: "电信网络诈骗报案暨黄金 30 分钟紧急止付核心信息清单"
 level: "legal"
 scenarioIds:
-  - "scenario:finance-cyber:antifraud-brushing-gold"
-  - "scenario:finance-cyber:antifraud-screen-share"
-  - "scenario:finance-cyber:antifraud-ai-impersonation"
+  - "scenario:antifraud:brushing-gold"
+  - "scenario:antifraud:screen-share"
+  - "scenario:antifraud:ai-impersonation"
+  - "scenario:antifraud:fake-loan-campus"
+  - "scenario:antifraud:game-skin-scam"
+  - "scenario:antifraud:secondary-recovery-scam"
 extraFields:
   - key: "victimName"
     label: "报案人姓名（留空手写）"
@@ -52,12 +55,12 @@ deliveryTips:
 
 ## 二、被骗经过简明陈述
 
-本人于上述时间遭遇电信网络诈骗（涉及刷单返利、虚假投资理财、诱骗邮寄黄金/现金、冒充「百万保障」或公检法屏幕共享、AI 换脸冒充熟人或假冒退改签理赔等情形），在被欺骗误导下将上述资金转入涉诈账户（或交付实物黄金/现金）。
+本人于上述时间遭遇电信网络诈骗，在被欺骗误导下将上述资金转入涉诈账户（或交付实物黄金/现金）。
 
 依据《中华人民共和国反电信网络诈骗法》第二十条及《中华人民共和国刑法》第二百六十六条，本人现正式向公安机关报案，恳请：
 1. 立即对上述涉诈一级及关联收款账户启动**紧急止付、快速冻结**措施；
 2. 依法刑事立案侦查涉诈团伙，并向本人出具《受案回执》；
-3. 后续对依法冻结追回的涉案资金按国家法定程序予以返还。
+3. 后续对依法冻结追回的涉案资金按国家法定程序免费原路返还。
 
 ---
 

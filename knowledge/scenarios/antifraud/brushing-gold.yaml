@@ -1,6 +1,6 @@
-id: "scenario:finance-cyber:antifraud-brushing-gold"
-category: "finance-cyber"
-subCategory: "anti-fraud"
+id: "scenario:antifraud:brushing-gold"
+category: "antifraud"
+subCategory: "high-freq-scams"
 title: "反诈宣传：刷单返利 / 杀猪盘投资 & 新型「邮寄黄金 / 网约车送现金」骗局"
 shortTitle: "刷单杀猪盘与邮寄黄金"
 summary: "国家反诈中心发案率与金额双料榜首：免费领鸡蛋/色情小卡片引流刷单、虚假投资导师带飞（杀猪盘），以及 2025–2026 最高发变种——骗子诱导买实体金条或取现金找网约车/快递送货「上分充值」的识破口诀与黄金 30 分钟止付急救。"
@@ -81,7 +81,7 @@ lawRefs:
   - "law:atfl:25"
 
 caseRefs:
-  - "case:finance-cyber:antifraud-gold-stop"
+  - "case:antifraud:gold-stop"
 
 questions:
   - id: "scamStage"
@@ -135,14 +135,14 @@ actionSteps:
     level: "negotiate"
     title: "立刻物理止血断联 + 在途黄金/现金包裹秒联快递或网约车原地拦截"
     description: "绝不再交一分钱「解冻金/个税」，把正在寄送的实物黄金/现金第一时间原地截停。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 2
     level: "complaint"
     title: "立刻拨打 110 / 96110 并携《紧急止付信息清单》赶往最近派出所立案止付"
     description: "第一时间把清单里的收款卡号、精确转账时间与金额交给民警录入反诈止付平台，领取《受案回执》。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 3
     level: "legal"
     title: "配合警方后续追赃及「涉案资金依法原路返还」，绝不轻信付费黑产追损"
     description: "涉案冻结资金由公安机关按法定比例与程序免费原路返还受害人，保持与主办民警联系即可。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]

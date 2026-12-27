@@ -1,9 +1,9 @@
 ---
-id: "tpl:finance-cyber:bangxin-self-explanation"
+id: "tpl:antifraud:bangxin-self-explanation"
 title: "疑似误入高薪兼职过账/两卡风险主动情况说明及上线线索清单"
 level: "legal"
 scenarioIds:
-  - "scenario:finance-cyber:antifraud-bangxin-redline"
+  - "scenario:antifraud:bangxin-redline"
 extraFields:
   - key: "declarantName"
     label: "说明人姓名（留空手写）"

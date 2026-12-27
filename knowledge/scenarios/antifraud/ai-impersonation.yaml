@@ -1,6 +1,6 @@
-id: "scenario:finance-cyber:antifraud-ai-impersonation"
-category: "finance-cyber"
-subCategory: "anti-fraud"
+id: "scenario:antifraud:ai-impersonation"
+category: "antifraud"
+subCategory: "high-freq-scams"
 title: "反诈宣传：AI 换脸/拟声冒充熟人老板借钱 & 假机票退改签/快递理赔骗局"
 shortTitle: "AI换脸冒充与假退改签"
 summary: "骗子盗取亲友微信或搜集公开视频，用「AI 实时换脸 + 声音克隆」视频借钱、拉企业财务进假高管群转账；或精准报出你的航班号/快递单号谎称延误赔 300 元、快递丢件三倍赔诱导跳转钓鱼网站套取验证码时的 3 秒识破法与紧急止付指南。"
@@ -80,7 +80,7 @@ lawRefs:
   - "law:crim:266"
 
 caseRefs:
-  - "case:finance-cyber:antifraud-ai-face"
+  - "case:antifraud:ai-face"
 
 questions:
   - id: "aiScamType"
@@ -134,14 +134,14 @@ actionSteps:
     level: "negotiate"
     title: "未转钱先原号核验拉黑；已泄密立刻挂失银行卡改密并通知亲友防盗号连环骗"
     description: "如在假理赔网页填过卡密或验证码，1 分钟内先给发卡行 95xxx 挂失锁卡！"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 2
     level: "complaint"
     title: "黄金 30 分钟内拨打 110 / 96110 并携《紧急止付清单》到派出所立案止付"
     description: "第一时间提供精确收款卡号和转账时间戳，启动反诈紧急止付程序并领《受案回执》。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]
   - step: 3
     level: "legal"
     title: "配合警方跟进涉案资金依法原路返还，绝不花钱找民间付费追款"
     description: "保留主办民警联系方式，依法等待官方涉案资金返还通知。"
-    templateIds: ["tpl:finance-cyber:anti-fraud-police-report"]
+    templateIds: ["tpl:antifraud:police-report"]

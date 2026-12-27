@@ -807,8 +807,8 @@ exactPhrases:
       - "共享充电宝买断"
       - "归还充电宝仍扣费"
 
-  # -------- 反诈防骗与黄金 30 分钟止付专题（96110） --------
-  - target: "scenario:finance-cyber:antifraud-brushing-gold"
+  # -------- 独立大板块：反诈与防骗（96110 公益专题，7 场景） --------
+  - target: "scenario:antifraud:brushing-gold"
     weight: 18
     phrases:
       - "刷单诈骗"
@@ -822,7 +822,7 @@ exactPhrases:
       - "解冻金诈骗"
       - "紧急止付"
 
-  - target: "scenario:finance-cyber:antifraud-screen-share"
+  - target: "scenario:antifraud:screen-share"
     weight: 18
     phrases:
       - "百万保障诈骗"
@@ -835,7 +835,7 @@ exactPhrases:
       - "冒充公检法"
       - "安全账户"
 
-  - target: "scenario:finance-cyber:antifraud-ai-impersonation"
+  - target: "scenario:antifraud:ai-impersonation"
     weight: 18
     phrases:
       - "AI换脸诈骗"
@@ -849,7 +849,29 @@ exactPhrases:
       - "填银行卡验证码"
       - "三倍理赔"
 
-  - target: "scenario:finance-cyber:antifraud-bangxin-redline"
+  - target: "scenario:antifraud:fake-loan-campus"
+    weight: 18
+    phrases:
+      - "假网贷诈骗"
+      - "贷款解冻费"
+      - "卡号填错冻结"
+      - "注销校园贷"
+      - "注销学生账户"
+      - "清空金条额度"
+      - "假银保监会冻结"
+
+  - target: "scenario:antifraud:game-skin-scam"
+    weight: 18
+    phrases:
+      - "游戏皮肤诈骗"
+      - "免费领皮肤"
+      - "蛋仔派对诈骗"
+      - "王者皮肤诈骗"
+      - "游戏买号诈骗"
+      - "小孩被骗扫码"
+      - "抓你爸妈"
+
+  - target: "scenario:antifraud:bangxin-redline"
     weight: 18
     phrases:
       - "帮信罪"
@@ -862,6 +884,17 @@ exactPhrases:
       - "GOIP"
       - "刷流水办贷款"
       - "两卡犯罪"
+
+  - target: "scenario:antifraud:secondary-recovery-scam"
+    weight: 19
+    phrases:
+      - "二次诈骗"
+      - "假网警追款"
+      - "黑客追回被骗款"
+      - "机构清退回款"
+      - "买国库券对冲退费"
+      - "教培清退公告快递"
+      - "收费追损"
 
 coOccurrences:
   - target: "scenario:labor:illegal-dismissal"
@@ -1184,25 +1217,40 @@ coOccurrences:
     mustHaveAnyA: ["充电宝", "移动电源", "共享充电宝", "怪兽", "街电", "小电", "美团充电宝"]
     mustHaveAnyB: ["3C", "召回", "登机", "不给退", "扣99", "99元", "买断", "归还"]
 
-  - target: "scenario:finance-cyber:antifraud-brushing-gold"
+  - target: "scenario:antifraud:brushing-gold"
     weight: 20
     mustHaveAnyA: ["刷单", "杀猪盘", "投资导师", "炒股群", "金条", "黄金", "现金", "网约车"]
     mustHaveAnyB: ["返利", "被骗", "邮寄", "送现金", "联单", "解冻费", "提现税", "止付", "96110"]
 
-  - target: "scenario:finance-cyber:antifraud-screen-share"
+  - target: "scenario:antifraud:screen-share"
     weight: 20
     mustHaveAnyA: ["百万保障", "公检法", "假警察", "刑侦", "抖音客服", "微信客服", "会议软件"]
     mustHaveAnyB: ["扣费", "到期", "屏幕共享", "黑屏", "远控", "安全账户", "逮捕令", "通缉令", "拔卡"]
 
-  - target: "scenario:finance-cyber:antifraud-ai-impersonation"
+  - target: "scenario:antifraud:ai-impersonation"
     weight: 22
     mustHaveAnyA: ["AI换脸", "换脸视频", "AI拟声", "熟人视频", "假老板", "高管群", "航班取消", "退改签", "快递丢件", "三倍理赔"]
     mustHaveAnyB: ["借钱", "转账", "打款", "诈骗", "被骗", "验证码", "钓鱼网站", "理赔网页", "银行卡"]
 
-  - target: "scenario:finance-cyber:antifraud-bangxin-redline"
+  - target: "scenario:antifraud:fake-loan-campus"
+    weight: 22
+    mustHaveAnyA: ["网贷", "贷款", "校园贷", "学生账户", "京东金条", "假银保监", "放款"]
+    mustHaveAnyB: ["解冻费", "认证金", "卡号填错", "注销", "影响征信", "清空额度", "先交钱", "假App"]
+
+  - target: "scenario:antifraud:game-skin-scam"
+    weight: 22
+    mustHaveAnyA: ["皮肤", "蛋仔", "王者", "和平精英", "游戏买号", "卖号", "小孩", "小学生"]
+    mustHaveAnyB: ["免费领", "恐吓", "抓爸妈", "偷拿手机扫码", "担保网站", "解冻押金", "骗子"]
+
+  - target: "scenario:antifraud:bangxin-redline"
     weight: 20
     mustHaveAnyA: ["兼职", "日结", "大学生", "出租", "出借", "刷流水", "手机口", "代购黄金"]
     mustHaveAnyB: ["银行卡", "电话卡", "跑分", "帮信罪", "掩隐罪", "洗钱", "过账", "收货款抽佣", "GOIP"]
+
+  - target: "scenario:antifraud:secondary-recovery-scam"
+    weight: 22
+    mustHaveAnyA: ["二次诈骗", "假网警", "黑客", "技术团队", "追回被骗款", "清退公告", "清退群", "红头文件快递"]
+    mustHaveAnyB: ["追损", "技术费", "退费", "国库券", "对冲", "回款", "骗子", "收费"]
 
 termExpansions:
   "炒鱿鱼": ["违法解除", "辞退", "赔偿金"]

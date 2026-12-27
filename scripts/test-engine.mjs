@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log('--- 1. 测试全部 6 大领域 68 个垂直场景大白话搜索精准命中 ---');
+console.log('--- 1. 测试全部 7 大领域 71 个垂直场景大白话搜索精准命中 ---');
 
 const allTestCases = [
   // 保险 13 场景
@@ -104,15 +104,21 @@ const allTestCases = [
   ['网约车合规司机正常接单被平台算法无故永久封号冻结余额拒不给证据怎么申诉', 'scenario:digital:ridehailing-overcharge-ban'],
   ['网购的充电宝没有3C认证又在国家召回名单不能上飞机商家说超7天找厂家不给退', 'scenario:digital:powerbank-recall-overcharge'],
   ['共享充电宝明明插回机柜了第二天还是被免密自动扣款99元买断费怎么退回来', 'scenario:digital:powerbank-recall-overcharge'],
-  // 反诈宣传与黄金 30 分钟止付专题（4 大垂直场景）
-  ['遇到刷单返利联单卡单或者虚假投资导师让我去买金条叫网约车送过去怎么紧急止付', 'scenario:finance-cyber:antifraud-brushing-gold'],
-  ['家里人深陷杀猪盘交完钱骗子还让转3万解冻税个人所得税怎么办', 'scenario:finance-cyber:antifraud-brushing-gold'],
-  ['老人接到微信抖音百万保障到期每月扣2000电话开了屏幕共享手机突然黑屏被控怎么办', 'scenario:finance-cyber:antifraud-screen-share'],
-  ['接到冒充公检法刑侦说我洗钱发假逮捕令让把钱转进安全账户怎么办', 'scenario:finance-cyber:antifraud-screen-share'],
-  ['朋友用AI换脸视频突然找我急借三万块或者假老板拉财务进高管群催打款怎么辨别', 'scenario:finance-cyber:antifraud-ai-impersonation'],
-  ['接到自称航司说航班取消赔300块或快递丢件三倍理赔让我进网页填银行卡验证码是诈骗吗', 'scenario:finance-cyber:antifraud-ai-impersonation'],
-  ['大学生看到日结800高薪兼职让出租闲置银行卡收货款或者代购黄金跑分会犯帮信罪吗', 'scenario:finance-cyber:antifraud-bangxin-redline'],
-  ['贷款中介让我提供银行卡帮他们转入陌生资金刷流水包装下款会不会涉嫌洗钱帮信', 'scenario:finance-cyber:antifraud-bangxin-redline'],
+  // 独立大板块：反诈与防骗（96110 公益专题 7 大全龄垂直场景）
+  ['遇到刷单返利联单卡单或者虚假投资导师让我去买金条叫网约车送过去怎么紧急止付', 'scenario:antifraud:brushing-gold'],
+  ['家里人深陷杀猪盘交完钱骗子还让转3万解冻税个人所得税怎么办', 'scenario:antifraud:brushing-gold'],
+  ['老人接到微信抖音百万保障到期每月扣2000电话开了屏幕共享手机突然黑屏被控怎么办', 'scenario:antifraud:screen-share'],
+  ['接到冒充公检法刑侦说我洗钱发假逮捕令让把钱转进安全账户怎么办', 'scenario:antifraud:screen-share'],
+  ['朋友用AI换脸视频突然找我急借三万块或者假老板拉财务进高管群催打款怎么辨别', 'scenario:antifraud:ai-impersonation'],
+  ['接到自称航司说航班取消赔300块或快递丢件三倍理赔让我进网页填银行卡验证码是诈骗吗', 'scenario:antifraud:ai-impersonation'],
+  ['假网贷App说我银行卡号填错资金冻结让先转一万解冻费否则上征信起诉是真的吗', 'scenario:antifraud:fake-loan-campus'],
+  ['毕业接到冒充银保监会电话要求注销大学校园贷学生账户清空金条额度否则黑征信', 'scenario:antifraud:fake-loan-campus'],
+  ['小学生刷短视频免费领蛋仔派对王者皮肤被骗子恐吓抓爸妈偷拿妈妈手机扫码转账', 'scenario:antifraud:game-skin-scam'],
+  ['卖游戏账号对方让我去陌生担保网站提现说首次冻结要充同等解冻押金是诈骗吗', 'scenario:antifraud:game-skin-scam'],
+  ['大学生看到日结800高薪兼职让出租闲置银行卡收货款或者代购黄金跑分会犯帮信罪吗', 'scenario:antifraud:bangxin-redline'],
+  ['贷款中介让我提供银行卡帮他们转入陌生资金刷流水包装下款会不会涉嫌洗钱帮信', 'scenario:antifraud:bangxin-redline'],
+  ['被骗后发帖求助有人私信自称假网警黑客技术团队先交2000能追回被骗款可信吗', 'scenario:antifraud:secondary-recovery-scam'],
+  ['快递收到盖红章的教培机构清退回款公告扫码进群让先充钱买国库券对冲退费是二次诈骗吗', 'scenario:antifraud:secondary-recovery-scam'],
 ];
 
 for (const [query, expectedId] of allTestCases) {
@@ -283,4 +289,4 @@ console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCou
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
 console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);
-console.log('\n🎉 全站 6 大领域 68 个垂直场景（含 96110 反诈专题）校验与自测全部通过！');
+console.log('\n🎉 全站 7 大领域 71 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！');

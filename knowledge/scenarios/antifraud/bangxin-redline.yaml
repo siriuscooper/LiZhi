@@ -1,6 +1,6 @@
-id: "scenario:finance-cyber:antifraud-bangxin-redline"
-category: "finance-cyber"
-subCategory: "anti-fraud"
+id: "scenario:antifraud:bangxin-redline"
+category: "antifraud"
+subCategory: "criminal-and-secondary"
 title: "反诈警示：高薪「兼职跑分 / 代购黄金 / 出租两卡」帮信罪与掩隐罪刑事红线"
 shortTitle: "兼职跑分租卡帮信红线"
 summary: "专门保护大学生与急需用钱求职者的刑事排雷指南！拆穿「日结 500 帮跨境电商收货款抽佣」「高薪代买黄金/烟酒转交」「出租闲置银行卡/电话卡/微信号」「在家插两台手机当手机口拨号」全是在帮电诈洗钱，轻则行政拘留+断卡惩戒 5 年，重则犯帮信罪/掩隐罪坐牢！"
@@ -82,7 +82,7 @@ lawRefs:
   - "law:atfl:38"
 
 caseRefs:
-  - "case:finance-cyber:antifraud-bangxin-warn"
+  - "case:antifraud:bangxin-warn"
 
 questions:
   - id: "riskLevel"
@@ -143,14 +143,14 @@ actionSteps:
     level: "negotiate"
     title: "立刻挂失卡片切断渠道 + 绝不删除任何招聘受骗聊天记录"
     description: "第一时间止损防流水继续扩大，完整保留自己受蒙蔽的客观证据。"
-    templateIds: ["tpl:finance-cyber:bangxin-self-explanation"]
+    templateIds: ["tpl:antifraud:bangxin-self-explanation"]
   - step: 2
     level: "complaint"
     title: "携《主动情况说明及线索清单》向当地派出所 / 96110 主动说明或举报上线"
     description: "尚未参与直接向 96110 举报涉诈招募；已经误入则主动如实配合警方调查并准备退缴全部佣金。"
-    templateIds: ["tpl:finance-cyber:bangxin-self-explanation"]
+    templateIds: ["tpl:antifraud:bangxin-self-explanation"]
   - step: 3
     level: "legal"
     title: "涉及大额资金或已接公安传唤：务必第一时间委托正规执业刑事辩护律师"
     description: "涉刑事案件专业度极高，本工具仅提供公共普法与材料整理辅助，切勿轻信黑产「捞人」骗局。"
-    templateIds: ["tpl:finance-cyber:bangxin-self-explanation"]
+    templateIds: ["tpl:antifraud:bangxin-self-explanation"]
