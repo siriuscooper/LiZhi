@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log('--- 1. 测试全部 7 大领域 71 个垂直场景大白话搜索精准命中 ---');
+console.log('--- 1. 测试全部 7 大领域 72 个垂直场景大白话搜索精准命中 ---');
 
 const allTestCases = [
   // 保险 13 场景
@@ -104,7 +104,9 @@ const allTestCases = [
   ['网约车合规司机正常接单被平台算法无故永久封号冻结余额拒不给证据怎么申诉', 'scenario:digital:ridehailing-overcharge-ban'],
   ['网购的充电宝没有3C认证又在国家召回名单不能上飞机商家说超7天找厂家不给退', 'scenario:digital:powerbank-recall-overcharge'],
   ['共享充电宝明明插回机柜了第二天还是被免密自动扣款99元买断费怎么退回来', 'scenario:digital:powerbank-recall-overcharge'],
-  // 独立大板块：反诈与防骗（96110 公益专题 7 大全龄垂直场景）
+  // 独立大板块：反诈与防骗（96110 公益专题 8 大全龄垂直场景）
+  ['家里父母长辈被黄昏恋假明星或者假国家养老金补贴民族资产解冻洗脑劝不住怎么办', 'scenario:antifraud:elder-family-rescue'],
+  ['爸妈接到冒充孙子出车祸被抓急需十万保释金的电话已经把养老钱转给骗子了怎么办', 'scenario:antifraud:elder-family-rescue'],
   ['遇到刷单返利联单卡单或者虚假投资导师让我去买金条叫网约车送过去怎么紧急止付', 'scenario:antifraud:brushing-gold'],
   ['家里人深陷杀猪盘交完钱骗子还让转3万解冻税个人所得税怎么办', 'scenario:antifraud:brushing-gold'],
   ['老人接到微信抖音百万保障到期每月扣2000电话开了屏幕共享手机突然黑屏被控怎么办', 'scenario:antifraud:screen-share'],
@@ -289,4 +291,4 @@ console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCou
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
 console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);
-console.log('\n🎉 全站 7 大领域 71 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！');
+console.log('\n🎉 全站 7 大领域 72 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！');

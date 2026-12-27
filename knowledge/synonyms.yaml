@@ -807,7 +807,26 @@ exactPhrases:
       - "共享充电宝买断"
       - "归还充电宝仍扣费"
 
-  # -------- 独立大板块：反诈与防骗（96110 公益专题，7 场景） --------
+  # -------- 独立大板块：反诈与防骗（96110 公益专题，8 场景） --------
+  - target: "scenario:antifraud:elder-family-rescue"
+    weight: 20
+    phrases:
+      - "父母被骗"
+      - "爸妈被骗"
+      - "长辈被骗"
+      - "老人被诈骗"
+      - "老人被骗了怎么办"
+      - "父母被诈骗"
+      - "爸妈被洗脑"
+      - "劝不住父母"
+      - "黄昏恋诈骗"
+      - "假明星诈骗"
+      - "假靳东"
+      - "民族资产解冻"
+      - "养老金补贴诈骗"
+      - "冒充孙子出车祸"
+      - "孙子被抓要保释金"
+
   - target: "scenario:antifraud:brushing-gold"
     weight: 18
     phrases:
@@ -1216,6 +1235,11 @@ coOccurrences:
     weight: 19
     mustHaveAnyA: ["充电宝", "移动电源", "共享充电宝", "怪兽", "街电", "小电", "美团充电宝"]
     mustHaveAnyB: ["3C", "召回", "登机", "不给退", "扣99", "99元", "买断", "归还"]
+
+  - target: "scenario:antifraud:elder-family-rescue"
+    weight: 22
+    mustHaveAnyA: ["父母", "爸妈", "长辈", "老人", "爷爷", "奶奶", "妈妈", "爸爸"]
+    mustHaveAnyB: ["被骗", "被诈骗", "劝不住", "洗脑", "黄昏恋", "假明星", "养老补贴", "民族资产解冻", "孙子出车祸", "孙子被抓", "保释金", "养老钱"]
 
   - target: "scenario:antifraud:brushing-gold"
     weight: 20

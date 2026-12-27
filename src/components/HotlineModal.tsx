@@ -103,7 +103,7 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               aria-label="搜索官方维权热线"
-              placeholder="搜事由或号码：快递、宽带、抽烟、超售、冻卡..."
+              placeholder="搜事由或号码：96110、反诈、快递、宽带、抽烟、超售、冻卡..."
               className="min-h-[42px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] py-2 pr-10 pl-10 text-base text-[var(--ink-1)] placeholder:text-sm placeholder:text-[var(--ink-3)] focus:border-[var(--accent-text)] focus:bg-[var(--surface-card)] focus:outline-none sm:text-sm"
             />
             {filter && (

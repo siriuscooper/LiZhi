@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import type { LawArticle } from '../types/knowledge';
+import { InlineRichText } from './InlineRichText';
 
 interface LawCardProps {
   article: LawArticle;
@@ -41,7 +42,7 @@ export function LawCard({ article, defaultExpanded = false }: LawCardProps) {
 
       {/* 大白话优先 */}
       <p className="mt-2.5 text-[15px] leading-relaxed font-medium text-[var(--ink-1)]">
-        {article.plainSummary}
+        <InlineRichText text={article.plainSummary} />
       </p>
 
       {/* 权威原文折叠区 */}

@@ -36,6 +36,7 @@ import {
   markdownToPlainText,
   renderDocumentMarkdown,
 } from '../engine/templateEngine';
+import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
 
@@ -727,11 +728,11 @@ export function ScenarioWorkbench({
                                 : 'text-[var(--ink-1)]'
                             }`}
                           >
-                            {act.title}
+                            <InlineRichText text={act.title} />
                           </h3>
                         </div>
                         <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-2)]">
-                          {act.detail}
+                          <InlineRichText text={act.detail} />
                         </p>
                         <p
                           className={`mt-1.5 text-xs leading-relaxed ${
@@ -743,7 +744,10 @@ export function ScenarioWorkbench({
                           <strong>
                             {isMissedBranch ? '为什么这样能补救：' : '为什么先做：'}
                           </strong>
-                          {act.why}
+                          <InlineRichText
+                            text={act.why}
+                            strongClassName="font-bold"
+                          />
                         </p>
                       </div>
                     </div>
@@ -769,14 +773,16 @@ export function ScenarioWorkbench({
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--sig-danger)] text-xs font-bold text-white">
                     {idx + 1}
                   </span>
-                  <span>{w}</span>
+                  <span>
+                    <InlineRichText text={w} />
+                  </span>
                 </li>
               ))}
             </ul>
             <div className="mt-4 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-3.5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-[var(--ink-2)]">
                 <strong className="text-[var(--ink-1)]">时效提醒：</strong>
-                {scenario.statuteOfLimitations.note}
+                <InlineRichText text={scenario.statuteOfLimitations.note} />
               </p>
               <button
                 type="button"
@@ -890,7 +896,7 @@ export function ScenarioWorkbench({
 
                     <button
                       type="button"
-                      onClick={() => handleCopyScript(sc.id, sc.sayThis)}
+                      onClick={() => handleCopyScript(sc.id, stripInlineMarkdown(sc.sayThis))}
                       className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition hover:bg-[var(--accent)] hover:text-white active:scale-[0.98]"
                     >
                       {isCopied ? (
@@ -913,7 +919,7 @@ export function ScenarioWorkbench({
                         当对方这样甩锅 / 敷衍时：
                       </span>
                       <p className="mt-1 text-sm leading-relaxed text-[var(--ink-2)]">
-                        {sc.whenTheySay}
+                        <InlineRichText text={sc.whenTheySay} />
                       </p>
                     </div>
 
@@ -923,13 +929,16 @@ export function ScenarioWorkbench({
                         你可以直接照念 / 复制回复：
                       </span>
                       <p className="mt-2 text-[16px] leading-[1.75] font-medium text-[var(--ink-1)] sm:text-[17px]">
-                        “{sc.sayThis}”
+                        “<InlineRichText text={sc.sayThis} />”
                       </p>
                     </div>
 
                     <div className="rounded-xl border border-[var(--sig-warn-border)] bg-[var(--sig-warn-bg)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--sig-warn-text)] sm:text-[13px]">
                       <strong>为什么这招管用 & 隐藏取证点：</strong>
-                      {sc.whyItWorks}
+                      <InlineRichText
+                        text={sc.whyItWorks}
+                        strongClassName="font-bold"
+                      />
                     </div>
                   </div>
                 </div>
@@ -1085,10 +1094,10 @@ export function ScenarioWorkbench({
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
                   <div>
                     <h3 className="text-sm font-bold text-[var(--ink-1)]">
-                      {outcome.title}
+                      <InlineRichText text={outcome.title} />
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-2)]">
-                      {outcome.description}
+                      <InlineRichText text={outcome.description} />
                     </p>
                   </div>
                 </div>
@@ -1203,13 +1212,13 @@ export function ScenarioWorkbench({
                           <strong className="text-[var(--ink-1)]">
                             证明目的：
                           </strong>
-                          {ev.purpose}
+                          <InlineRichText text={ev.purpose} />
                         </p>
                         <p className="mt-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
                           <strong className="text-[var(--ink-1)]">
                             怎么取证才有效：
                           </strong>
-                          {ev.howToCollect}
+                          <InlineRichText text={ev.howToCollect} />
                         </p>
                       </div>
                     </div>
@@ -1262,10 +1271,10 @@ export function ScenarioWorkbench({
                         {meta.label}
                       </span>
                       <span className="mt-2 text-sm font-bold text-[var(--ink-1)]">
-                        {step.title}
+                        <InlineRichText text={step.title} />
                       </span>
                       <span className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">
-                        {step.description}
+                        <InlineRichText text={step.description} />
                       </span>
                     </button>
                   );
@@ -1314,7 +1323,9 @@ export function ScenarioWorkbench({
                   </div>
                   <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[var(--sig-warn-text)] sm:text-[13px]">
                     {selectedTemplate.deliveryTips.map((tip, idx) => (
-                      <li key={idx}>• {tip}</li>
+                      <li key={idx}>
+                        • <InlineRichText text={tip} strongClassName="font-bold" />
+                      </li>
                     ))}
                   </ul>
                 </div>

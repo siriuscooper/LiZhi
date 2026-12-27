@@ -21,18 +21,24 @@ import {
 import { knowledge } from './data/knowledge';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
+import { AntiFraudHub } from './components/AntiFraudHub';
+import { AntiFraudWorkbench } from './components/AntiFraudWorkbench';
 import { HotlineModal } from './components/HotlineModal';
 import { LawCard } from './components/LawCard';
 import { LawLibraryModal } from './components/LawLibraryModal';
 import { ScenarioWorkbench } from './components/ScenarioWorkbench';
 
-const EXAMPLE_QUERIES = [
-  '刚给刷单或邮寄黄金骗子转钱怎么紧急止付',
-  '微信百万保障扣费开屏幕共享手机黑屏怎么办',
-  '试用期快满被口头辞退或塞PIP',
-  '银行无故冻卡日限额500取款层层刁难',
-  '物业以消防安全为由拒盖充电桩证明',
-  '熟人微信转账借钱没写借条不还',
+const EXAMPLE_QUERIES: Array<{ text: string; isAntiFraud?: boolean }> = [
+  { text: '父母被骗养老钱劝不住怎么办', isAntiFraud: true },
+  { text: '百万保障扣费开屏幕共享手机黑屏', isAntiFraud: true },
+  { text: '刷单邮寄黄金怎么紧急止付', isAntiFraud: true },
+  { text: '孩子领免费游戏皮肤被恐吓扫码', isAntiFraud: true },
+  { text: 'AI换脸视频借钱或假退改签', isAntiFraud: true },
+  { text: '高薪兼职借银行卡过账会犯帮信罪吗', isAntiFraud: true },
+  { text: '试用期快满被口头辞退或塞PIP' },
+  { text: '银行无故冻卡日限额500取款刁难' },
+  { text: '物业拒盖新能源充电桩施工证明' },
+  { text: '熟人微信转账借钱没写借条不还' },
 ];
 
 const DOMAIN_HINTS: Record<string, string> = {
@@ -43,7 +49,7 @@ const DOMAIN_HINTS: Record<string, string> = {
   digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
   'finance-cyber': '银行冻卡 · 借钱无借条 · 征信24% · 拒执',
   antifraud:
-    '刷单邮寄黄金 · 百万保障屏幕共享 · AI换脸 · 假网贷校园贷 · 游戏皮肤 · 帮信罪 · 反二次诈骗',
+    '父母长辈被骗急救 · 刷单邮寄黄金 · 百万保障屏幕共享 · AI换脸 · 假网贷校园贷 · 游戏皮肤 · 帮信罪 · 反二次诈骗',
 };
 
 function CategoryIcon({ icon, className }: { icon: string; className?: string }) {
@@ -75,6 +81,13 @@ function resolveScenarioFromHash(): Scenario | null {
   return knowledge.scenarios.find((s) => s.id === rawId) ?? null;
 }
 
+function resolveAntiFraudHubFromHash(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hash === '#antifraud';
+}
+
+const ANTIFRAUD_LARGE_TEXT_KEY = 'lizhi:antifraudLargeText';
+
 export function App() {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('labor');
@@ -82,11 +95,34 @@ export function App() {
   const [activeScenario, setActiveScenario] = useState<Scenario | null>(() =>
     resolveScenarioFromHash(),
   );
+  const [showAntiFraudHub, setShowAntiFraudHub] = useState<boolean>(() =>
+    resolveAntiFraudHubFromHash(),
+  );
+  const [antiFraudLargeText, setAntiFraudLargeText] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(ANTIFRAUD_LARGE_TEXT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [showLawLibrary, setShowLawLibrary] = useState(false);
   const [showHotlines, setShowHotlines] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
+  const toggleAntiFraudLargeText = useCallback(() => {
+    setAntiFraudLargeText((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(ANTIFRAUD_LARGE_TEXT_KEY, next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
   const openScenario = useCallback((sc: Scenario) => {
+    setShowAntiFraudHub(false);
     setActiveScenario(sc);
     const nextHash = `#scenario=${encodeURIComponent(sc.id)}`;
     if (window.location.hash !== nextHash) {
@@ -95,8 +131,18 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openAntiFraudHub = useCallback(() => {
+    setActiveScenario(null);
+    setShowAntiFraudHub(true);
+    if (window.location.hash !== '#antifraud') {
+      window.history.pushState(null, '', '#antifraud');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const closeScenario = useCallback(() => {
     setActiveScenario(null);
+    setShowAntiFraudHub(false);
     if (window.location.hash) {
       window.history.pushState(
         null,
@@ -110,6 +156,7 @@ export function App() {
   useEffect(() => {
     const onHashChange = () => {
       setActiveScenario(resolveScenarioFromHash());
+      setShowAntiFraudHub(resolveAntiFraudHubFromHash());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -121,7 +168,7 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (activeScenario) {
+        if (activeScenario || showAntiFraudHub) {
           closeScenario();
         }
         setShowHotlines(false);
@@ -131,7 +178,12 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeScenario, closeScenario]);
+  }, [activeScenario, showAntiFraudHub, closeScenario]);
+
+  const antiFraudScenarios = useMemo(
+    () => knowledge.scenarios.filter((s) => s.category === 'antifraud'),
+    [],
+  );
 
   const searchResult = useMemo(
     () => searchKnowledge(knowledge, query),
@@ -275,11 +327,31 @@ export function App() {
       {/* 主内容区 */}
       <main className="flex-1">
         {activeScenario ? (
-          <ScenarioWorkbench
-            key={activeScenario.id}
-            bundle={knowledge}
-            scenario={activeScenario}
-            onBack={closeScenario}
+          activeScenario.category === 'antifraud' ? (
+            <AntiFraudWorkbench
+              key={activeScenario.id}
+              bundle={knowledge}
+              scenario={activeScenario}
+              largeText={antiFraudLargeText}
+              onToggleLargeText={toggleAntiFraudLargeText}
+              onBackToHub={openAntiFraudHub}
+              onBackHome={closeScenario}
+            />
+          ) : (
+            <ScenarioWorkbench
+              key={activeScenario.id}
+              bundle={knowledge}
+              scenario={activeScenario}
+              onBack={closeScenario}
+            />
+          )
+        ) : showAntiFraudHub ? (
+          <AntiFraudHub
+            scenarios={antiFraudScenarios}
+            largeText={antiFraudLargeText}
+            onToggleLargeText={toggleAntiFraudLargeText}
+            onSelectScenario={openScenario}
+            onBackHome={closeScenario}
           />
         ) : (
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-11">
@@ -301,7 +373,7 @@ export function App() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="用大白话搜索你遇到的维权问题"
-                  placeholder="直接用大白话说，如：提灯定损、被冻卡、航班延误、抽烟..."
+                  placeholder="直接用大白话说，如：父母被骗、屏幕共享黑屏、邮寄黄金、提灯定损、被冻卡..."
                   className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] py-3.5 pr-12 pl-11 text-base text-[var(--ink-1)] shadow-xs transition placeholder:text-sm placeholder:text-[var(--ink-3)] focus:border-[var(--accent-text)] focus:outline-none sm:py-4 sm:pr-16 sm:pl-12 sm:placeholder:text-[15px]"
                 />
                 {query ? (
@@ -327,12 +399,19 @@ export function App() {
                 </span>
                 {EXAMPLE_QUERIES.map((example) => (
                   <button
-                    key={example}
+                    key={example.text}
                     type="button"
-                    onClick={() => setQuery(example)}
-                    className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-1 text-xs font-medium text-[var(--ink-2)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] active:scale-[0.98]"
+                    onClick={() => setQuery(example.text)}
+                    className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition active:scale-[0.98] ${
+                      example.isAntiFraud
+                        ? 'border-[var(--sig-danger-border)] bg-[var(--sig-danger-bg)] text-[var(--sig-danger-text)] hover:border-[var(--sig-danger)] hover:bg-[var(--sig-danger)] hover:text-white'
+                        : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-2)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]'
+                    }`}
                   >
-                    {example}
+                    {example.isAntiFraud && (
+                      <span className="mr-1 font-bold">反诈 ·</span>
+                    )}
+                    {example.text}
                   </button>
                 ))}
               </div>
@@ -387,11 +466,17 @@ export function App() {
                                 {scenario.summary}
                               </p>
                             </div>
-                            <div className="mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent-text)]">
+                            <div
+                              className={`mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold ${
+                                scenario.category === 'antifraud'
+                                  ? 'text-[var(--sig-danger-text)]'
+                                  : 'text-[var(--accent-text)]'
+                              }`}
+                            >
                               <span>
-                                {scenario.firstActions.length} 步保障 ·{' '}
-                                {scenario.confrontationScripts.length} 条话术 ·{' '}
-                                {scenario.lawRefs.length} 条法条
+                                {scenario.category === 'antifraud'
+                                  ? '反诈专属专题 · 会识别 · 懂急救 · 全套直拨电话'
+                                  : `${scenario.firstActions.length} 步保障 · ${scenario.confrontationScripts.length} 条话术 · ${scenario.lawRefs.length} 条法条`}
                               </span>
                               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                             </div>
@@ -497,40 +582,29 @@ export function App() {
                         <button
                           key={cat.id}
                           type="button"
-                          onClick={() => handleSelectCategory(cat.id)}
-                          aria-pressed={active}
-                          className={`col-span-2 flex flex-col justify-between gap-2 rounded-2xl border border-l-4 border-l-[var(--sig-danger)] p-3.5 text-left transition active:scale-[0.99] sm:col-span-3 sm:flex-row sm:items-center sm:px-5 sm:py-4 ${
-                            active
-                              ? 'border-[var(--sig-danger-border)] bg-[var(--sig-danger-bg)] ring-1 ring-[var(--sig-danger-border)]'
-                              : 'border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--sig-danger-border)]'
-                          }`}
+                          onClick={openAntiFraudHub}
+                          className="col-span-2 flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--sig-danger-border)] border-l-4 border-l-[var(--sig-danger)] bg-[var(--sig-danger-bg)] p-4 text-left shadow-2xs transition hover:shadow-sm active:scale-[0.99] sm:col-span-3 sm:flex-row sm:items-center sm:px-5 sm:py-4"
                         >
                           <div className="flex items-start gap-3 sm:items-center">
-                            <span
-                              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:mt-0 sm:h-10 sm:w-10 ${
-                                active
-                                  ? 'bg-[var(--sig-danger)] text-white'
-                                  : 'bg-[var(--sig-danger-bg)] text-[var(--sig-danger-text)]'
-                              }`}
-                            >
+                            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sig-danger)] text-white sm:mt-0 sm:h-11 sm:w-11">
                               <CategoryIcon icon={cat.icon} className="h-5 w-5" />
                             </span>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-bold text-[var(--ink-1)] sm:text-base">
+                                <span className="text-base font-extrabold text-[var(--ink-1)] sm:text-lg">
                                   {cat.name}
                                 </span>
-                                <span className="rounded-md bg-[var(--sig-danger-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--sig-danger-text)]">
-                                  全民反诈宣传 · 黄金 30 分钟止付
+                                <span className="rounded-full bg-[var(--sig-danger)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                                  独立大专题 · 全年龄看得懂 · 大字模式
                                 </span>
                               </div>
-                              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)] sm:line-clamp-1">
-                                {DOMAIN_HINTS[cat.id] ?? cat.description}
+                              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
+                                30 秒反诈照妖镜 · 黄金急救三板斧 · 银行/快递/运营商全套真实直拨电话本 · {count} 大高发骗局白话拆解
                               </p>
                             </div>
                           </div>
-                          <div className="flex shrink-0 items-center justify-between gap-2 pl-12 text-xs font-bold text-[var(--sig-danger-text)] sm:pl-0">
-                            <span>{count} 个反诈专题</span>
+                          <div className="flex shrink-0 items-center justify-between gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3.5 py-2 text-xs font-extrabold text-white sm:justify-center">
+                            <span>进入反诈专属专题</span>
                             <ChevronRight className="h-4 w-4" />
                           </div>
                         </button>
@@ -683,7 +757,7 @@ export function App() {
               开源协议 · 纯前端本地运行，绝不收集任何个人数据。
             </div>
             <div className="text-[var(--ink-3)]">
-              公共法律服务：12348 · 金融监管投诉：12378
+              反诈预警：96110 · 报警止付：110 · 公共法律服务：12348 · 金融监管：12378
             </div>
           </div>
           <p className="mt-2 text-xs text-[var(--ink-3)]">
