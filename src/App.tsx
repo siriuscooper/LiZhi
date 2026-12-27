@@ -26,12 +26,12 @@ import { LawLibraryModal } from './components/LawLibraryModal';
 import { ScenarioWorkbench } from './components/ScenarioWorkbench';
 
 const EXAMPLE_QUERIES = [
+  '刚给刷单或邮寄黄金骗子转钱怎么紧急止付',
+  '微信百万保障扣费开屏幕共享手机黑屏怎么办',
   '试用期快满被口头辞退或塞PIP',
+  '银行无故冻卡日限额500取款层层刁难',
   '物业以消防安全为由拒盖充电桩证明',
   '熟人微信转账借钱没写借条不还',
-  '银行卡收货款被异地公安冻卡',
-  '跟团游强制买玉石怎么30天内退货',
-  '充电宝无3C认证召回不退或共享扣99',
 ];
 
 const DOMAIN_HINTS: Record<string, string> = {
@@ -40,7 +40,7 @@ const DOMAIN_HINTS: Record<string, string> = {
   consumer: '私域割老人 · 4S定金 · 跟团购物 · 婚介',
   rent: '充电桩 · 漏水噪音 · 精装减配 · 押金控烟',
   digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
-  'finance-cyber': '借钱无借条 · 征信24% · 理财双录 · 冻卡拒执',
+  'finance-cyber': '96110 反诈止付 · 银行冻卡 · 借钱 · 拒执',
 };
 
 function CategoryIcon({ icon, className }: { icon: string; className?: string }) {

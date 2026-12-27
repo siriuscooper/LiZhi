@@ -596,6 +596,11 @@ exactPhrases:
       - "冻卡"
       - "银行卡冻结"
       - "银行卡被冻结"
+      - "银行非法冻卡"
+      - "银行乱冻卡"
+      - "取款刁难"
+      - "取自己钱不让取"
+      - "日限额500"
       - "异地公安冻结"
       - "断卡误伤"
       - "非柜面限制"
@@ -801,6 +806,62 @@ exactPhrases:
       - "共享充电宝扣99"
       - "共享充电宝买断"
       - "归还充电宝仍扣费"
+
+  # -------- 反诈防骗与黄金 30 分钟止付专题（96110） --------
+  - target: "scenario:finance-cyber:antifraud-brushing-gold"
+    weight: 18
+    phrases:
+      - "刷单诈骗"
+      - "刷单返利"
+      - "刷单被骗"
+      - "杀猪盘"
+      - "虚假投资理财"
+      - "邮寄黄金诈骗"
+      - "买金条寄网约车"
+      - "网约车送现金"
+      - "解冻金诈骗"
+      - "紧急止付"
+
+  - target: "scenario:finance-cyber:antifraud-screen-share"
+    weight: 18
+    phrases:
+      - "百万保障诈骗"
+      - "百万保障到期扣费"
+      - "抖音百万保障"
+      - "微信百万保障"
+      - "屏幕共享诈骗"
+      - "屏幕共享"
+      - "手机黑屏被控"
+      - "冒充公检法"
+      - "安全账户"
+
+  - target: "scenario:finance-cyber:antifraud-ai-impersonation"
+    weight: 18
+    phrases:
+      - "AI换脸诈骗"
+      - "AI换脸借钱"
+      - "AI拟声诈骗"
+      - "冒充老板财务转账"
+      - "假高管群转账"
+      - "机票退改签诈骗"
+      - "快递丢件三倍理赔诈骗"
+      - "赔300"
+      - "填银行卡验证码"
+      - "三倍理赔"
+
+  - target: "scenario:finance-cyber:antifraud-bangxin-redline"
+    weight: 18
+    phrases:
+      - "帮信罪"
+      - "掩隐罪"
+      - "出租银行卡"
+      - "出借银行卡"
+      - "兼职跑分"
+      - "代购黄金兼职"
+      - "手机口兼职"
+      - "GOIP"
+      - "刷流水办贷款"
+      - "两卡犯罪"
 
 coOccurrences:
   - target: "scenario:labor:illegal-dismissal"
@@ -1123,6 +1184,26 @@ coOccurrences:
     mustHaveAnyA: ["充电宝", "移动电源", "共享充电宝", "怪兽", "街电", "小电", "美团充电宝"]
     mustHaveAnyB: ["3C", "召回", "登机", "不给退", "扣99", "99元", "买断", "归还"]
 
+  - target: "scenario:finance-cyber:antifraud-brushing-gold"
+    weight: 20
+    mustHaveAnyA: ["刷单", "杀猪盘", "投资导师", "炒股群", "金条", "黄金", "现金", "网约车"]
+    mustHaveAnyB: ["返利", "被骗", "邮寄", "送现金", "联单", "解冻费", "提现税", "止付", "96110"]
+
+  - target: "scenario:finance-cyber:antifraud-screen-share"
+    weight: 20
+    mustHaveAnyA: ["百万保障", "公检法", "假警察", "刑侦", "抖音客服", "微信客服", "会议软件"]
+    mustHaveAnyB: ["扣费", "到期", "屏幕共享", "黑屏", "远控", "安全账户", "逮捕令", "通缉令", "拔卡"]
+
+  - target: "scenario:finance-cyber:antifraud-ai-impersonation"
+    weight: 22
+    mustHaveAnyA: ["AI换脸", "换脸视频", "AI拟声", "熟人视频", "假老板", "高管群", "航班取消", "退改签", "快递丢件", "三倍理赔"]
+    mustHaveAnyB: ["借钱", "转账", "打款", "诈骗", "被骗", "验证码", "钓鱼网站", "理赔网页", "银行卡"]
+
+  - target: "scenario:finance-cyber:antifraud-bangxin-redline"
+    weight: 20
+    mustHaveAnyA: ["兼职", "日结", "大学生", "出租", "出借", "刷流水", "手机口", "代购黄金"]
+    mustHaveAnyB: ["银行卡", "电话卡", "跑分", "帮信罪", "掩隐罪", "洗钱", "过账", "收货款抽佣", "GOIP"]
+
 termExpansions:
   "炒鱿鱼": ["违法解除", "辞退", "赔偿金"]
   "没签合同": ["未订立书面劳动合同", "二倍工资"]
@@ -1147,3 +1228,6 @@ termExpansions:
   "征信": ["征信业管理条例第二十五条", "20日核查", "一次性信用修复"]
   "双录": ["卖方适当性义务", "理财风险错配", "12378"]
   "3C": ["强制性产品认证", "产品质量法第四十条", "缺陷召回"]
+  "96110": ["全国反诈专线", "反电信网络诈骗法", "紧急止付", "诈骗罪"]
+  "屏幕共享": ["拔SIM卡断网", "百万保障免费", "冒充公检法", "96110"]
+  "帮信罪": ["帮助信息网络犯罪活动罪", "出租两卡", "兼职跑分", "反电信网络诈骗法第三十八条"]

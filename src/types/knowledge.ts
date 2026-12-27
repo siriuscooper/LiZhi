@@ -122,6 +122,15 @@ export interface FirstAction {
   why: string;
 }
 
+export interface FirstActionBranches {
+  question: string;
+  preparedLabel: string;
+  preparedHint?: string;
+  missedLabel: string;
+  missedHint?: string;
+  missedActions: FirstAction[];
+}
+
 export interface ConfrontationScript {
   id: string;
   tag: string;
@@ -144,6 +153,7 @@ export interface Scenario {
     note: string;
   };
   firstActions: FirstAction[];
+  firstActionBranches?: FirstActionBranches;
   urgentWarnings: string[];
   confrontationScripts: ConfrontationScript[];
   lawRefs: string[];

@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log('--- 1. 测试全部 6 大领域 64 个垂直场景大白话搜索精准命中 ---');
+console.log('--- 1. 测试全部 6 大领域 68 个垂直场景大白话搜索精准命中 ---');
 
 const allTestCases = [
   // 保险 13 场景
@@ -79,6 +79,7 @@ const allTestCases = [
   // 金融财产、网络与执行 5 场景
   ['正常收货款银行卡无故被异地公安冻卡怎么申请限额冻结解冻', 'scenario:finance-cyber:bank-card-freeze'],
   ['银行卡没违法却被银行一刀切暂停非柜面日限额500怎么申诉', 'scenario:finance-cyber:bank-card-freeze'],
+  ['银行无故非法冻结我工资卡柜台取自己钱还层层刁难不让取怎么办', 'scenario:finance-cyber:bank-card-freeze'],
   ['网贷逾期第三方暴力催收爆通讯录骚扰父母还发假法院传票', 'scenario:finance-cyber:debt-collection-abuse'],
   ['网上被人恶意开盒曝光家庭住址身份证还造黄谣盗图AI换脸', 'scenario:finance-cyber:cyberbullying-doxxing'],
   ['充值上万的游戏账号被系统误封十年客服甩最终解释权拒给作弊日志', 'scenario:finance-cyber:game-account-ban'],
@@ -103,6 +104,15 @@ const allTestCases = [
   ['网约车合规司机正常接单被平台算法无故永久封号冻结余额拒不给证据怎么申诉', 'scenario:digital:ridehailing-overcharge-ban'],
   ['网购的充电宝没有3C认证又在国家召回名单不能上飞机商家说超7天找厂家不给退', 'scenario:digital:powerbank-recall-overcharge'],
   ['共享充电宝明明插回机柜了第二天还是被免密自动扣款99元买断费怎么退回来', 'scenario:digital:powerbank-recall-overcharge'],
+  // 反诈宣传与黄金 30 分钟止付专题（4 大垂直场景）
+  ['遇到刷单返利联单卡单或者虚假投资导师让我去买金条叫网约车送过去怎么紧急止付', 'scenario:finance-cyber:antifraud-brushing-gold'],
+  ['家里人深陷杀猪盘交完钱骗子还让转3万解冻税个人所得税怎么办', 'scenario:finance-cyber:antifraud-brushing-gold'],
+  ['老人接到微信抖音百万保障到期每月扣2000电话开了屏幕共享手机突然黑屏被控怎么办', 'scenario:finance-cyber:antifraud-screen-share'],
+  ['接到冒充公检法刑侦说我洗钱发假逮捕令让把钱转进安全账户怎么办', 'scenario:finance-cyber:antifraud-screen-share'],
+  ['朋友用AI换脸视频突然找我急借三万块或者假老板拉财务进高管群催打款怎么辨别', 'scenario:finance-cyber:antifraud-ai-impersonation'],
+  ['接到自称航司说航班取消赔300块或快递丢件三倍理赔让我进网页填银行卡验证码是诈骗吗', 'scenario:finance-cyber:antifraud-ai-impersonation'],
+  ['大学生看到日结800高薪兼职让出租闲置银行卡收货款或者代购黄金跑分会犯帮信罪吗', 'scenario:finance-cyber:antifraud-bangxin-redline'],
+  ['贷款中介让我提供银行卡帮他们转入陌生资金刷流水包装下款会不会涉嫌洗钱帮信', 'scenario:finance-cyber:antifraud-bangxin-redline'],
 ];
 
 for (const [query, expectedId] of allTestCases) {
@@ -219,12 +229,29 @@ console.log('\n--- 4. 全量校验首步保障、场景话术与三级文书模�
 let renderedCount = 0;
 let scriptCount = 0;
 let firstActionCount = 0;
+let branchedCount = 0;
 for (const sc of bundle.scenarios) {
   assert.ok(
     Array.isArray(sc.firstActions) && sc.firstActions.length >= 3,
     `场景 ${sc.id} 应至少包含 3 条遇事首步保障动作`,
   );
   firstActionCount += sc.firstActions.length;
+  if (sc.firstActionBranches) {
+    branchedCount++;
+    assert.ok(
+      sc.firstActionBranches.missedActions.length >= 3,
+      `场景 ${sc.id} 的事前未做补救分支应至少包含 3 条动作`,
+    );
+    const idSet = new Set(sc.firstActions.map((a) => a.id));
+    for (const ma of sc.firstActionBranches.missedActions) {
+      assert.ok(
+        !idSet.has(ma.id),
+        `场景 ${sc.id} 的补救动作 id「${ma.id}」不应与主分支冲突`,
+      );
+      idSet.add(ma.id);
+    }
+    firstActionCount += sc.firstActionBranches.missedActions.length;
+  }
   assert.ok(
     Array.isArray(sc.confrontationScripts) && sc.confrontationScripts.length >= 3,
     `场景 ${sc.id} 应至少包含 3 条对峙话术`,
@@ -252,8 +279,8 @@ for (const sc of bundle.scenarios) {
     renderedCount++;
   }
 }
-console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCount} 条首步保障 × ${scriptCount} 条对峙话术 × ${renderedCount} 次模板渲染零残留占位符通过`);
+console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCount} 条首步保障（含 ${branchedCount} 个事前/补救双分支） × ${scriptCount} 条对峙话术 × ${renderedCount} 次模板渲染零残留占位符通过`);
 
-assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 13, '应包含至少 13 条官方维权热线');
-console.log(`✓ 官方维权热线速查台 (${bundle.hotlines.length} 条) 校验通过`);
-console.log('\n🎉 全站 6 大领域 64 个垂直场景校验与自测全部通过！');
+assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
+console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);
+console.log('\n🎉 全站 6 大领域 68 个垂直场景（含 96110 反诈专题）校验与自测全部通过！');

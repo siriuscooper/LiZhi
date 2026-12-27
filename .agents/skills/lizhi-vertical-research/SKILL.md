@@ -56,6 +56,7 @@ description: >-
 3. **参考案例库**：在 `knowledge/cases/<category>.yaml` 补充至少 1 个对应的脱敏裁判/监管参考案例，`lawRefs` 指向已收录法条。
 4. **场景规则包**：创建 `knowledge/scenarios/<category>/<slug>.yaml`，严格包含：
    - `firstActions`（≥ 3 条，按时间先后排序）
+   - `firstActionBranches`（**若 `firstActions` 涉及「事前关键动作」**如提车/退房前拍视频、起飞前退座、拉黑前录音、交房前拒签等，**必须配齐** `question` / `preparedLabel` / `missedLabel` / `missedActions`（≥ 3 条零马后炮的纯事后逆风补救动作），绝不让已踩坑用户看到“早该提前做”而焦虑！）
    - `urgentWarnings`（≥ 2 条，聚焦避坑红线）
    - `confrontationScripts`（≥ 3 条，`channel` 严守 Schema 枚举）
    - `questions`、`outcomes`、`evidences`、`actionSteps`（三级阶梯：`negotiate` → `complaint` → `legal`）

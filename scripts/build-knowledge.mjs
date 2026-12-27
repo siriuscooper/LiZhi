@@ -143,6 +143,15 @@ const FirstActionSchema = z.object({
   why: z.string().min(1),
 });
 
+const FirstActionBranchesSchema = z.object({
+  question: z.string().min(1),
+  preparedLabel: z.string().min(1),
+  preparedHint: z.string().optional(),
+  missedLabel: z.string().min(1),
+  missedHint: z.string().optional(),
+  missedActions: z.array(FirstActionSchema).min(3),
+});
+
 const ConfrontationScriptSchema = z.object({
   id: z.string().min(1),
   tag: z.string().min(1),
@@ -169,6 +178,7 @@ const ScenarioSchema = z.object({
     note: z.string().min(1),
   }),
   firstActions: z.array(FirstActionSchema).min(3),
+  firstActionBranches: FirstActionBranchesSchema.optional(),
   urgentWarnings: z.array(z.string().min(1)).min(1),
   confrontationScripts: z.array(ConfrontationScriptSchema).min(1),
   lawRefs: z.array(z.string().min(1)).min(1),
@@ -434,12 +444,18 @@ const totalScripts = scenarios.reduce(
   0,
 );
 const totalFirstActions = scenarios.reduce(
-  (sum, s) => sum + (s.firstActions?.length ?? 0),
+  (sum, s) =>
+    sum +
+    (s.firstActions?.length ?? 0) +
+    (s.firstActionBranches?.missedActions?.length ?? 0),
   0,
 );
+const totalBranchScenarios = scenarios.filter(
+  (s) => Boolean(s.firstActionBranches),
+).length;
 
 console.log(
-  `✓ 理直知识树质检通过: ${taxonomy.categories.length} 个领域 | ${laws.length} 部法律 (${articleMap.size} 条法条) | ${cases.length} 个案例 | ${scenarios.length} 个维权场景 (${totalFirstActions} 条首步急救保障 · ${totalScripts} 条对峙话术) | ${templates.length} 份文书模板`,
+  `✓ 理直知识树质检通过: ${taxonomy.categories.length} 个领域 | ${laws.length} 部法律 (${articleMap.size} 条法条) | ${cases.length} 个案例 | ${scenarios.length} 个维权场景 (${totalFirstActions} 条首步保障·含 ${totalBranchScenarios} 个事前/补救双分支 · ${totalScripts} 条对峙话术) | ${templates.length} 份文书模板`,
 );
 
 if (!VALIDATE_ONLY) {

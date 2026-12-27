@@ -103,7 +103,7 @@ export function ScenarioWorkbench({
     }
   }, [answers, storageAnswerKey]);
 
-  // 第一时间保障动作勾选进度（本地持久化）
+  // 第一时间保障动作勾选进度与阶段模式（本地持久化）
   const storageFirstActionKey = `lizhi:firstActions:${scenario.id}`;
   const [doneActionIds, setDoneActionIds] = useState<string[]>(() => {
     try {
@@ -115,6 +115,20 @@ export function ScenarioWorkbench({
     return [];
   });
 
+  const storageFirstActionModeKey = `lizhi:firstActionMode:${scenario.id}`;
+  const [firstActionMode, setFirstActionMode] = useState<'prepared' | 'missed'>(
+    () => {
+      if (!scenario.firstActionBranches) return 'prepared';
+      try {
+        const saved = localStorage.getItem(storageFirstActionModeKey);
+        if (saved === 'prepared' || saved === 'missed') return saved;
+      } catch {
+        // ignore
+      }
+      return 'prepared';
+    },
+  );
+
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -125,6 +139,34 @@ export function ScenarioWorkbench({
       // ignore
     }
   }, [doneActionIds, storageFirstActionKey]);
+
+  useEffect(() => {
+    if (!scenario.firstActionBranches) return;
+    try {
+      localStorage.setItem(storageFirstActionModeKey, firstActionMode);
+    } catch {
+      // ignore
+    }
+  }, [firstActionMode, scenario.firstActionBranches, storageFirstActionModeKey]);
+
+  const isMissedBranch = Boolean(
+    scenario.firstActionBranches && firstActionMode === 'missed',
+  );
+  const activeFirstActions = isMissedBranch
+    ? scenario.firstActionBranches!.missedActions
+    : scenario.firstActions;
+  const completedActiveActionCount = activeFirstActions.filter((a) =>
+    doneActionIds.includes(a.id),
+  ).length;
+
+  const switchFirstActionMode = (mode: 'prepared' | 'missed') => {
+    setFirstActionMode(mode);
+    announce(
+      mode === 'missed'
+        ? '已切换为事前未做时的专属事后补救方案'
+        : '已切换为事前已准备或尚未发生时的顺风锁证方案',
+    );
+  };
 
   const toggleFirstAction = (id: string, title: string) => {
     setDoneActionIds((prev) => {
@@ -235,10 +277,13 @@ export function ScenarioWorkbench({
 
   const handleShareScenario = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#scenario=${encodeURIComponent(scenario.id)}`;
-    const stepsText = scenario.firstActions
+    const stepsText = activeFirstActions
       .map((a, idx) => `${idx + 1}. 【${a.window}】${a.title}`)
       .join('\n');
-    const payload = `【理直·免费开源法律急救箱】${scenario.title}\n\n遇到后先做这 ${scenario.firstActions.length} 件事做保障：\n${stepsText}\n\n查看完整法条、现场对峙话术、精算器与规范文书：\n${shareUrl}`;
+    const modeHeadline = isMissedBranch
+      ? `事前没做也别慌，按这 ${activeFirstActions.length} 步补救翻盘：`
+      : `遇到后先做这 ${activeFirstActions.length} 件事做保障：`;
+    const payload = `【理直·免费开源法律急救箱】${scenario.title}\n\n${modeHeadline}\n${stepsText}\n\n查看完整法条、现场对峙话术、精算器与规范文书：\n${shareUrl}`;
     await navigator.clipboard.writeText(payload);
     setCopiedShare(true);
     announce('已复制本场景急救文字卡与直达链接');
@@ -249,6 +294,7 @@ export function ScenarioWorkbench({
     try {
       localStorage.removeItem(storageAnswerKey);
       localStorage.removeItem(storageFirstActionKey);
+      localStorage.removeItem(storageFirstActionModeKey);
       localStorage.removeItem(storageEvidenceKey);
       localStorage.removeItem(storageExtraKey);
     } catch {
@@ -256,6 +302,7 @@ export function ScenarioWorkbench({
     }
     setAnswers(getDefaultAnswers(scenario));
     setDoneActionIds([]);
+    setFirstActionMode('prepared');
     setCheckedIds([]);
     setExtraFields({});
     setShowClearConfirm(false);
@@ -513,29 +560,123 @@ export function ScenarioWorkbench({
       {/* ---------------- TAB 1: 先做保障、红线、法条与案例（去噪收敛质感） ---------------- */}
       {activeTab === 'guide' && (
         <div className="no-print mt-5 space-y-5 sm:mt-6 sm:space-y-6">
-          {/* 遇到之后先做什么做保障（纯白卡片 + 左侧 4px 翡翠色带，冷静高级） */}
-          <section className="rounded-2xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--sig-safe)] bg-[var(--surface-card)] p-4 shadow-2xs sm:p-5">
+          {/* 遇到之后先做什么做保障（支持「事前已做 vs 事前没做补救」整体分流，冷静高级） */}
+          <section
+            className={`rounded-2xl border border-[var(--border-subtle)] border-l-4 bg-[var(--surface-card)] p-4 shadow-2xs transition-colors sm:p-5 ${
+              isMissedBranch
+                ? 'border-l-[var(--sig-warn)]'
+                : 'border-l-[var(--sig-safe)]'
+            }`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]">
+                <span
+                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                    isMissedBranch
+                      ? 'bg-[var(--sig-warn-bg)] text-[var(--sig-warn-text)]'
+                      : 'bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
+                  }`}
+                >
                   <ShieldCheck className="h-4 w-4" />
                 </span>
                 <div>
                   <h2 className="text-base font-bold text-[var(--ink-1)]">
-                    遇到之后，立刻先做这 {scenario.firstActions.length} 件事做保障
+                    {isMissedBranch
+                      ? `事前没做也别慌，立刻按这 ${activeFirstActions.length} 步补救翻盘`
+                      : `遇到之后，立刻先做这 ${activeFirstActions.length} 件事做保障`}
                   </h2>
                   <p className="mt-0.5 text-xs text-[var(--ink-3)]">
-                    按顺序止血、锁证据、护住自己（点选打勾，进度仅存本机）
+                    {isMissedBranch
+                      ? '零马后炮：直接用举证责任、替代铁证与二次补录把局面拉回来（进度仅存本机）'
+                      : '按顺序止血、锁证据、护住自己（点选打勾，进度仅存本机）'}
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] px-2.5 py-1 text-xs font-bold text-[var(--sig-safe-text)]">
-                已完成 {doneActionIds.length} / {scenario.firstActions.length}
+              <span
+                className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+                  isMissedBranch
+                    ? 'border-[var(--sig-warn-border)] bg-[var(--sig-warn-bg)] text-[var(--sig-warn-text)]'
+                    : 'border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
+                }`}
+              >
+                已完成 {completedActiveActionCount} / {activeFirstActions.length}
               </span>
             </div>
 
+            {scenario.firstActionBranches && (
+              <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-2.5 sm:p-3">
+                <p className="mb-2 text-xs font-semibold text-[var(--ink-2)]">
+                  先选你当前的处境（实时切换专属行动方案）：
+                  <span className="text-[var(--ink-1)]">
+                    {scenario.firstActionBranches.question}
+                  </span>
+                </p>
+                <div
+                  role="radiogroup"
+                  aria-label={scenario.firstActionBranches.question}
+                  className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={!isMissedBranch}
+                    onClick={() => switchFirstActionMode('prepared')}
+                    className={`rounded-lg border px-3 py-2.5 text-left transition active:scale-[0.99] ${
+                      !isMissedBranch
+                        ? 'border-[var(--sig-safe-border)] bg-[var(--surface-card)] shadow-2xs ring-1 ring-[var(--sig-safe)]'
+                        : 'border-transparent bg-transparent hover:bg-[var(--surface-card)]/60'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sig-safe-text)]">
+                      <span
+                        className={`inline-block h-2 w-2 rounded-full ${
+                          !isMissedBranch
+                            ? 'bg-[var(--sig-safe)]'
+                            : 'bg-[var(--border-strong)]'
+                        }`}
+                      />
+                      <span>{scenario.firstActionBranches.preparedLabel}</span>
+                    </div>
+                    {scenario.firstActionBranches.preparedHint && (
+                      <p className="mt-0.5 pl-3.5 text-[11px] leading-relaxed text-[var(--ink-3)]">
+                        {scenario.firstActionBranches.preparedHint}
+                      </p>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={isMissedBranch}
+                    onClick={() => switchFirstActionMode('missed')}
+                    className={`rounded-lg border px-3 py-2.5 text-left transition active:scale-[0.99] ${
+                      isMissedBranch
+                        ? 'border-[var(--sig-warn-border)] bg-[var(--surface-card)] shadow-2xs ring-1 ring-[var(--sig-warn)]'
+                        : 'border-transparent bg-transparent hover:bg-[var(--surface-card)]/60'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sig-warn-text)]">
+                      <span
+                        className={`inline-block h-2 w-2 rounded-full ${
+                          isMissedBranch
+                            ? 'bg-[var(--sig-warn)]'
+                            : 'bg-[var(--border-strong)]'
+                        }`}
+                      />
+                      <span>{scenario.firstActionBranches.missedLabel}</span>
+                    </div>
+                    {scenario.firstActionBranches.missedHint && (
+                      <p className="mt-0.5 pl-3.5 text-[11px] leading-relaxed text-[var(--ink-3)]">
+                        {scenario.firstActionBranches.missedHint}
+                      </p>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="mt-4 space-y-2.5">
-              {scenario.firstActions.map((act, idx) => {
+              {activeFirstActions.map((act, idx) => {
                 const done = doneActionIds.includes(act.id);
                 return (
                   <button
@@ -547,7 +688,9 @@ export function ScenarioWorkbench({
                     className={`w-full rounded-xl border p-3.5 text-left transition active:scale-[0.99] sm:p-4 ${
                       done
                         ? 'border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--sig-safe-border)]'
+                        : isMissedBranch
+                          ? 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--sig-warn-border)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--sig-safe-border)]'
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -555,14 +698,26 @@ export function ScenarioWorkbench({
                         {done ? (
                           <CheckSquare className="h-5 w-5 text-[var(--sig-safe-text)]" />
                         ) : (
-                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--sig-safe)] text-xs font-bold text-white">
+                          <span
+                            className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-xs font-bold text-white ${
+                              isMissedBranch
+                                ? 'bg-[var(--sig-warn)]'
+                                : 'bg-[var(--sig-safe)]'
+                            }`}
+                          >
                             {idx + 1}
                           </span>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-md bg-[var(--sig-safe-bg)] px-2 py-0.5 text-xs font-bold text-[var(--sig-safe-text)]">
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                              isMissedBranch
+                                ? 'bg-[var(--sig-warn-bg)] text-[var(--sig-warn-text)]'
+                                : 'bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
+                            }`}
+                          >
                             {act.window}
                           </span>
                           <h3
@@ -578,8 +733,16 @@ export function ScenarioWorkbench({
                         <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-2)]">
                           {act.detail}
                         </p>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--sig-safe-text)]">
-                          <strong>为什么先做：</strong>
+                        <p
+                          className={`mt-1.5 text-xs leading-relaxed ${
+                            isMissedBranch
+                              ? 'text-[var(--sig-warn-text)]'
+                              : 'text-[var(--sig-safe-text)]'
+                          }`}
+                        >
+                          <strong>
+                            {isMissedBranch ? '为什么这样能补救：' : '为什么先做：'}
+                          </strong>
                           {act.why}
                         </p>
                       </div>

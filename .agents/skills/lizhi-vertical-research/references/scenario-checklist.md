@@ -35,6 +35,21 @@ firstActions:
     why: "不先做这一步会踩什么败诉死穴。"
   # 至少 3 条，按时间先后排列
 
+# 可选（凡涉及「事前关键动作」的场景强烈建议配置，避免给已踩坑用户“马后炮焦虑”）：
+firstActionBranches:
+  question: "一句话发问区分事前状态（如：退房交钥匙前拍了全屋原视频吗？）"
+  preparedLabel: "事前做了 / 还没到这一步（顺风锁证）"
+  preparedHint: "一句短提示"
+  missedLabel: "事已发生，事前没做（补救打法）"
+  missedHint: "一句安抚+破局提示"
+  missedActions:
+    - id: "fa-<abbr>-m1"
+      window: "此刻立刻补救"
+      title: "零马后炮的纯事后翻盘动作（举证倒置 / 替代铁证 / 二次补录）"
+      detail: "具体落地步骤..."
+      why: "为什么事前没做这样照样能赢。"
+    # 至少 3 条，id 不可与 firstActions 冲突
+
 urgentWarnings:
   - "【核心红线标题】具体避坑提醒..."
   # 至少 2 条
