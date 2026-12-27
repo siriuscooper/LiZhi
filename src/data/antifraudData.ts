@@ -76,6 +76,29 @@ export interface ScenarioAntiFraudGuide {
 }
 
 /**
+ * 主流持牌保险公司全国官方客服电话（12378 投诉前置留工单号必备）
+ */
+export const INSURER_PHONE_GROUP: {
+  id: string;
+  title: string;
+  subtitle: string;
+  entries: PhoneEntry[];
+} = {
+  id: 'insurers',
+  title: '7 家主流保险公司全国官方客服（12378 前置投诉必备）',
+  subtitle: '拨打 12378 前先打承保保司总客服投诉并记下「内部投诉工单流水号」，避免被退回白等 15 天',
+  entries: [
+    { name: '中国人保（PICC）', number: '95518', telHref: '95518', note: '车险/交强险/健康险官方理赔与投诉建单' },
+    { name: '中国平安', number: '95511', telHref: '95511', note: '平安产险/寿险/养老险/银行综合官方热线' },
+    { name: '太平洋保险（CPIC）', number: '95500', telHref: '95500', note: '太保产险/寿险/健康险官方投诉与复核' },
+    { name: '中国人寿', number: '95519', telHref: '95519', note: '国寿寿险/重疾/医疗险官方客服与退保核查' },
+    { name: '泰康保险', number: '95522', telHref: '95522', note: '泰康人寿/泰康在线医疗险理赔与投诉' },
+    { name: '新华保险', number: '95567', telHref: '95567', note: '新华人寿保单理赔、分红险退保官方投诉' },
+    { name: '众安保险', number: '1010-9955', telHref: '10109955', note: '也可拨打 952299；百万医疗/宠物险/互联网险官方客服' },
+  ],
+};
+
+/**
  * 全套经核验的真实官方电话本（坚决不用 95xxx 等模糊缩写）
  */
 export const ANTIFRAUD_PHONE_GROUPS: PhoneGroup[] = [

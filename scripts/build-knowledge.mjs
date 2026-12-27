@@ -466,6 +466,25 @@ console.log(
 
 if (!VALIDATE_ONLY) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  // 1. 完整单文件包（供本地单测及离线工具直接读取）
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(bundle, null, 2), 'utf-8');
-  console.log(`✓ 已编译静态知识包至: ${path.relative(ROOT, OUTPUT_FILE)}`);
+
+  // 2. 轻量首屏核心包（去重 laws 内重复条文 + 剥离 47 份文书模板正文，显著减小首屏体积）
+  const coreBundle = {
+    builtAt: bundle.builtAt,
+    categories: bundle.categories,
+    synonyms: bundle.synonyms,
+    hotlines: bundle.hotlines,
+    regionDefault: bundle.regionDefault,
+    articles: bundle.articles,
+    cases: bundle.cases,
+    scenarios: bundle.scenarios,
+  };
+  const coreFile = path.join(OUTPUT_DIR, 'knowledge-core.json');
+  const templatesFile = path.join(OUTPUT_DIR, 'knowledge-templates.json');
+  fs.writeFileSync(coreFile, JSON.stringify(coreBundle), 'utf-8');
+  fs.writeFileSync(templatesFile, JSON.stringify(templates), 'utf-8');
+  console.log(
+    `✓ 已编译静态知识包至: ${path.relative(ROOT, OUTPUT_FILE)} (首屏核心包 + 模板按需分包已同步生成)`,
+  );
 }

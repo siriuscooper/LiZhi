@@ -118,7 +118,7 @@ evidences:
 actionSteps:
   - step: 1
     level: "negotiate"
-    title: "向承保保险公司发《理赔复核异议函》（同步拨打 95xxx 拿投诉流水号）"
+    title: "向承保保险公司发《理赔复核异议函》（同步拨打总公司官方客服（人保 95518 / 平安 95511 / 太平洋 95500 / 国寿 95519 / 泰康 95522 / 新华 95567 / 众安 1010-9955 等） 拿投诉流水号）"
     description: "切勿只找外卖平台在线客服！查出电子保单背后承保保险公司全称，发书面复核函并拿到总公司官方投诉流水号。"
     templateIds: ["tpl:insurance:reconsider-letter"]
   - step: 2

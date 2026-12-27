@@ -23,9 +23,11 @@ import {
 } from 'lucide-react';
 import type {
   AnswerMap,
+  DocumentTemplate,
   KnowledgeBundle,
   Scenario,
 } from '../types/knowledge';
+import { loadTemplates } from '../data/knowledge';
 import {
   evaluateCondition,
   evaluateScenario,
@@ -227,19 +229,40 @@ export function ScenarioWorkbench({
     [bundle.cases, scenario.caseRefs],
   );
 
+  const [allTemplates, setAllTemplates] = useState<DocumentTemplate[]>(
+    bundle.templates,
+  );
+
+  useEffect(() => {
+    if (allTemplates.length > 0) return;
+    let cancelled = false;
+    loadTemplates().then((list) => {
+      if (!cancelled) setAllTemplates(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [allTemplates.length]);
+
   const scenarioTemplates = useMemo(() => {
     const ids = new Set<string>();
     for (const s of scenario.actionSteps) {
       for (const t of s.templateIds) ids.add(t);
     }
     return Array.from(ids)
-      .map((id) => bundle.templates.find((t) => t.id === id))
+      .map((id) => allTemplates.find((t) => t.id === id))
       .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  }, [bundle.templates, scenario.actionSteps]);
+  }, [allTemplates, scenario.actionSteps]);
 
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
     scenarioTemplates[0]?.id ?? '',
   );
+
+  useEffect(() => {
+    if (!selectedTemplateId && scenarioTemplates[0]?.id) {
+      setSelectedTemplateId(scenarioTemplates[0].id);
+    }
+  }, [selectedTemplateId, scenarioTemplates]);
   const storageExtraKey = `lizhi:extraFields:${scenario.id}`;
   const [extraFields, setExtraFields] = useState<Record<string, string>>(() => {
     try {
@@ -487,9 +510,9 @@ export function ScenarioWorkbench({
         {liveStatus}
       </div>
 
-      {/* 顶部返回与操作栏（打印时隐藏） */}
+      {/* 顶部返回与操作栏（打印时隐藏；360px 窄屏自动优雅换行不拥挤） */}
       <div className="no-print">
-        <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
           <button
             type="button"
             onClick={onBack}
@@ -500,7 +523,7 @@ export function ScenarioWorkbench({
             <span className="hidden sm:inline">返回搜索与场景首页</span>
           </button>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() =>

@@ -24,7 +24,13 @@ import {
   Square,
   Trash2,
 } from 'lucide-react';
-import type { AnswerMap, KnowledgeBundle, Scenario } from '../types/knowledge';
+import type {
+  AnswerMap,
+  DocumentTemplate,
+  KnowledgeBundle,
+  Scenario,
+} from '../types/knowledge';
+import { loadTemplates } from '../data/knowledge';
 import { getDefaultAnswers } from '../engine/ruleEngine';
 import {
   downloadAsDocx,
@@ -194,10 +200,25 @@ export function AntiFraudWorkbench({
     [bundle.cases, scenario.caseRefs],
   );
 
+  const [allTemplates, setAllTemplates] = useState<DocumentTemplate[]>(
+    bundle.templates,
+  );
+
+  useEffect(() => {
+    if (allTemplates.length > 0) return;
+    let cancelled = false;
+    loadTemplates().then((list) => {
+      if (!cancelled) setAllTemplates(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [allTemplates.length]);
+
   const reportTemplate = useMemo(() => {
     const firstId = scenario.actionSteps[0]?.templateIds[0];
-    return bundle.templates.find((t) => t.id === firstId) ?? null;
-  }, [bundle.templates, scenario.actionSteps]);
+    return allTemplates.find((t) => t.id === firstId) ?? null;
+  }, [allTemplates, scenario.actionSteps]);
 
   const numericQuestion = useMemo(
     () => scenario.questions.find((q) => q.type === 'number') ?? null,

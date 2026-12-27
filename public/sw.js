@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lizhi-offline-v1';
+const CACHE_NAME = 'lizhi-offline-__BUILD_VERSION__';
 const CORE_URLS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

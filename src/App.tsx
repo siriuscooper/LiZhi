@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -28,12 +28,29 @@ import {
 import { knowledge } from './data/knowledge';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
-import { AntiFraudHub } from './components/AntiFraudHub';
-import { AntiFraudWorkbench } from './components/AntiFraudWorkbench';
-import { HotlineModal } from './components/HotlineModal';
 import { LawCard } from './components/LawCard';
-import { LawLibraryModal } from './components/LawLibraryModal';
-import { ScenarioWorkbench } from './components/ScenarioWorkbench';
+
+const AntiFraudHub = lazy(() =>
+  import('./components/AntiFraudHub').then((m) => ({ default: m.AntiFraudHub })),
+);
+const AntiFraudWorkbench = lazy(() =>
+  import('./components/AntiFraudWorkbench').then((m) => ({
+    default: m.AntiFraudWorkbench,
+  })),
+);
+const HotlineModal = lazy(() =>
+  import('./components/HotlineModal').then((m) => ({ default: m.HotlineModal })),
+);
+const LawLibraryModal = lazy(() =>
+  import('./components/LawLibraryModal').then((m) => ({
+    default: m.LawLibraryModal,
+  })),
+);
+const ScenarioWorkbench = lazy(() =>
+  import('./components/ScenarioWorkbench').then((m) => ({
+    default: m.ScenarioWorkbench,
+  })),
+);
 
 const EXAMPLE_QUERIES: Array<{ text: string; isAntiFraud?: boolean }> = [
   { text: '父母被骗养老钱劝不住怎么办', isAntiFraud: true },
@@ -345,32 +362,48 @@ export function App() {
       {/* 主内容区 */}
       <main className="flex-1">
         {activeScenario ? (
-          activeScenario.category === 'antifraud' ? (
-            <AntiFraudWorkbench
-              key={activeScenario.id}
-              bundle={knowledge}
-              scenario={activeScenario}
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-[var(--ink-3)]">
+                正在打开急救工作台…
+              </div>
+            }
+          >
+            {activeScenario.category === 'antifraud' ? (
+              <AntiFraudWorkbench
+                key={activeScenario.id}
+                bundle={knowledge}
+                scenario={activeScenario}
+                largeText={antiFraudLargeText}
+                onToggleLargeText={toggleAntiFraudLargeText}
+                onBackToHub={openAntiFraudHub}
+                onBackHome={closeScenario}
+              />
+            ) : (
+              <ScenarioWorkbench
+                key={activeScenario.id}
+                bundle={knowledge}
+                scenario={activeScenario}
+                onBack={closeScenario}
+              />
+            )}
+          </Suspense>
+        ) : showAntiFraudHub ? (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-[var(--ink-3)]">
+                正在打开全民反诈公益专题…
+              </div>
+            }
+          >
+            <AntiFraudHub
+              scenarios={antiFraudScenarios}
               largeText={antiFraudLargeText}
               onToggleLargeText={toggleAntiFraudLargeText}
-              onBackToHub={openAntiFraudHub}
+              onSelectScenario={openScenario}
               onBackHome={closeScenario}
             />
-          ) : (
-            <ScenarioWorkbench
-              key={activeScenario.id}
-              bundle={knowledge}
-              scenario={activeScenario}
-              onBack={closeScenario}
-            />
-          )
-        ) : showAntiFraudHub ? (
-          <AntiFraudHub
-            scenarios={antiFraudScenarios}
-            largeText={antiFraudLargeText}
-            onToggleLargeText={toggleAntiFraudLargeText}
-            onSelectScenario={openScenario}
-            onBackHome={closeScenario}
-          />
+          </Suspense>
         ) : (
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-11">
             {/* Hero + 大白话搜索框 */}
@@ -827,16 +860,20 @@ export function App() {
       </footer>
 
       {showLawLibrary && (
-        <LawLibraryModal
-          bundle={knowledge}
-          onClose={() => setShowLawLibrary(false)}
-        />
+        <Suspense fallback={null}>
+          <LawLibraryModal
+            bundle={knowledge}
+            onClose={() => setShowLawLibrary(false)}
+          />
+        </Suspense>
       )}
       {showHotlines && (
-        <HotlineModal
-          hotlines={knowledge.hotlines}
-          onClose={() => setShowHotlines(false)}
-        />
+        <Suspense fallback={null}>
+          <HotlineModal
+            hotlines={knowledge.hotlines}
+            onClose={() => setShowHotlines(false)}
+          />
+        </Suspense>
       )}
     </div>
   );

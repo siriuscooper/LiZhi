@@ -35,6 +35,7 @@
   --sig-danger-border: rgba(185, 28, 28, 0.24);
   --sig-danger-text: #991b1b;
 
+  --sig-warn: #b45309;
   --sig-warn-bg: #fffbeb;
   --sig-warn-border: rgba(180, 83, 9, 0.24);
   --sig-warn-text: #92400e;
@@ -75,6 +76,7 @@
     --sig-danger-border: rgba(248, 113, 113, 0.3);
     --sig-danger-text: #fca5a5;
 
+    --sig-warn: #d97706;
     --sig-warn-bg: rgba(245, 158, 11, 0.12);
     --sig-warn-border: rgba(251, 191, 36, 0.28);
     --sig-warn-text: #fcd34d;
