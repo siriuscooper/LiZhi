@@ -114,6 +114,15 @@
     outline: 2px solid var(--accent-text);
     outline-offset: 2px;
   }
+
+  /* 隐藏浏览器原生 search 清除叉号，保留移动端键盘「搜索」键同时避免出现双叉号 */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 /* 移动端丝滑横向滚动条（隐藏滚动条保留触控惯性） */
