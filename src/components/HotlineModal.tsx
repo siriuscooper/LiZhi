@@ -62,13 +62,13 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
       >
         {/* iOS 底部抽屉顶部抓手（仅移动端显示） */}
         <div
-          className="flex justify-center bg-[var(--surface-card)] pt-2.5 pb-1 sm:hidden"
+          className="flex shrink-0 justify-center bg-[var(--surface-card)] pt-2.5 pb-1 sm:hidden"
           aria-hidden="true"
         >
           <span className="h-1 w-9 rounded-full bg-[var(--grabber)]" />
         </div>
 
-        <div className="flex items-start justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3 sm:items-center sm:px-5 sm:py-4">
+        <div className="flex shrink-0 items-start justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3 sm:items-center sm:px-5 sm:py-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white">
               <Phone className="h-4 w-4" />
@@ -95,7 +95,7 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
           </button>
         </div>
 
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-2.5 sm:px-5 sm:py-3">
+        <div className="shrink-0 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-2.5 sm:px-5 sm:py-3">
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" />
             <input
@@ -119,7 +119,7 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
           </div>
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5">
           {visible.length > 0 ? (
             visible.map((h) => {
               const isCopied = copiedId === h.id;

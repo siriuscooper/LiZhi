@@ -654,39 +654,57 @@ export function App() {
                   })}
                 </div>
 
-                {/* 二级垂直子赛道筛选条 */}
+                {/* 二级垂直子赛道筛选区：窄屏全可见折行排布，绝不藏在横向滚动条后 */}
                 {currentCategoryObj &&
                   (currentCategoryObj.subCategories?.length ?? 0) > 1 && (
-                    <div className="no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-4 sm:py-2.5">
-                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--ink-3)]">
-                        <Layers className="h-3.5 w-3.5" />
-                        子赛道：
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSubCategory('all')}
-                        className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.98] ${
-                          selectedSubCategory === 'all'
-                            ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                            : 'text-[var(--ink-2)] hover:bg-[var(--surface-subtle)]'
-                        }`}
-                      >
-                        全部
-                      </button>
-                      {currentCategoryObj.subCategories?.map((sub) => (
+                    <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5 sm:px-4 sm:py-3">
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-3)]">
+                          <Layers className="h-3.5 w-3.5" />
+                          按细分赛道筛选
+                        </span>
+                        {selectedSubCategory !== 'all' && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSubCategory('all')}
+                            className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                          >
+                            显示全部
+                          </button>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
                         <button
-                          key={sub.id}
                           type="button"
-                          onClick={() => setSelectedSubCategory(sub.id)}
-                          className={`min-h-[32px] shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition active:scale-[0.98] ${
-                            selectedSubCategory === sub.id
-                              ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                              : 'text-[var(--ink-2)] hover:bg-[var(--surface-subtle)]'
+                          onClick={() => setSelectedSubCategory('all')}
+                          aria-pressed={selectedSubCategory === 'all'}
+                          className={`min-h-[36px] rounded-xl border px-3 py-1.5 text-left text-xs font-semibold transition active:scale-[0.98] ${
+                            selectedSubCategory === 'all'
+                              ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-2xs'
+                              : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:border-[var(--accent-border)] hover:text-[var(--ink-1)]'
                           }`}
                         >
-                          {sub.name}
+                          全部
                         </button>
-                      ))}
+                        {currentCategoryObj.subCategories?.map((sub) => {
+                          const subActive = selectedSubCategory === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => setSelectedSubCategory(sub.id)}
+                              aria-pressed={subActive}
+                              className={`min-h-[36px] rounded-xl border px-3 py-1.5 text-left text-xs leading-snug font-semibold transition active:scale-[0.98] ${
+                                subActive
+                                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-2xs'
+                                  : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:border-[var(--accent-border)] hover:text-[var(--ink-1)]'
+                              }`}
+                            >
+                              {sub.name}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
 

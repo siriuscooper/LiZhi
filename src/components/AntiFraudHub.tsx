@@ -629,17 +629,20 @@ export function AntiFraudHub({
           </div>
         </div>
 
-        {/* 人群切换按钮 */}
-        <div className="no-scrollbar mt-3.5 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+        {/* 人群切换按钮：窄屏工整 2x2 网格 + 顶栏「全部」，一眼看全无需横向滑动 */}
+        <div className="mt-3.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {AUDIENCE_PROFILES.map((aud) => {
             const active = aud.id === selectedAudience;
+            const isAll = aud.id === 'all';
             return (
               <button
                 key={aud.id}
                 type="button"
                 onClick={() => setSelectedAudience(aud.id)}
                 aria-pressed={active}
-                className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-2xl border px-4 py-2 text-sm font-bold transition active:scale-[0.98] ${
+                className={`min-h-[44px] rounded-2xl border px-3.5 py-2 text-center text-sm font-bold transition active:scale-[0.98] sm:px-4 ${
+                  isAll ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   active
                     ? 'border-[var(--sig-danger)] bg-[var(--sig-danger)] text-white shadow-xs'
                     : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-1)] hover:border-[var(--sig-danger-border)]'
@@ -759,39 +762,44 @@ export function AntiFraudHub({
           )}
         </div>
 
-        {/* 电话分类标签 */}
+        {/* 电话分类标签：窄屏工整 2x3 网格 + 顶栏「全部展开」，一眼看全无需横向滑动 */}
         {!phoneQuery.trim() && (
-          <div className="no-scrollbar mt-3.5 flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <div className="mt-3.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"
               onClick={() => setActivePhoneGroup('all')}
-              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
+              aria-pressed={activePhoneGroup === 'all'}
+              className={`col-span-2 min-h-[42px] rounded-xl border px-3.5 py-2 text-center text-xs font-bold transition active:scale-[0.98] sm:col-span-1 sm:text-sm ${
                 activePhoneGroup === 'all'
-                  ? 'bg-[var(--accent)] text-white'
-                  : 'bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-2xs'
+                  : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
               }`}
             >
-              全部展开
+              全部展开（{totalPhoneCount} 个号码）
             </button>
-            {ANTIFRAUD_PHONE_GROUPS.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                onClick={() => setActivePhoneGroup(g.id)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
-                  activePhoneGroup === g.id
-                    ? 'bg-[var(--accent)] text-white'
-                    : 'bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
-                }`}
-              >
-                {g.id === 'emergency' && '公安与反诈'}
-                {g.id === 'banks' && '15 家银行挂失'}
-                {g.id === 'payments' && '微信/支付宝/电商'}
-                {g.id === 'couriers' && '快递与网约车'}
-                {g.id === 'telecom' && '三大运营商'}
-                {g.id === 'travelCredit' && '航司/征信/监管'}
-              </button>
-            ))}
+            {ANTIFRAUD_PHONE_GROUPS.map((g) => {
+              const active = activePhoneGroup === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setActivePhoneGroup(g.id)}
+                  aria-pressed={active}
+                  className={`min-h-[42px] rounded-xl border px-3 py-2 text-center text-xs font-bold transition active:scale-[0.98] sm:px-3.5 sm:text-sm ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-2xs'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
+                  }`}
+                >
+                  {g.id === 'emergency' && '公安与反诈'}
+                  {g.id === 'banks' && '15 家银行挂失'}
+                  {g.id === 'payments' && '微信/支付宝/电商'}
+                  {g.id === 'couriers' && '快递与网约车'}
+                  {g.id === 'telecom' && '三大运营商'}
+                  {g.id === 'travelCredit' && '航司/征信/监管'}
+                </button>
+              );
+            })}
           </div>
         )}
 
