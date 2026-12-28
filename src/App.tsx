@@ -216,6 +216,19 @@ export function App() {
     delete document.documentElement.dataset.lzMode;
   }, []);
 
+  // 根据当前视图动态同步浏览器标签页标题，方便书签收藏与分享核对
+  useEffect(() => {
+    if (activeScenario) {
+      document.title = `${activeScenario.shortTitle} — 理直 LiZhi`;
+    } else if (showAntiFraudHub) {
+      document.title = '全民反诈与防骗急救 (96110) — 理直 LiZhi';
+    } else if (showWarmthHub) {
+      document.title = '慢一点，你没有错 — 理直 LiZhi';
+    } else {
+      document.title = '理直 LiZhi — 普通人的开源法律武器库';
+    }
+  }, [activeScenario, showAntiFraudHub, showWarmthHub]);
+
   // 同时监听 popstate 与 hashchange，确保 pushState 下浏览器前进/后退与手机左滑返回 100% 同步
   useEffect(() => {
     const syncFromLocation = () => {

@@ -288,7 +288,7 @@ export function WarmthHub({
   return (
     <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
       {/* 顶部栏：仅保留返回与轻量转发，避免与下方主按钮抢焦点 */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onBackHome}
@@ -348,7 +348,7 @@ export function WarmthHub({
         {/* 四分页主导航（单屏聚焦一个空间，告别长页阅读疲劳） */}
         <div
           ref={tabBarRef}
-          className="scroll-mt-20 px-4 py-3.5 sm:px-7 sm:py-4"
+          className="no-print scroll-mt-20 px-4 py-3.5 sm:px-7 sm:py-4"
         >
           <div
             role="tablist"
@@ -485,7 +485,7 @@ export function WarmthHub({
               </p>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-4">
+            <div className="no-print mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-4">
               <button
                 type="button"
                 onClick={handleSaveCardPoster}
@@ -521,7 +521,7 @@ export function WarmthHub({
           </article>
 
           {/* 柔和下一步引导 */}
-          <div className="mt-4 flex justify-end">
+          <div className="no-print mt-4 flex justify-end">
             <button
               type="button"
               onClick={() => switchTab('translator', true)}

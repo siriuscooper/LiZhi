@@ -1,7 +1,7 @@
 {
   "name": "理直 LiZhi — 普通人的开源法律武器库",
   "short_name": "理直",
-  "description": "免费开源、纯本地离线运行的普通人维权与反诈自助工具箱",
+  "description": "免费开源、纯本地离线运行的普通人维权、反诈急救与心理托底工具箱",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,6 +14,18 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

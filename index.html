@@ -6,12 +6,34 @@
     <title>理直 LiZhi — 普通人的开源法律武器库</title>
     <meta
       name="description"
-      content="理直 (LiZhi)：免费、开源、纯本地运行的普通人维权与反诈工具箱。大白话搜索对应法律武器、精准算账、证据自检、一键生成高清急救长图与规范文书，绝不上传任何个人隐私。"
+      content="理直 (LiZhi)：免费、开源、纯本地运行的普通人维权、反诈急救与心理托底工具箱。大白话搜索对应法律武器、两阶段取证话术、精准算账、证据自检、一键生成高清长图与规范文书，绝不上传任何个人隐私。"
     />
+    <link rel="canonical" href="https://siriuscooper.github.io/LiZhi/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="理直 LiZhi" />
+    <meta property="og:url" content="https://siriuscooper.github.io/LiZhi/" />
+    <meta property="og:title" content="理直 LiZhi — 遇到不公，先看哪条法律能护你" />
+    <meta
+      property="og:description"
+      content="免费开源、纯前端本地运行、零隐私上传。覆盖 7 大领域 72 个维权场景、110 条权威核验法条、96110 全民反诈急救与「慢一点，你没有错」暖心专题。"
+    />
+    <meta property="og:image" content="https://siriuscooper.github.io/LiZhi/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="理直 LiZhi — 普通人的免费开源法律武器库" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="理直 LiZhi — 遇到不公，先看哪条法律能护你" />
+    <meta
+      name="twitter:description"
+      content="免费开源、纯本地零隐私上传的普通人维权、96110 反诈急救与职场心理托底工具箱。"
+    />
+    <meta name="twitter:image" content="https://siriuscooper.github.io/LiZhi/og-cover.png" />
     <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <style id="lz-boot-style">
       :root {
@@ -32,6 +54,11 @@
         --lz-danger-border: rgba(185, 28, 28, 0.24);
         --lz-danger-text: #991b1b;
         --lz-danger-bone: rgba(185, 28, 28, 0.14);
+        --lz-warm-bg: #f1f6f1;
+        --lz-warm-border: rgba(61, 107, 69, 0.24);
+        --lz-warm-icon-bg: #d8ead9;
+        --lz-warm-icon-on: #25472b;
+        --lz-warm-bone: rgba(61, 107, 69, 0.16);
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -51,6 +78,11 @@
           --lz-danger-border: rgba(248, 113, 113, 0.3);
           --lz-danger-text: #fca5a5;
           --lz-danger-bone: rgba(248, 113, 113, 0.22);
+          --lz-warm-bg: rgba(74, 128, 84, 0.14);
+          --lz-warm-border: rgba(134, 197, 146, 0.28);
+          --lz-warm-icon-bg: rgba(134, 197, 146, 0.18);
+          --lz-warm-icon-on: #a7d9b0;
+          --lz-warm-bone: rgba(134, 197, 146, 0.22);
         }
       }
       @media (prefers-reduced-transparency: reduce) {
@@ -298,8 +330,20 @@
         border-radius: 6px;
         background: var(--lz-bone);
       }
+      .lz-banner--warm {
+        border: 1px solid var(--lz-warm-border);
+        border-left: 1px solid var(--lz-warm-border);
+        background: var(--lz-warm-bg);
+      }
+      .lz-banner-icon--warm {
+        background: var(--lz-warm-icon-bg);
+        color: var(--lz-warm-icon-on);
+      }
       .lz-bar--danger {
         background: var(--lz-danger-bone);
+      }
+      .lz-bar--warm {
+        background: var(--lz-warm-bone);
       }
       /* 延迟 250ms 启动低对比柔和呼吸，快网命中缓存时彻底零闪烁 */
       .lz-pulse {
@@ -576,6 +620,27 @@
                     <div class="lz-call-row">
                       <a href="tel:110" class="lz-call-btn lz-call-btn--primary" aria-label="紧急拨打 110 报警止付">拨打 110 紧急止付</a>
                       <a href="tel:96110" class="lz-call-btn lz-call-btn--secondary" aria-label="拨打 96110 全国反诈劝阻专线">拨打 96110 反诈劝阻</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 暖心专题通栏占位（与反诈组成双专题，避免水合后下方 6 宫格跳动） -->
+                <div class="lz-banner lz-banner--warm" aria-hidden="true">
+                  <div class="lz-banner-top">
+                    <span class="lz-banner-icon lz-banner-icon--warm">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                      </svg>
+                    </span>
+                    <div class="lz-banner-lines">
+                      <span class="lz-bar lz-bar--warm lz-pulse" style="width:40%;max-width:190px;height:16px;"></span>
+                      <span class="lz-bar lz-bar--warm lz-pulse" style="width:78%;max-width:420px;height:12px;"></span>
                     </div>
                   </div>
                 </div>
