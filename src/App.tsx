@@ -778,7 +778,7 @@ export function App() {
                                   </span>
                                 </div>
                                 <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
-                                  给在单一评价体系与职场打压中泄气的你：暖心宽慰 · 话术祛魅翻译机 · 找回自己的尺子 · 最坏退路盘点与劳动护身衔接
+                                  给在单一评价体系与职场打压中泄气的你：暖心宽慰 · 话术祛魅 · 打破茧房与孤立 · 找回自己的尺子与退路
                                 </p>
                               </div>
                             </div>
