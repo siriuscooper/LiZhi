@@ -43,6 +43,7 @@ import {
 } from '../data/antifraudData';
 import { buildCorrectionIssueUrl } from '../config/repo';
 import { generateScenarioAntiFraudPoster } from '../utils/posterGenerator';
+import { copyTextSafely } from '../utils/clipboard';
 import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
@@ -203,17 +204,44 @@ export function AntiFraudWorkbench({
   const [allTemplates, setAllTemplates] = useState<DocumentTemplate[]>(
     bundle.templates,
   );
+  const [templatesError, setTemplatesError] = useState(false);
+
+  const retryLoadTemplates = () => {
+    setTemplatesError(false);
+    loadTemplates()
+      .then((list) => setAllTemplates(list))
+      .catch(() => setTemplatesError(true));
+  };
 
   useEffect(() => {
     if (allTemplates.length > 0) return;
     let cancelled = false;
-    loadTemplates().then((list) => {
-      if (!cancelled) setAllTemplates(list);
-    });
+    loadTemplates()
+      .then((list) => {
+        if (!cancelled) setAllTemplates(list);
+      })
+      .catch(() => {
+        if (!cancelled) setTemplatesError(true);
+      });
     return () => {
       cancelled = true;
     };
   }, [allTemplates.length]);
+
+  // 确认清空弹窗打开时锁住背景滚动并支持 Esc 关闭
+  useEffect(() => {
+    if (!showClearConfirm) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowClearConfirm(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showClearConfirm]);
 
   const reportTemplate = useMemo(() => {
     const firstId = scenario.actionSteps[0]?.templateIds[0];
@@ -266,12 +294,10 @@ export function AntiFraudWorkbench({
   };
 
   const handleCopyText = async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    const ok = await copyTextSafely(text);
+    if (ok) {
       setCopiedId(id);
       setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
-    } catch {
-      // ignore
     }
   };
 
@@ -283,11 +309,13 @@ export function AntiFraudWorkbench({
         await navigator.share({ title: guide?.plainTitle ?? scenario.shortTitle, text: shareText, url });
         return;
       }
-      await navigator.clipboard.writeText(shareText);
+    } catch {
+      // 用户取消系统分享或不支持，降级为安全复制
+    }
+    const ok = await copyTextSafely(shareText);
+    if (ok) {
       setSharedCopied(true);
       setTimeout(() => setSharedCopied(false), 2200);
-    } catch {
-      // ignore
     }
   };
 
@@ -1191,6 +1219,20 @@ export function AntiFraudWorkbench({
           )}
 
           {/* 3. 去派出所前 1 分钟速填《紧急止付核心信息单》 */}
+          {!reportTemplate && templatesError && (
+            <section className="no-print rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 text-center shadow-xs">
+              <p className="text-sm font-bold text-[var(--sig-danger-text)]">
+                报案核心信息单模板暂未加载成功（可能网络波动）
+              </p>
+              <button
+                type="button"
+                onClick={retryLoadTemplates}
+                className="mt-3 inline-flex min-h-[42px] items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-hover)]"
+              >
+                重新加载报案单模板
+              </button>
+            </section>
+          )}
           {reportTemplate && (
             <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 shadow-xs sm:p-6">
               <div className="no-print">
@@ -1345,7 +1387,7 @@ export function AntiFraudWorkbench({
               </div>
 
               {/* A4 规范报案单预览 */}
-              <div className="print-only-sheet mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4 sm:p-6">
+              <div className="mt-5">
                 <MarkdownDocPreview markdown={renderedReport} />
               </div>
             </section>

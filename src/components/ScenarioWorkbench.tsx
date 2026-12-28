@@ -42,6 +42,7 @@ import {
   renderDocumentMarkdown,
 } from '../engine/templateEngine';
 import { generateScenarioLegalPoster } from '../utils/posterGenerator';
+import { copyTextSafely } from '../utils/clipboard';
 import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
@@ -232,13 +233,46 @@ export function ScenarioWorkbench({
   const [allTemplates, setAllTemplates] = useState<DocumentTemplate[]>(
     bundle.templates,
   );
+  const [templatesLoading, setTemplatesLoading] = useState(
+    bundle.templates.length === 0,
+  );
+  const [templatesError, setTemplatesError] = useState(false);
+
+  const fetchTemplates = () => {
+    setTemplatesLoading(true);
+    setTemplatesError(false);
+    loadTemplates()
+      .then((list) => {
+        setAllTemplates(list);
+        setTemplatesLoading(false);
+      })
+      .catch(() => {
+        setTemplatesError(true);
+        setTemplatesLoading(false);
+      });
+  };
 
   useEffect(() => {
-    if (allTemplates.length > 0) return;
+    if (allTemplates.length > 0) {
+      setTemplatesLoading(false);
+      return;
+    }
     let cancelled = false;
-    loadTemplates().then((list) => {
-      if (!cancelled) setAllTemplates(list);
-    });
+    setTemplatesLoading(true);
+    setTemplatesError(false);
+    loadTemplates()
+      .then((list) => {
+        if (!cancelled) {
+          setAllTemplates(list);
+          setTemplatesLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setTemplatesError(true);
+          setTemplatesLoading(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
@@ -317,10 +351,14 @@ export function ScenarioWorkbench({
       ? `事前没做也别慌，按这 ${activeFirstActions.length} 步补救翻盘：`
       : `遇到后先做这 ${activeFirstActions.length} 件事做保障：`;
     const payload = `【理直·免费开源法律急救箱】${scenario.title}\n\n${modeHeadline}\n${stepsText}\n\n查看完整法条、现场对峙话术、精算器与规范文书：\n${shareUrl}`;
-    await navigator.clipboard.writeText(payload);
-    setCopiedShare(true);
-    announce('已复制本场景急救文字卡与直达链接');
-    setTimeout(() => setCopiedShare(false), 2200);
+    const ok = await copyTextSafely(payload);
+    if (ok) {
+      setCopiedShare(true);
+      announce('已复制本场景急救文字卡与直达链接');
+      setTimeout(() => setCopiedShare(false), 2200);
+    } else {
+      announce('当前浏览器限制自动复制，请长按地址栏分享链接');
+    }
   };
 
   const confirmClearLocalData = () => {
@@ -395,20 +433,28 @@ export function ScenarioWorkbench({
 
   const handleCopyPlain = async () => {
     const text = markdownToPlainText(renderedMarkdown);
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    announce('已复制规范文书纯文本');
-    setTimeout(() => setCopied(false), 2000);
+    const ok = await copyTextSafely(text);
+    if (ok) {
+      setCopied(true);
+      announce('已复制规范文书纯文本');
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      announce('自动复制受限，请直接选中下方预览文书长按复制');
+    }
   };
 
   const handleCopyScript = async (id: string, text: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopiedScriptId(id);
-    announce('已复制现场对峙话术');
-    setTimeout(
-      () => setCopiedScriptId((cur) => (cur === id ? null : cur)),
-      2000,
-    );
+    const ok = await copyTextSafely(text);
+    if (ok) {
+      setCopiedScriptId(id);
+      announce('已复制现场对峙话术');
+      setTimeout(
+        () => setCopiedScriptId((cur) => (cur === id ? null : cur)),
+        2000,
+      );
+    } else {
+      announce('自动复制受限，请长按话术文字手动复制');
+    }
   };
 
   const handleDownloadDocx = async () => {
@@ -1466,6 +1512,34 @@ export function ScenarioWorkbench({
       )}
 
       {/* ---------------- TAB 5: 阶梯行动路线与三级文书生成 ---------------- */}
+      {activeTab === 'document' && !selectedTemplate && (
+        <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 text-center sm:mt-6 sm:p-8">
+          {templatesError ? (
+            <>
+              <p className="text-sm font-bold text-[var(--sig-danger-text)]">
+                规范文书模板加载失败（可能处于弱网或断网环境）
+              </p>
+              <p className="mt-1.5 text-xs text-[var(--ink-2)]">
+                检查网络连接后点下方按钮即可重新加载，你刚填的案情与勾选记录已安全保留在本机。
+              </p>
+              <button
+                type="button"
+                onClick={fetchTemplates}
+                className="mt-4 inline-flex min-h-[42px] items-center rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--accent-hover)]"
+              >
+                重新加载文书模板
+              </button>
+            </>
+          ) : (
+            <div className="space-y-3" role="status" aria-busy={templatesLoading}>
+              <div className="lz-skeleton-breathe mx-auto h-5 w-48 rounded bg-[var(--surface-subtle)]" />
+              <div className="lz-skeleton-breathe h-24 w-full rounded-xl bg-[var(--surface-subtle)]" />
+              <div className="lz-skeleton-breathe h-32 w-full rounded-xl bg-[var(--surface-subtle)]" />
+            </div>
+          )}
+        </div>
+      )}
+
       {activeTab === 'document' && selectedTemplate && (
         <div className="mt-5 space-y-6 sm:mt-6">
           <div className="no-print space-y-4">
@@ -1476,7 +1550,7 @@ export function ScenarioWorkbench({
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {scenario.actionSteps.map((step) => {
                   const tplId = step.templateIds[0];
-                  const isActive = selectedTemplate.id === tplId;
+                  const isActive = step.templateIds.includes(selectedTemplate.id);
                   const meta = LEVEL_META[step.level];
                   return (
                     <button
@@ -1505,6 +1579,40 @@ export function ScenarioWorkbench({
                   );
                 })}
               </div>
+
+              {(() => {
+                const activeStep = scenario.actionSteps.find((s) =>
+                  s.templateIds.includes(selectedTemplate.id),
+                );
+                if (!activeStep || activeStep.templateIds.length <= 1) return null;
+                return (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-2.5">
+                    <span className="text-xs font-semibold text-[var(--ink-3)]">
+                      本阶段可选文书：
+                    </span>
+                    {activeStep.templateIds.map((tid) => {
+                      const t = scenarioTemplates.find((x) => x.id === tid);
+                      if (!t) return null;
+                      const chosen = t.id === selectedTemplate.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          aria-pressed={chosen}
+                          onClick={() => setSelectedTemplateId(t.id)}
+                          className={`min-h-[34px] rounded-lg border px-3 py-1 text-xs font-semibold transition ${
+                            chosen
+                              ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                              : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-1)] hover:border-[var(--accent-border)]'
+                          }`}
+                        >
+                          {t.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
               {selectedTemplate.extraFields.length > 0 && (
                 <div className="mt-5 border-t border-[var(--border-subtle)] pt-5">

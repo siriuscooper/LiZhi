@@ -139,4 +139,4 @@ actionSteps:
     level: "legal"
     title: "高价值账号拒不解封：向杭州/广州/北京互联网法院线上提起网络服务合同诉讼"
     description: "全流程线上立案、受理费极低（1 万元以下标的通常仅 50 元），起诉后法院将要求运营方实质举证，大量误封案在诉前调解阶段即获解封！"
-    templateIds: ["tpl:finance-cyber:game-account-appeal", "tpl:consumer:small-claim"]
+    templateIds: ["tpl:consumer:small-claim"]

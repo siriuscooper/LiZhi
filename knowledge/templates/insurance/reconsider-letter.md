@@ -3,6 +3,7 @@ id: "tpl:insurance:reconsider-letter"
 title: "关于保险理赔异议及要求出具书面核定/复核的函"
 level: "negotiate"
 scenarioIds:
+  - "scenario:insurance:motor-carpool-and-nonmedicare"
   - "scenario:insurance:health-non-disclosure"
   - "scenario:insurance:health-medicare-card-loan"
   - "scenario:insurance:health-external-drug"
@@ -34,13 +35,13 @@ deliveryTips:
 
 致 **{{insurerName | blank}}** 理赔部 / 消费者权益保护部：
 
-本人 **{{insuredName | blank}}** 系贵司承保的 **{{productName | blank}}**（保单号：{{policyNo | blank}}）之投保人/被保险人。本人已于 **{{claimDate | blank}}** 依约提交理赔申请，涉及争议保额/理赔金额人民币 **{{answers.claimAmount}} 元**。
+本人 **{{insuredName | blank}}** 系贵司承保的 **{{productName | blank}}**（保单号：{{policyNo | blank}}）之投保人/被保险人。本人已于 **{{claimDate | blank}}** 依约提交理赔申请{{#if answers.claimAmount}}，涉及争议保额/理赔金额人民币 **{{answers.claimAmount}} 元**{{/if}}{{#if answers.repairCost}}，涉及争议定损/治疗赔偿金额人民币 **{{answers.repairCost}} 元**{{/if}}。
 
-针对贵司近期口头推诿、逾期未核定或出具的拒赔意见，本人依法提出正式异议，并提请贵司严格核查《中华人民共和国保险法》以下强制性规定：
+针对贵司近期口头推诿、逾期未核定或出具的拒赔意见，本人依法提出正式异议，并提请贵司严格核查以下事实与法定诉求：
 
 {{calcSummary}}
 
-依据《中华人民共和国保险法》{{citedArticles}} 之规定，现要求贵司于收到本函之日起 **5 个工作日内** 履行以下法定义务：
+依据{{citedArticles}}之规定，现要求贵司于收到本函之日起 **5 个工作日内** 履行以下法定义务：
 1. 若尚未作出书面核定，请立即依法在法定三十日核定期限内作出正式核定；若坚持拒赔，请依法在三日内向本人出具**加盖公章的书面《拒绝赔偿/给付保险金通知书》**并逐项列明法律及事实依据；
 2. 由贵司高级理赔核定及消保部门对本案重新复核，并依法履行保险金赔付义务。
 

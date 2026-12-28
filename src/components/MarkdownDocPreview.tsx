@@ -57,9 +57,35 @@ export function MarkdownDocPreview({ markdown }: MarkdownDocPreviewProps) {
       continue;
     }
 
+    if (line.startsWith('### ')) {
+      blocks.push(
+        <h3
+          key={i}
+          className="mt-4 mb-1.5 text-sm font-bold text-[var(--ink-1)]"
+        >
+          {line.slice(4).trim()}
+        </h3>,
+      );
+      i++;
+      continue;
+    }
+
     if (line === '---') {
       blocks.push(
         <hr key={i} className="my-5 border-[var(--border-strong)]" />,
+      );
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('>')) {
+      blocks.push(
+        <blockquote
+          key={i}
+          className="my-3 rounded-r-xl border-l-4 border-[var(--accent)] bg-[var(--surface-subtle)] px-4 py-2.5 text-sm leading-7 text-[var(--ink-1)]"
+        >
+          {renderInlineBold(line.replace(/^>\s?/, '').trim())}
+        </blockquote>,
       );
       i++;
       continue;

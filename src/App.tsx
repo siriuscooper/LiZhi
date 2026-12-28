@@ -28,6 +28,7 @@ import {
 import { knowledge } from './data/knowledge';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { LawCard } from './components/LawCard';
 import { WorkbenchSkeleton } from './components/WorkbenchSkeleton';
 
@@ -178,14 +179,25 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  // React 真正完成首屏 DOM 提交后再清理内联骨架样式与深链接标记，杜绝卸载瞬间无样式闪烁
   useEffect(() => {
-    const onHashChange = () => {
+    document.getElementById('lz-boot-style')?.remove();
+    delete document.documentElement.dataset.lzMode;
+  }, []);
+
+  // 同时监听 popstate 与 hashchange，确保 pushState 下浏览器前进/后退与手机左滑返回 100% 同步
+  useEffect(() => {
+    const syncFromLocation = () => {
       setActiveScenario(resolveScenarioFromHash());
       setShowAntiFraudHub(resolveAntiFraudHubFromHash());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   // 桌面端 Cmd+K / Ctrl+K 快捷聚焦搜索框
@@ -362,48 +374,49 @@ export function App() {
 
       {/* 主内容区 */}
       <main className="flex-1">
-        {activeScenario ? (
-          <Suspense
-            fallback={
-              <WorkbenchSkeleton
-                variant={
-                  activeScenario.category === 'antifraud'
-                    ? 'antifraud'
-                    : 'scenario'
-                }
-              />
-            }
-          >
-            {activeScenario.category === 'antifraud' ? (
-              <AntiFraudWorkbench
-                key={activeScenario.id}
-                bundle={knowledge}
-                scenario={activeScenario}
+        <ErrorBoundary onReset={closeScenario}>
+          {activeScenario ? (
+            <Suspense
+              fallback={
+                <WorkbenchSkeleton
+                  variant={
+                    activeScenario.category === 'antifraud'
+                      ? 'antifraud'
+                      : 'scenario'
+                  }
+                />
+              }
+            >
+              {activeScenario.category === 'antifraud' ? (
+                <AntiFraudWorkbench
+                  key={activeScenario.id}
+                  bundle={knowledge}
+                  scenario={activeScenario}
+                  largeText={antiFraudLargeText}
+                  onToggleLargeText={toggleAntiFraudLargeText}
+                  onBackToHub={openAntiFraudHub}
+                  onBackHome={closeScenario}
+                />
+              ) : (
+                <ScenarioWorkbench
+                  key={activeScenario.id}
+                  bundle={knowledge}
+                  scenario={activeScenario}
+                  onBack={closeScenario}
+                />
+              )}
+            </Suspense>
+          ) : showAntiFraudHub ? (
+            <Suspense fallback={<WorkbenchSkeleton variant="antifraud" />}>
+              <AntiFraudHub
+                scenarios={antiFraudScenarios}
                 largeText={antiFraudLargeText}
                 onToggleLargeText={toggleAntiFraudLargeText}
-                onBackToHub={openAntiFraudHub}
+                onSelectScenario={openScenario}
                 onBackHome={closeScenario}
               />
-            ) : (
-              <ScenarioWorkbench
-                key={activeScenario.id}
-                bundle={knowledge}
-                scenario={activeScenario}
-                onBack={closeScenario}
-              />
-            )}
-          </Suspense>
-        ) : showAntiFraudHub ? (
-          <Suspense fallback={<WorkbenchSkeleton variant="antifraud" />}>
-            <AntiFraudHub
-              scenarios={antiFraudScenarios}
-              largeText={antiFraudLargeText}
-              onToggleLargeText={toggleAntiFraudLargeText}
-              onSelectScenario={openScenario}
-              onBackHome={closeScenario}
-            />
-          </Suspense>
-        ) : (
+            </Suspense>
+          ) : (
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-11">
             {/* Hero + 大白话搜索框 */}
             <section className="mx-auto max-w-3xl text-center">
@@ -811,6 +824,7 @@ export function App() {
             )}
           </div>
         )}
+        </ErrorBoundary>
       </main>
 
       {/* 底部免责与开源合规信息（留足 Safe Area 底部空间，提供显式 AGPL-3.0 源码与纠错入口） */}
@@ -859,20 +873,24 @@ export function App() {
       </footer>
 
       {showLawLibrary && (
-        <Suspense fallback={null}>
-          <LawLibraryModal
-            bundle={knowledge}
-            onClose={() => setShowLawLibrary(false)}
-          />
-        </Suspense>
+        <ErrorBoundary onReset={() => setShowLawLibrary(false)}>
+          <Suspense fallback={null}>
+            <LawLibraryModal
+              bundle={knowledge}
+              onClose={() => setShowLawLibrary(false)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {showHotlines && (
-        <Suspense fallback={null}>
-          <HotlineModal
-            hotlines={knowledge.hotlines}
-            onClose={() => setShowHotlines(false)}
-          />
-        </Suspense>
+        <ErrorBoundary onReset={() => setShowHotlines(false)}>
+          <Suspense fallback={null}>
+            <HotlineModal
+              hotlines={knowledge.hotlines}
+              onClose={() => setShowHotlines(false)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );

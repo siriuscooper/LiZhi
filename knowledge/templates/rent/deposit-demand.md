@@ -6,7 +6,6 @@ scenarioIds:
   - "scenario:rent:deposit-withheld"
   - "scenario:rent:early-termination-penalty"
   - "scenario:rent:sublandlord-runaway"
-  - "scenario:rent:renovation-hidden-costs"
 extraFields:
   - key: "tenantName"
     label: "承租人姓名（你的姓名）"
@@ -32,7 +31,7 @@ deliveryTips:
 
 致 **{{landlordName | blank}}**：
 
-本人 **{{tenantName | blank}}** 承租的位于 **{{propertyAddress | blank}}** 的房屋，现就租赁款项退还/违约金结算事宜正式发函通知如下：
+本人 **{{tenantName | blank}}** 承租的位于 **{{propertyAddress | blank}}** 的房屋（退房/交接日期：**{{checkoutDate | blank}}**），现就租赁款项退还/违约金结算事宜正式发函通知如下：
 
 {{calcSummary}}
 

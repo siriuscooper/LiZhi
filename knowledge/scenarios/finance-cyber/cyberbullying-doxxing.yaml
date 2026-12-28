@@ -139,4 +139,4 @@ actionSteps:
     level: "legal"
     title: "互联网法院线上起诉：先申请披露匿名账号实名信息，再追加真身索赔与公开道歉"
     description: "微信搜「人民法院在线服务」或北京/杭州/广州互联网法院小程序，全流程手机线上起诉维权。"
-    templateIds: ["tpl:finance-cyber:platform-takedown-notice", "tpl:consumer:small-claim"]
+    templateIds: ["tpl:finance-cyber:tort-small-claim"]

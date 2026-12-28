@@ -40,6 +40,24 @@ function resolvePath(pathStr: string, data: Record<string, unknown>): unknown {
   return cur;
 }
 
+function formatCitedArticles(citedLaws: LawArticle[]): string {
+  if (citedLaws.length === 0) return '相关法律法规规定';
+  const grouped = new Map<string, string[]>();
+  for (const law of citedLaws) {
+    const embedded = law.article.trim().match(/^《([^》]+)》\s*(.+)$/);
+    const title = embedded ? embedded[1].trim() : law.lawTitle;
+    const art = embedded ? embedded[2].trim() : law.article.trim();
+    const list = grouped.get(title) ?? [];
+    if (!list.includes(art)) {
+      list.push(art);
+    }
+    grouped.set(title, list);
+  }
+  return Array.from(grouped.entries())
+    .map(([title, articles]) => `《${title}》${articles.join('、')}`)
+    .join('、');
+}
+
 export function renderDocumentMarkdown(ctx: RenderContext): string {
   const {
     answers,
@@ -57,11 +75,8 @@ export function renderDocumentMarkdown(ctx: RenderContext): string {
     mergedFields[f.key] = (extraFields[f.key] ?? f.defaultValue ?? '').trim();
   }
 
-  // 构建法条引用列表文本
-  const citedArticles =
-    citedLaws.length > 0
-      ? citedLaws.map((a) => a.article).join('、')
-      : '相关条款';
+  // 构建按法典归类的权威法条引用文本（杜绝跨法律张冠李戴）
+  const citedArticles = formatCitedArticles(citedLaws);
 
   // 构建精算明细文本
   const calcSummary =
@@ -95,6 +110,7 @@ export function renderDocumentMarkdown(ctx: RenderContext): string {
     citedArticles,
     calcSummary,
     evidenceTable,
+    grandTotal: formatYuan(grandTotal),
     today: getTodayZh(),
   };
 
@@ -135,6 +151,7 @@ export function renderDocumentMarkdown(ctx: RenderContext): string {
 export function markdownToPlainText(md: string): string {
   return md
     .replace(/^#{1,3}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/^\|\s*:?-+:?\s*\|.*$/gm, '')
     .replace(/^\|(.+)\|$/gm, (_m, row: string) =>
@@ -206,19 +223,40 @@ export async function downloadAsDocx(title: string, markdown: string): Promise<v
       continue;
     }
 
+    if (line.startsWith('### ')) {
+      paragraphs.push(
+        new Paragraph({
+          heading: HeadingLevel.HEADING_3,
+          spacing: { before: 180, after: 80 },
+          children: [
+            new TextRun({
+              text: line.slice(4).trim(),
+              bold: true,
+              size: 24,
+              font: 'SimSun',
+            }),
+          ],
+        }),
+      );
+      continue;
+    }
+
     if (line === '---') {
       continue;
     }
 
+    const isBlockquote = line.startsWith('>');
+    const normalizedLine = isBlockquote ? line.replace(/^>\s?/, '').trim() : line;
+
     // 解析行内 **粗体**
-    const cleanLine = line.startsWith('|')
-      ? line
+    const cleanLine = normalizedLine.startsWith('|')
+      ? normalizedLine
           .replace(/^\|/, '')
           .replace(/\|$/, '')
           .split('|')
           .map((c) => c.trim())
           .join('    ')
-      : line;
+      : normalizedLine;
 
     if (/^:?-+:?(\s+:?-+:?)*$/.test(cleanLine)) continue;
 
@@ -248,6 +286,7 @@ export async function downloadAsDocx(title: string, markdown: string): Promise<v
 
     paragraphs.push(
       new Paragraph({
+        indent: isBlockquote ? { left: 420 } : undefined,
         spacing: { line: 360, after: 120 },
         children: runs,
       }),
@@ -281,5 +320,6 @@ export async function downloadAsDocx(title: string, markdown: string): Promise<v
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  // 延迟释放 Blob URL，避免 iOS Safari 同步撤销导致下载中断
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

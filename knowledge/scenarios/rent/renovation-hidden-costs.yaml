@@ -145,7 +145,7 @@ actionSteps:
     level: "negotiate"
     title: "发书面异议函拒绝恶意增项，正式催告 3 日内按原约复工"
     description: "用书面催告锁定对方违约责任和逾期天数起算点。"
-    templateIds: ["tpl:rent:deposit-demand"]
+    templateIds: ["tpl:rent:renovation-demand"]
   - step: 2
     level: "complaint"
     title: "向装修公司注册地 12315 + 12345 住建部门同步实名举报"

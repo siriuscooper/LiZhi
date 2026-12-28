@@ -37,7 +37,7 @@ deliveryTips:
 
 本人 **{{consumerName | blank}}** 于贵司处消费购买 **{{productDesc | blank}}**（订单/卡号：{{orderNo | blank}}），涉及金额人民币 **{{answers.paidAmount}} 元**。
 
-贵司目前存在侵害消费者合法权益的违约/欺诈情形。依据《中华人民共和国消费者权益保护法》{{citedArticles}} 之规定：
+贵司目前存在侵害消费者合法权益的违约/欺诈情形。依据{{citedArticles}}之规定：
 
 {{calcSummary}}
 

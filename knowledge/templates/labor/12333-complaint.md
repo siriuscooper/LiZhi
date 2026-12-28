@@ -39,7 +39,7 @@ deliveryTips:
 
 ## 投诉事实与请求
 
-本人在被投诉单位工作期间{{#if answers.monthsWorked}}（累计工作 **{{answers.monthsWorked}} 个月**）{{/if}}{{#if answers.monthlySalary}}，月均税前工资约为 **{{answers.monthlySalary}} 元**{{/if}}。现被投诉单位存在严重违反国家劳动保障法律法规（{{citedArticles}}）的违法用工行为：
+本人在被投诉单位工作期间{{#if answers.monthsWorked}}（累计工作 **{{answers.monthsWorked}} 个月**）{{/if}}{{#if answers.monthlySalary}}，月均税前工资约为 **{{answers.monthlySalary}} 元**{{/if}}。现被投诉单位存在严重违反{{citedArticles}}等国家劳动保障法律法规的违法用工行为：
 
 {{calcSummary}}
 

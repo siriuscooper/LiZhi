@@ -18,7 +18,9 @@ export function LawCard({ article, defaultExpanded = false }: LawCardProps) {
           <span className="inline-flex items-start gap-1.5 rounded-md bg-[var(--accent-tint)] px-2.5 py-1 text-xs leading-snug font-semibold text-[var(--accent-text)]">
             <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span className="break-words">
-              《{article.lawShortTitle}》{article.article}
+              {article.article.trim().startsWith('《')
+                ? article.article
+                : `《${article.lawShortTitle}》${article.article}`}
             </span>
           </span>
           <span className="text-xs text-[var(--ink-3)]">
@@ -50,7 +52,9 @@ export function LawCard({ article, defaultExpanded = false }: LawCardProps) {
         <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5 text-sm leading-7 text-[var(--ink-2)]">
           <div className="mb-1.5 flex flex-col gap-1 text-xs text-[var(--ink-3)] sm:flex-row sm:items-center sm:justify-between">
             <span className="break-words">
-              《{article.lawTitle}》{article.article} 原文
+              {article.article.trim().startsWith('《')
+                ? `${article.article} 原文`
+                : `《${article.lawTitle}》${article.article} 原文`}
             </span>
             <a
               href={article.sourceUrl}

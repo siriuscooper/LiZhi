@@ -32,6 +32,7 @@ import {
   type PhoneGroupId,
 } from '../data/antifraudData';
 import { generateFamilyAntiFraudPoster } from '../utils/posterGenerator';
+import { copyTextSafely } from '../utils/clipboard';
 import { PosterModal } from './PosterModal';
 
 interface AntiFraudHubProps {
@@ -139,12 +140,10 @@ export function AntiFraudHub({
   };
 
   const handleCopyNumber = async (key: string, num: string) => {
-    try {
-      await navigator.clipboard.writeText(num);
+    const ok = await copyTextSafely(num);
+    if (ok) {
       setCopiedKey(key);
       setTimeout(() => setCopiedKey((cur) => (cur === key ? null : cur)), 1800);
-    } catch {
-      // ignore
     }
   };
 
@@ -156,11 +155,13 @@ export function AntiFraudHub({
         await navigator.share({ title: '理直 · 全民反诈防骗急救专题', text: shareText, url });
         return;
       }
-      await navigator.clipboard.writeText(shareText);
+    } catch {
+      // 用户取消系统分享或不支持，降级为安全复制
+    }
+    const ok = await copyTextSafely(shareText);
+    if (ok) {
       setSharedCopied(true);
       setTimeout(() => setSharedCopied(false), 2200);
-    } catch {
-      // ignore cancelled share
     }
   };
 

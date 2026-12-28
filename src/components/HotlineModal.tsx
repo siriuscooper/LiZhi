@@ -13,6 +13,7 @@ import {
   ANTIFRAUD_PHONE_GROUPS,
   INSURER_PHONE_GROUP,
 } from '../data/antifraudData';
+import { copyTextSafely } from '../utils/clipboard';
 
 interface HotlineModalProps {
   hotlines: HotlineItem[];
@@ -70,10 +71,19 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
     })).filter((g) => g.entries.length > 0);
   }, [filter]);
 
+  const visibleInstitutionCount = useMemo(
+    () => visibleInstitutions.reduce((sum, g) => sum + g.entries.length, 0),
+    [visibleInstitutions],
+  );
+
+  const hasFilter = filter.trim().length > 0;
+
   const handleCopy = async (id: string, num: string) => {
-    await navigator.clipboard.writeText(num);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
+    const ok = await copyTextSafely(num);
+    if (ok) {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
+    }
   };
 
   return (
@@ -141,7 +151,7 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
                   : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'
               }`}
             >
-              政府与监管热线 ({hotlines.length})
+              政府与监管热线 ({hasFilter ? visibleRegulatory.length : hotlines.length})
             </button>
             <button
               type="button"
@@ -154,7 +164,7 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
                   : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'
               }`}
             >
-              银行 / 保险 / 快递 / 航司 ({totalInstitutionCount})
+              银行 / 保险 / 快递 / 航司 ({hasFilter ? visibleInstitutionCount : totalInstitutionCount})
             </button>
           </div>
 
@@ -270,7 +280,22 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
               })
             ) : (
               <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-8 text-center text-sm text-[var(--ink-2)]">
-                未找到匹配「{filter}」的监管热线，可切换至「银行/保险/快递/航司」标签查看，或拨打 12345 咨询转办。
+                <p>
+                  未在监管热线中找到「{filter}」。
+                </p>
+                {visibleInstitutionCount > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('institutions')}
+                    className="mt-3 inline-flex min-h-[40px] items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--accent-hover)] sm:text-sm"
+                  >
+                    在「银行/保险/快递/航司」中找到 {visibleInstitutionCount} 条匹配，立即查看 →
+                  </button>
+                ) : (
+                  <p className="mt-1.5 text-xs text-[var(--ink-3)]">
+                    可尝试更换关键词，或拨打 12345 政务便民热线咨询转办。
+                  </p>
+                )}
               </div>
             )
           ) : visibleInstitutions.length > 0 ? (
@@ -334,7 +359,22 @@ export function HotlineModal({ hotlines, onClose }: HotlineModalProps) {
             ))
           ) : (
             <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-8 text-center text-sm text-[var(--ink-2)]">
-              未找到匹配「{filter}」的银行、保险或平台电话，可切回「政府与监管热线」查询。
+              <p>
+                未在银行、保险或平台直拨中找到「{filter}」。
+              </p>
+              {visibleRegulatory.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('regulatory')}
+                  className="mt-3 inline-flex min-h-[40px] items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--accent-hover)] sm:text-sm"
+                >
+                  在「政府与监管热线」中找到 {visibleRegulatory.length} 条匹配，立即查看 →
+                </button>
+              ) : (
+                <p className="mt-1.5 text-xs text-[var(--ink-3)]">
+                  可尝试输入更短关键词（如「工行」「人保」「12315」）。
+                </p>
+              )}
             </div>
           )}
         </div>

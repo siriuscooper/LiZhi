@@ -56,13 +56,17 @@ export function loadTemplates(): Promise<DocumentTemplate[]> {
     return Promise.resolve(knowledge.templates);
   }
   if (!templatesPromise) {
-    templatesPromise = import('../generated/knowledge-templates.json').then(
-      (mod) => {
+    templatesPromise = import('../generated/knowledge-templates.json')
+      .then((mod) => {
         const list = (mod.default ?? mod) as unknown as DocumentTemplate[];
         knowledge.templates = list;
         return list;
-      },
-    );
+      })
+      .catch((err) => {
+        // 弱网或离线加载失败后立即重置缓存，避免后续重试永久死锁
+        templatesPromise = null;
+        throw err;
+      });
   }
   return templatesPromise;
 }

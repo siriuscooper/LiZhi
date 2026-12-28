@@ -4,7 +4,6 @@ title: "车险「代位追偿申请书」与「定损核损异议函」"
 level: "negotiate"
 scenarioIds:
   - "scenario:insurance:motor-claim-subrogation"
-  - "scenario:insurance:motor-carpool-and-nonmedicare"
 extraFields:
   - key: "ownerName"
     label: "被保险人（车主）姓名（留空手写）"

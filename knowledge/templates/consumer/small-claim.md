@@ -1,6 +1,6 @@
 ---
 id: "tpl:consumer:small-claim"
-title: "民事起诉状（消费维权 / 预付卡退费 · 互联网/小额诉讼版）"
+title: "民事起诉状（消费、合同与网络服务纠纷 · 互联网/小额诉讼版）"
 level: "legal"
 scenarioIds:
   - "scenario:consumer:prepaid-refund"
@@ -17,12 +17,16 @@ scenarioIds:
   - "scenario:consumer:matchmaking-emotion-scam"
   - "scenario:insurance:motor-tongchou-scam"
   - "scenario:digital:telecom-portability"
+  - "scenario:digital:telecom-broadband-and-card-lock"
   - "scenario:digital:express-loss-valuation"
   - "scenario:digital:secondhand-refund-abuse"
+  - "scenario:digital:flight-delay-overbooking"
   - "scenario:digital:flight-hotel-refund"
   - "scenario:digital:ridehailing-overcharge-ban"
   - "scenario:digital:powerbank-recall-overcharge"
   - "scenario:finance-cyber:bank-fee-and-wealth-mis-selling"
+  - "scenario:finance-cyber:credit-report-and-card-cap"
+  - "scenario:finance-cyber:game-account-ban"
 extraFields:
   - key: "consumerName"
     label: "原告姓名（留空手写）"
@@ -41,7 +45,7 @@ extraFields:
     label: "被告统一社会信用代码"
     optional: true
   - key: "productDesc"
-    label: "涉案商品或服务名称"
+    label: "涉案商品、服务或合同事项名称"
     optional: true
   - key: "courtName"
     label: "管辖法院（互联网法院或被告住所地基层法院）"
@@ -56,7 +60,7 @@ deliveryTips:
 
 ## 诉讼请求
 
-依据《中华人民共和国消费者权益保护法》{{citedArticles}} 之规定，原告请求贵院依法判令：
+依据{{citedArticles}}之规定，原告请求贵院依法判令：
 
 {{calcSummary}}
 
@@ -64,9 +68,9 @@ deliveryTips:
 
 ## 事实与理由
 
-原告向被告购买或委托提供 **{{productDesc | blank}}**{{#if answers.paidAmount}}，并依约支付费用人民币 **{{answers.paidAmount}} 元**{{/if}}。交易及履约过程中，被告存在违约、未按约提供服务、限赔未提示或欺诈侵害原告合法权益的违法行为，经原告多次交涉与投诉仍拒不依法退赔。
+原告与被告存在消费、网络或相关服务合同法律关系，涉及事项为 **{{productDesc | blank}}**{{#if answers.paidAmount}}，并依约支付费用人民币 **{{answers.paidAmount}} 元**{{/if}}。在交易及履约过程中，被告存在违约、未按约提供服务、违规扣费/封禁、拒不更正错误记录、限赔未提示或欺诈等侵害原告合法权益的违法行为，经原告多次交涉与投诉仍拒不依法退赔整改。
 
-为维护消费者合法权益，现依法向贵院提起民事诉讼，恳请贵院依法支持原告的全部诉讼请求！
+为维护自身合法权益，现依法向贵院提起民事诉讼，恳请贵院依法支持原告的全部诉讼请求！
 
 此致
 

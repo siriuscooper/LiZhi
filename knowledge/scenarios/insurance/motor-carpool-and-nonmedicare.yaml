@@ -126,9 +126,9 @@ evidences:
 actionSteps:
   - step: 1
     level: "negotiate"
-    title: "提交证据向保司申请复核（同步拨打总公司官方客服（人保 95518 / 平安 95511 / 太平洋 95500 / 国寿 95519 / 泰康 95522 / 新华 95567 / 众安 1010-9955 等） 拿投诉流水号）"
+    title: "提交证据向保司申请复核（同步拨打总公司官方客服（人保 95518 / 平安 95511 / 太平洋 95500 / 国寿 95519 / 泰康 95522 / 新华 95567 / 众安 1010-9955 等）拿投诉流水号）"
     description: "附上低频顺风车流水或非医保免责未明确说明异议函，先在总公司留存投诉流水号。"
-    templateIds: ["tpl:insurance:motor-subrogation-apply"]
+    templateIds: ["tpl:insurance:reconsider-letter"]
   - step: 2
     level: "complaint"
     title: "凭总公司投诉流水号向 12378 实名投诉"

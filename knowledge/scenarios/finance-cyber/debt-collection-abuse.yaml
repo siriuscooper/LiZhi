@@ -147,4 +147,4 @@ actionSteps:
     level: "legal"
     title: "涉威胁人身安全/假公检法直接报 110；情节严重向法院起诉隐私权与个人信息侵权"
     description: "遇上门威胁、泼漆、伪造传票立刻打 110 索要《受案回执》；造成严重工作生活损害的，依法起诉追究放贷机构与催收公司连带侵权责任。"
-    templateIds: ["tpl:finance-cyber:debt-collection-complaint", "tpl:consumer:small-claim"]
+    templateIds: ["tpl:finance-cyber:tort-small-claim"]

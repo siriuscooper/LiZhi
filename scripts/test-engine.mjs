@@ -293,11 +293,64 @@ for (const sc of bundle.scenarios) {
       checkedEvidences: sc.evidences.slice(0, 1),
     });
     assert.ok(!md.includes('{{'), `模板 ${tid} 在场景 ${sc.id} 下存在未解析占位符`);
+    assert.ok(!md.includes('《《') && !md.includes('》》'), `模板 ${tid} 在场景 ${sc.id} 下出现重复书名号`);
+    assert.ok(
+      !/》\s*《[^》]+》\s*第/.test(md) || md.includes('》、《'),
+      `模板 ${tid} 在场景 ${sc.id} 下书名号拼接异常`,
+    );
+    assert.ok(
+      !/(\*\*\s*(元|个月|天|年|%|倍|日)\*\*|人民币\s*\*{0,2}\s*元|共计\s*\*{0,2}\s*元)/.test(md),
+      `模板 ${tid} 在场景 ${sc.id} 下出现空变量孤立单位`,
+    );
+    assert.ok(
+      !/\b(NaN|undefined|null)\b|\[object Object\]/.test(md),
+      `模板 ${tid} 在场景 ${sc.id} 下包含脏字面量`,
+    );
     assert.ok(markdownToPlainText(md).length > 80);
     renderedCount++;
   }
 }
-console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCount} 条首步保障（含 ${branchedCount} 个事前/补救双分支） × ${scriptCount} 条对峙话术 × ${renderedCount} 次模板渲染零残留占位符通过`);
+
+// 校验全部模板 extraFields 双向一致（杜绝用户白填未引用字段或正文引用未定义字段）
+const builtinTplVars = new Set(['citedArticles', 'calcSummary', 'evidenceTable', 'grandTotal', 'today']);
+for (const tpl of bundle.templates) {
+  const declared = new Set(tpl.extraFields.map((f) => f.key));
+  const used = new Set();
+  for (const m of tpl.body.matchAll(/\{\{(?:#if\s+!?)?\s*([a-zA-Z0-9_.]+)(?:\s*\|[^}]+)?\}\}/g)) {
+    const key = m[1];
+    if (key.startsWith('answers.') || builtinTplVars.has(key)) continue;
+    used.add(key);
+    assert.ok(declared.has(key), `模板 ${tpl.id} 正文引用了未声明的字段 {{${key}}}`);
+  }
+  for (const f of tpl.extraFields) {
+    assert.ok(used.has(f.key), `模板 ${tpl.id} 的输入框 "${f.key}" 在正文从未引用`);
+  }
+}
+
+// 校验全站精算器在 0 / 负数 / NaN / 超大数等极端输入下绝不出现 NaN / Infinity / 负数
+const allCalcIds = [...new Set(bundle.scenarios.flatMap((s) => s.outcomes.map((o) => o.calculatorId)).filter(Boolean))];
+for (const cid of allCalcIds) {
+  for (const val of [0, -500, '', Number.NaN, 99999999]) {
+    const fakeAns = new Proxy({}, { get: (_t, prop) => (prop === 'pbIssueType' ? 'fake_3c_fraud' : val) });
+    for (const line of runCalculator(cid, fakeAns)) {
+      assert.ok(Number.isFinite(line.amount) && line.amount >= 0, `精算器 ${cid} 在输入 ${String(val)} 时产出异常金额 ${line.amount}`);
+      assert.ok(!/NaN|Infinity|undefined/.test(`${line.label} ${line.formula} ${line.note ?? ''}`), `精算器 ${cid} 文案出现 NaN/Infinity`);
+    }
+  }
+}
+
+// 校验全库零孤儿法条、孤儿模板与孤儿案例
+const usedLawIds = new Set(bundle.scenarios.flatMap((s) => s.lawRefs));
+const unusedLaws = bundle.articles.filter((a) => !usedLawIds.has(a.id));
+assert.equal(unusedLaws.length, 0, `发现未绑定任何场景的孤儿法条: ${unusedLaws.map((a) => a.id).join(', ')}`);
+const usedTplIds = new Set(bundle.scenarios.flatMap((s) => s.actionSteps.flatMap((st) => st.templateIds)));
+const unusedTpls = bundle.templates.filter((t) => !usedTplIds.has(t.id));
+assert.equal(unusedTpls.length, 0, `发现未绑定任何场景的孤儿模板: ${unusedTpls.map((t) => t.id).join(', ')}`);
+const usedCaseIds = new Set(bundle.scenarios.flatMap((s) => s.caseRefs));
+const unusedCases = bundle.cases.filter((c) => !usedCaseIds.has(c.id));
+assert.equal(unusedCases.length, 0, `发现未绑定任何场景的孤儿案例: ${unusedCases.map((c) => c.id).join(', ')}`);
+
+console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCount} 条首步保障（含 ${branchedCount} 个事前/补救双分支） × ${scriptCount} 条对峙话术 × ${renderedCount} 次模板渲染零残留/零错引通过`);
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
 console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);

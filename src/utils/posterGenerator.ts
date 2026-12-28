@@ -218,13 +218,15 @@ export function generateFamilyAntiFraudPoster(): string {
     ctx.fillStyle = '#B91C1C';
     ctx.fillRect(0, 0, LOGICAL_WIDTH, headerH);
 
-    // 顶部胶囊徽标
-    drawRoundedRect(ctx, PAD_X, 34, 348, 42, 21);
+    // 顶部胶囊徽标（按文字实测宽度动态贴合，绝不溢边）
+    const topBadge = '理直 LiZhi · 全民反诈公益长图';
+    setFont(ctx, 21, 700);
+    const topBadgeW = Math.min(CONTENT_W, Math.ceil(ctx.measureText(topBadge).width) + 44);
+    drawRoundedRect(ctx, PAD_X, 34, topBadgeW, 42, 21);
     ctx.fillStyle = 'rgba(255,255,255,0.18)';
     ctx.fill();
-    setFont(ctx, 21, 700);
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText('理直 LiZhi · 全民反诈公益长图', PAD_X + 22, 44);
+    ctx.fillText(topBadge, PAD_X + 22, 44);
 
     setFont(ctx, 48, 800);
     ctx.fillStyle = '#FFFFFF';
@@ -423,10 +425,16 @@ export function generateScenarioAntiFraudPoster(
   });
 
   const phoneLayouts = phones.slice(0, 6).map((p) => {
+    const labelAlreadyHasNumber = p.label.includes(p.number);
+    const headFullText = labelAlreadyHasNumber
+      ? p.label
+      : `${p.label}：${p.number}`;
+    setFont(mctx, 25, 800);
+    const headLines = wrapText(mctx, headFullText, CONTENT_W - 56);
     setFont(mctx, 21, 400);
     const wLines = wrapText(mctx, p.when, CONTENT_W - 56);
-    const h = 20 + 36 + 8 + wLines.length * 29 + 18;
-    return { ...p, wLines, h };
+    const h = 20 + headLines.length * 34 + 8 + wLines.length * 29 + 18;
+    return { ...p, labelAlreadyHasNumber, headLines, wLines, h };
   });
 
   const secTitleH = 56;
@@ -467,12 +475,17 @@ export function generateScenarioAntiFraudPoster(
     ctx.fillStyle = '#991B1B';
     ctx.fillRect(0, 0, LOGICAL_WIDTH, headerH);
 
-    drawRoundedRect(ctx, PAD_X, 30, Math.min(CONTENT_W, 560), 40, 20);
+    const afBadgeText = `理直反诈专题 · ${audience}`;
+    setFont(ctx, 20, 700);
+    const afBadgeW = Math.min(
+      CONTENT_W,
+      Math.ceil(ctx.measureText(afBadgeText).width) + 40,
+    );
+    drawRoundedRect(ctx, PAD_X, 30, afBadgeW, 40, 20);
     ctx.fillStyle = 'rgba(255,255,255,0.18)';
     ctx.fill();
-    setFont(ctx, 20, 700);
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(`理直反诈专题 · ${audience}`, PAD_X + 20, 40);
+    ctx.fillText(afBadgeText, PAD_X + 20, 40);
 
     setFont(ctx, 40, 800);
     ctx.fillStyle = '#FFFFFF';
@@ -563,18 +576,26 @@ export function generateScenarioAntiFraudPoster(
       ctx.strokeStyle = p.urgent ? '#FCA5A5' : '#A7F3D0';
       ctx.stroke();
 
-      setFont(ctx, 26, 800);
-      ctx.fillStyle = p.urgent ? '#B91C1C' : '#065F46';
-      const labelText = `${p.label}：`;
-      ctx.fillText(labelText, PAD_X + 28, y + 20);
-      const labelW = ctx.measureText(labelText).width;
-      setFont(ctx, 28, 800, true);
-      ctx.fillStyle = '#111827';
-      ctx.fillText(p.number, PAD_X + 28 + labelW, y + 18);
+      let py = y + 20;
+      if (p.headLines.length === 1 && !p.labelAlreadyHasNumber) {
+        setFont(ctx, 25, 800);
+        ctx.fillStyle = p.urgent ? '#B91C1C' : '#065F46';
+        const labelText = `${p.label}：`;
+        ctx.fillText(labelText, PAD_X + 28, py);
+        const labelW = ctx.measureText(labelText).width;
+        setFont(ctx, 26, 800, true);
+        ctx.fillStyle = '#111827';
+        ctx.fillText(p.number, PAD_X + 28 + labelW, py - 1);
+        py += 34;
+      } else {
+        setFont(ctx, 25, 800);
+        ctx.fillStyle = p.urgent ? '#B91C1C' : '#065F46';
+        py = drawLines(ctx, p.headLines, PAD_X + 28, py, 34);
+      }
 
       setFont(ctx, 21, 400);
       ctx.fillStyle = '#374151';
-      drawLines(ctx, p.wLines, PAD_X + 28, y + 62, 29);
+      drawLines(ctx, p.wLines, PAD_X + 28, py + 8, 29);
       y += p.h + 12;
     }
     y += 18;
@@ -634,12 +655,21 @@ export function generateScenarioLegalPoster(
   const secTitleH = 54;
 
   const actionLayouts = actions.map((act, idx) => {
+    setFont(mctx, 19, 700);
+    const winLines = wrapText(mctx, act.window, CONTENT_W - 56);
     setFont(mctx, 24, 800);
     const tLines = wrapText(mctx, `${idx + 1}. ${act.title}`, CONTENT_W - 56);
     setFont(mctx, 20, 400);
     const dLines = wrapText(mctx, act.detail, CONTENT_W - 56);
-    const h = 20 + 30 + 8 + tLines.length * 33 + 8 + dLines.length * 29 + 20;
-    return { window: act.window, tLines, dLines, h };
+    const h =
+      20 +
+      winLines.length * 26 +
+      10 +
+      tLines.length * 33 +
+      8 +
+      dLines.length * 29 +
+      20;
+    return { winLines, tLines, dLines, h };
   });
 
   const warningLayouts = warnings.map((w, idx) => {
@@ -654,19 +684,20 @@ export function generateScenarioLegalPoster(
 
   const lawLayouts = topLaws.map((law) => {
     setFont(mctx, 22, 800);
-    const headLines = wrapText(
-      mctx,
-      `《${law.lawShortTitle}》${law.article}`,
-      CONTENT_W - 56,
-    );
+    const lawHeading = law.article.trim().startsWith('《')
+      ? law.article.trim()
+      : `《${law.lawShortTitle}》${law.article}`;
+    const headLines = wrapText(mctx, lawHeading, CONTENT_W - 56);
     setFont(mctx, 20, 400);
     const sumLines = wrapText(mctx, law.plainSummary, CONTENT_W - 56);
     const h = 20 + headLines.length * 30 + 6 + sumLines.length * 29 + 18;
     return { headLines, sumLines, h };
   });
 
-  let scriptLayout: { tag: string; sayLines: string[]; h: number } | null = null;
+  let scriptLayout: { tagLines: string[]; sayLines: string[]; h: number } | null = null;
   if (preferredScript) {
+    setFont(mctx, 20, 800);
+    const tagLines = wrapText(mctx, preferredScript.tag, CONTENT_W - 56);
     setFont(mctx, 21, 600);
     const sayLines = wrapText(
       mctx,
@@ -674,11 +705,19 @@ export function generateScenarioLegalPoster(
       CONTENT_W - 56,
     );
     scriptLayout = {
-      tag: preferredScript.tag,
+      tagLines,
       sayLines,
-      h: 22 + 32 + 10 + sayLines.length * 31 + 22,
+      h: 22 + tagLines.length * 28 + 10 + sayLines.length * 31 + 22,
     };
   }
+
+  setFont(mctx, 18, 400);
+  const legalFooterSubLines = wrapText(
+    mctx,
+    '纯前端本地生成零隐私上传 · 仅作公开法律科普参考，各地裁审口径可能存在差异 · siriuscooper.github.io/LiZhi',
+    CONTENT_W,
+  );
+  const footerH = 68 + legalFooterSubLines.length * 26 + 24;
 
   const actionsTotalH =
     secTitleH +
@@ -694,7 +733,6 @@ export function generateScenarioLegalPoster(
         28
       : 0;
   const scriptTotalH = scriptLayout ? secTitleH + scriptLayout.h + 28 : 0;
-  const footerH = 128;
 
   const totalH =
     headerH +
@@ -713,12 +751,17 @@ export function generateScenarioLegalPoster(
     ctx.fillStyle = '#1E3A5F';
     ctx.fillRect(0, 0, LOGICAL_WIDTH, headerH);
 
-    drawRoundedRect(ctx, PAD_X, 28, Math.min(CONTENT_W, 560), 38, 19);
+    const legalBadgeFull = `理直 LiZhi · ${badgeText}`;
+    setFont(ctx, 19, 700);
+    const legalBadgeW = Math.min(
+      CONTENT_W,
+      Math.ceil(ctx.measureText(legalBadgeFull).width) + 40,
+    );
+    drawRoundedRect(ctx, PAD_X, 28, legalBadgeW, 38, 19);
     ctx.fillStyle = 'rgba(255,255,255,0.16)';
     ctx.fill();
-    setFont(ctx, 19, 700);
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(`理直 LiZhi · ${badgeText}`, PAD_X + 20, 37);
+    ctx.fillText(legalBadgeFull, PAD_X + 20, 37);
 
     setFont(ctx, 38, 800);
     ctx.fillStyle = '#FFFFFF';
@@ -752,11 +795,12 @@ export function generateScenarioLegalPoster(
 
       setFont(ctx, 19, 700);
       ctx.fillStyle = isMissedBranch ? '#92400E' : '#065F46';
-      ctx.fillText(act.window, PAD_X + 28, y + 20);
+      let ay = drawLines(ctx, act.winLines, PAD_X + 28, y + 20, 26);
+      ay += 10;
 
       setFont(ctx, 24, 800);
       ctx.fillStyle = '#111827';
-      let ay = drawLines(ctx, act.tLines, PAD_X + 28, y + 54, 33);
+      ay = drawLines(ctx, act.tLines, PAD_X + 28, ay, 33);
       ay += 8;
       setFont(ctx, 20, 400);
       ctx.fillStyle = '#374151';
@@ -831,11 +875,12 @@ export function generateScenarioLegalPoster(
 
       setFont(ctx, 20, 800);
       ctx.fillStyle = '#065F46';
-      ctx.fillText(scriptLayout.tag, PAD_X + 28, y + 22);
+      let scy = drawLines(ctx, scriptLayout.tagLines, PAD_X + 28, y + 22, 28);
+      scy += 10;
 
       setFont(ctx, 21, 600);
       ctx.fillStyle = '#111827';
-      drawLines(ctx, scriptLayout.sayLines, PAD_X + 28, y + 62, 31);
+      drawLines(ctx, scriptLayout.sayLines, PAD_X + 28, scy, 31);
       y += scriptLayout.h + 28;
     }
 
@@ -851,10 +896,6 @@ export function generateScenarioLegalPoster(
     );
     setFont(ctx, 18, 400);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillText(
-      '纯前端本地生成零隐私上传 · 仅作公开法律科普参考，各地裁审口径可能存在差异 · siriuscooper.github.io/LiZhi',
-      PAD_X,
-      y + 68,
-    );
+    drawLines(ctx, legalFooterSubLines, PAD_X, y + 66, 26);
   });
 }

@@ -100,7 +100,7 @@ outcomes:
     when: "creditIssueType == 'credit_error_objection'"
     severity: "high"
     title: "免费走《征信业管理条例》第 25 条官方征信异议！法定 20 日内核查答复，绝不花钱找黑产洗白！"
-    description: "立刻登录央行征信中心官网（ipcrs.pbccrc.org.cn）或带身份证去当地人行网点免费提交个人征信异议，并同步向涉事总行官方客服 投诉留工单号，满 20 日拒不纠错直接拨打 12363 与 12378 督办！"
+    description: "立刻登录央行征信中心官网（ipcrs.pbccrc.org.cn）或带身份证去当地人行网点免费提交个人征信异议，并同步向涉事总行官方客服投诉留工单号，满 20 日拒不纠错直接拨打 12363 与 12378 督办！"
     lawRefs: ["law:crr:25", "law:bcp:24"]
     calculatorId: "credit-card-cap-check"
 
@@ -119,7 +119,7 @@ evidences:
     level: "required"
     howToCollect: "登录 ipcrs.pbccrc.org.cn 或工建农中招等大型银行 App「信用报告」入口免费查询下载。"
   - id: "ev-cc2-2"
-    name: "总行官方客服 正式投诉工单号、通话录音及未告知年费/已结清还款回单"
+    name: "总行官方客服正式投诉工单号、通话录音及未告知年费/已结清还款回单"
     purpose: "满足 12363/12378 监管前置条件，证明机构未尽告知义务或拒不履行 20 日核查纠错义务"
     level: "required"
     howToCollect: "致电银行总行客服明确声明「发起正式投诉并索要投诉工单编号」，全程录音备查。"
@@ -127,7 +127,7 @@ evidences:
 actionSteps:
   - step: 1
     level: "negotiate"
-    title: "向总行官方客服 提交书面《征信异议纠错 / 息费核减申请书》并记工单号"
+    title: "向总行官方客服提交书面《征信异议纠错 / 息费核减申请书》并记工单号"
     description: "明确援引《征信业管理条例》第 25 条与年化 24% 司法上限，要求总行消保专员限期回复。"
     templateIds: ["tpl:finance-cyber:credit-objection-appeal"]
   - step: 2
@@ -139,4 +139,4 @@ actionSteps:
     level: "legal"
     title: "银行确有错误仍拒不更正征信或违法收超高息费的，依法起诉主张更正、退费及赔偿"
     description: "凭 20 日异议核查回复函、账单与误报导致房贷拒批/加点损失证据向基层法院提起民事诉讼。"
-    templateIds: ["tpl:finance-cyber:bank-fee-wealth-complaint"]
+    templateIds: ["tpl:consumer:small-claim"]
