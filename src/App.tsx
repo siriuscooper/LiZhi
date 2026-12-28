@@ -18,6 +18,7 @@ import {
   ShoppingBag,
   Smartphone,
   Sparkles,
+  Sun,
   X,
 } from 'lucide-react';
 import {
@@ -26,6 +27,7 @@ import {
   REPO_URL,
 } from './config/repo';
 import { knowledge } from './data/knowledge';
+import { WARMTH_SEARCH_KEYWORDS } from './data/warmthData';
 import { searchKnowledge } from './engine/searchEngine';
 import type { Scenario } from './types/knowledge';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -53,11 +55,19 @@ const ScenarioWorkbench = lazy(() =>
     default: m.ScenarioWorkbench,
   })),
 );
+const WarmthHub = lazy(() =>
+  import('./components/WarmthHub').then((m) => ({ default: m.WarmthHub })),
+);
 
-const EXAMPLE_QUERIES: Array<{ text: string; isAntiFraud?: boolean }> = [
+const EXAMPLE_QUERIES: Array<{
+  text: string;
+  isAntiFraud?: boolean;
+  isWarmth?: boolean;
+}> = [
   { text: '父母被骗养老钱劝不住怎么办', isAntiFraud: true },
   { text: '百万保障扣费开屏幕共享手机黑屏', isAntiFraud: true },
   { text: '刷单邮寄黄金怎么紧急止付', isAntiFraud: true },
+  { text: '被公司打压低绩效开始怀疑自己怎么办', isWarmth: true },
   { text: '孩子领免费游戏皮肤被恐吓扫码', isAntiFraud: true },
   { text: 'AI换脸视频借钱或假退改签', isAntiFraud: true },
   { text: '高薪兼职借银行卡过账会犯帮信罪吗', isAntiFraud: true },
@@ -112,6 +122,11 @@ function resolveAntiFraudHubFromHash(): boolean {
   return window.location.hash === '#antifraud';
 }
 
+function resolveWarmthHubFromHash(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hash === '#warmth';
+}
+
 const ANTIFRAUD_LARGE_TEXT_KEY = 'lizhi:antifraudLargeText';
 
 export function App() {
@@ -123,6 +138,9 @@ export function App() {
   );
   const [showAntiFraudHub, setShowAntiFraudHub] = useState<boolean>(() =>
     resolveAntiFraudHubFromHash(),
+  );
+  const [showWarmthHub, setShowWarmthHub] = useState<boolean>(() =>
+    resolveWarmthHubFromHash(),
   );
   const [antiFraudLargeText, setAntiFraudLargeText] = useState<boolean>(() => {
     try {
@@ -149,6 +167,7 @@ export function App() {
 
   const openScenario = useCallback((sc: Scenario) => {
     setShowAntiFraudHub(false);
+    setShowWarmthHub(false);
     setActiveScenario(sc);
     const nextHash = `#scenario=${encodeURIComponent(sc.id)}`;
     if (window.location.hash !== nextHash) {
@@ -159,6 +178,7 @@ export function App() {
 
   const openAntiFraudHub = useCallback(() => {
     setActiveScenario(null);
+    setShowWarmthHub(false);
     setShowAntiFraudHub(true);
     if (window.location.hash !== '#antifraud') {
       window.history.pushState(null, '', '#antifraud');
@@ -166,9 +186,20 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openWarmthHub = useCallback(() => {
+    setActiveScenario(null);
+    setShowAntiFraudHub(false);
+    setShowWarmthHub(true);
+    if (window.location.hash !== '#warmth') {
+      window.history.pushState(null, '', '#warmth');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const closeScenario = useCallback(() => {
     setActiveScenario(null);
     setShowAntiFraudHub(false);
+    setShowWarmthHub(false);
     if (window.location.hash) {
       window.history.pushState(
         null,
@@ -190,6 +221,7 @@ export function App() {
     const syncFromLocation = () => {
       setActiveScenario(resolveScenarioFromHash());
       setShowAntiFraudHub(resolveAntiFraudHubFromHash());
+      setShowWarmthHub(resolveWarmthHubFromHash());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', syncFromLocation);
@@ -205,7 +237,7 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (activeScenario || showAntiFraudHub) {
+        if (activeScenario || showAntiFraudHub || showWarmthHub) {
           closeScenario();
         }
         setShowHotlines(false);
@@ -215,7 +247,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeScenario, showAntiFraudHub, closeScenario]);
+  }, [activeScenario, showAntiFraudHub, showWarmthHub, closeScenario]);
 
   const antiFraudScenarios = useMemo(
     () => knowledge.scenarios.filter((s) => s.category === 'antifraud'),
@@ -226,6 +258,12 @@ export function App() {
     () => searchKnowledge(knowledge, query),
     [query],
   );
+
+  const matchesWarmthQuery = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return false;
+    return WARMTH_SEARCH_KEYWORDS.some((kw) => q.includes(kw));
+  }, [query]);
 
   // 按普适度排序：独立「反诈与防骗」公益通栏大板块置顶 + 6 大维权领域 2x3 / 3x2 极致对称
   const orderedCategories = useMemo(() => {
@@ -416,6 +454,14 @@ export function App() {
                 onBackHome={closeScenario}
               />
             </Suspense>
+          ) : showWarmthHub ? (
+            <Suspense fallback={<WorkbenchSkeleton variant="warmth" />}>
+              <WarmthHub
+                scenarios={knowledge.scenarios}
+                onSelectScenario={openScenario}
+                onBackHome={closeScenario}
+              />
+            </Suspense>
           ) : (
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-11">
             {/* Hero + 大白话搜索框 */}
@@ -468,11 +514,16 @@ export function App() {
                     className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition active:scale-[0.98] ${
                       example.isAntiFraud
                         ? 'border-[var(--sig-danger-border)] bg-[var(--sig-danger-bg)] text-[var(--sig-danger-text)] hover:border-[var(--sig-danger)] hover:bg-[var(--sig-danger)] hover:text-white'
-                        : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-2)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]'
+                        : example.isWarmth
+                          ? 'border-[var(--sig-warm-border)] bg-[var(--sig-warm-bg)] text-[var(--sig-warm-text)] hover:border-[var(--sig-warm)] hover:bg-[var(--sig-warm)] hover:text-[var(--sig-warm-on)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-2)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]'
                     }`}
                   >
                     {example.isAntiFraud && (
                       <span className="mr-1 font-bold">反诈 ·</span>
+                    )}
+                    {example.isWarmth && (
+                      <span className="mr-1 font-bold">暖心 ·</span>
                     )}
                     {example.text}
                   </button>
@@ -483,6 +534,37 @@ export function App() {
             {/* ---------------- 搜索结果视图 ---------------- */}
             {isSearching ? (
               <section className="mx-auto mt-8 max-w-4xl space-y-6 sm:mt-10">
+                {matchesWarmthQuery && (
+                  <button
+                    type="button"
+                    onClick={openWarmthHub}
+                    className="flex w-full flex-col justify-between gap-3 rounded-2xl border border-[var(--sig-warm-border)] bg-[var(--sig-warm-bg)] p-4 text-left shadow-2xs transition hover:shadow-sm active:scale-[0.99] sm:flex-row sm:items-center sm:px-5"
+                  >
+                    <div className="flex items-start gap-3 sm:items-center">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sig-warm-icon-bg)] text-[var(--sig-warm-icon-on)]">
+                        <Sun className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-base font-extrabold text-[var(--ink-1)]">
+                            慢一点，你没有错 · 给陷入评价内耗的你
+                          </span>
+                          <span className="rounded-full bg-[var(--sig-warm-bg-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--sig-warm-text)]">
+                            温暖专题
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
+                          先歇一口气：这里有站在你这边的暖心宽慰、职场打压话术翻译机、找回自己的尺子，以及帮你卸掉恐慌的「最坏退路盘点」。
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl bg-[var(--sig-warm)] px-3.5 py-2 text-xs font-extrabold text-[var(--sig-warm-on)]">
+                      先去歇口气
+                      <ChevronRight className="h-4 w-4" />
+                    </span>
+                  </button>
+                )}
+
                 {searchResult.detectedMultiPoints && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-4 py-3 text-sm text-[var(--accent-text)]">
                     <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
@@ -587,7 +669,8 @@ export function App() {
                 )}
 
                 {searchResult.scenarios.length === 0 &&
-                  searchResult.articles.length === 0 && (
+                  searchResult.articles.length === 0 &&
+                  !matchesWarmthQuery && (
                     <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-8 text-center">
                       <p className="text-base font-semibold text-[var(--ink-1)]">
                         暂未匹配到「{query}」
@@ -642,35 +725,69 @@ export function App() {
 
                     if (isAntiFraud) {
                       return (
-                        <button
+                        <div
                           key={cat.id}
-                          type="button"
-                          onClick={openAntiFraudHub}
-                          className="col-span-2 flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--sig-danger-border)] border-l-4 border-l-[var(--sig-danger)] bg-[var(--sig-danger-bg)] p-4 text-left shadow-2xs transition hover:shadow-sm active:scale-[0.99] sm:col-span-3 sm:flex-row sm:items-center sm:px-5 sm:py-4"
+                          className="col-span-2 space-y-2.5 sm:col-span-3 sm:space-y-3"
                         >
-                          <div className="flex items-start gap-3 sm:items-center">
-                            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sig-danger)] text-white sm:mt-0 sm:h-11 sm:w-11">
-                              <CategoryIcon icon={cat.icon} className="h-5 w-5" />
-                            </span>
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-base font-extrabold text-[var(--ink-1)] sm:text-lg">
-                                  {cat.name}
-                                </span>
-                                <span className="rounded-full bg-[var(--sig-danger)] px-2.5 py-0.5 text-[11px] font-bold text-white">
-                                  独立大专题 · 全年龄看得懂 · 大字模式
-                                </span>
+                          <button
+                            type="button"
+                            onClick={openAntiFraudHub}
+                            className="flex w-full flex-col justify-between gap-2.5 rounded-2xl border border-[var(--sig-danger-border)] border-l-4 border-l-[var(--sig-danger)] bg-[var(--sig-danger-bg)] p-4 text-left shadow-2xs transition hover:shadow-sm active:scale-[0.99] sm:flex-row sm:items-center sm:px-5 sm:py-4"
+                          >
+                            <div className="flex items-start gap-3 sm:items-center">
+                              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sig-danger)] text-white sm:mt-0 sm:h-11 sm:w-11">
+                                <CategoryIcon icon={cat.icon} className="h-5 w-5" />
+                              </span>
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-base font-extrabold text-[var(--ink-1)] sm:text-lg">
+                                    {cat.name}
+                                  </span>
+                                  <span className="rounded-full border border-[var(--sig-danger-border)] bg-[var(--surface-card)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--sig-danger-text)]">
+                                    独立大专题 · 全年龄看得懂 · 大字模式
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
+                                  30 秒反诈照妖镜 · 黄金急救三板斧 · 银行/快递/运营商全套真实直拨电话本 · {count} 大高发骗局白话拆解
+                                </p>
                               </div>
-                              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
-                                30 秒反诈照妖镜 · 黄金急救三板斧 · 银行/快递/运营商全套真实直拨电话本 · {count} 大高发骗局白话拆解
-                              </p>
                             </div>
-                          </div>
-                          <div className="flex shrink-0 items-center justify-between gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3.5 py-2 text-xs font-extrabold text-white sm:justify-center">
-                            <span>进入反诈专属专题</span>
-                            <ChevronRight className="h-4 w-4" />
-                          </div>
-                        </button>
+                            <div className="flex shrink-0 items-center justify-between gap-1.5 rounded-xl bg-[var(--sig-danger)] px-3.5 py-2 text-xs font-extrabold text-white sm:justify-center">
+                              <span>进入反诈专属专题</span>
+                              <ChevronRight className="h-4 w-4" />
+                            </div>
+                          </button>
+
+                          {/* 紧贴反诈下方：林间鼠尾草色独立专题（无左侧警报竖条，低饱和松弛呼吸感，与反诈红及法典蓝彻底拉开） */}
+                          <button
+                            type="button"
+                            onClick={openWarmthHub}
+                            className="flex w-full flex-col justify-between gap-2.5 rounded-2xl border border-[var(--sig-warm-border)] bg-[var(--sig-warm-bg)] p-4 text-left shadow-2xs transition hover:border-[var(--sig-warm)] hover:shadow-sm active:scale-[0.99] sm:flex-row sm:items-center sm:px-5 sm:py-4"
+                          >
+                            <div className="flex items-start gap-3 sm:items-center">
+                              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sig-warm-icon-bg)] text-[var(--sig-warm-icon-on)] sm:mt-0 sm:h-11 sm:w-11">
+                                <Sun className="h-5 w-5" />
+                              </span>
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-base font-extrabold text-[var(--ink-1)] sm:text-lg">
+                                    慢一点，你没有错
+                                  </span>
+                                  <span className="rounded-full bg-[var(--sig-warm-bg-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--sig-warm-text)]">
+                                    温暖专题 · 走出评价内耗 · 心理托底
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
+                                  给在单一评价体系与职场打压中泄气的你：暖心宽慰 · 话术祛魅翻译机 · 找回自己的尺子 · 最坏退路盘点与劳动护身衔接
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex shrink-0 items-center justify-between gap-1.5 rounded-xl bg-[var(--sig-warm)] px-3.5 py-2 text-xs font-extrabold text-[var(--sig-warm-on)] shadow-2xs sm:justify-center">
+                              <span>先来歇口气</span>
+                              <ChevronRight className="h-4 w-4" />
+                            </div>
+                          </button>
+                        </div>
                       );
                     }
 

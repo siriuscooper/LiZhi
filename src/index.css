@@ -40,6 +40,17 @@
   --sig-warn-border: rgba(180, 83, 9, 0.24);
   --sig-warn-text: #92400e;
 
+  /* 林间鼠尾草（Warm Sage）：与反诈红(0°)与法典蓝(214°)彻底拉开，低饱和松弛治愈且全配对 WCAG AA/AAA */
+  --sig-warm: #3d6b45;
+  --sig-warm-hover: #305737;
+  --sig-warm-on: #ffffff;
+  --sig-warm-icon-bg: #d8ead9;
+  --sig-warm-icon-on: #25472b;
+  --sig-warm-bg: #f1f6f1;
+  --sig-warm-bg-soft: #dfece0;
+  --sig-warm-border: rgba(61, 107, 69, 0.24);
+  --sig-warm-text: #2c5233;
+
   --grabber: rgba(17, 24, 39, 0.22);
 }
 
@@ -80,6 +91,16 @@
     --sig-warn-bg: rgba(245, 158, 11, 0.12);
     --sig-warn-border: rgba(251, 191, 36, 0.28);
     --sig-warn-text: #fcd34d;
+
+    --sig-warm: #3d6b45;
+    --sig-warm-hover: #477a50;
+    --sig-warm-on: #ffffff;
+    --sig-warm-icon-bg: rgba(134, 197, 146, 0.18);
+    --sig-warm-icon-on: #a7d9b0;
+    --sig-warm-bg: rgba(74, 128, 84, 0.14);
+    --sig-warm-bg-soft: rgba(134, 197, 146, 0.18);
+    --sig-warm-border: rgba(134, 197, 146, 0.28);
+    --sig-warm-text: #a7d9b0;
 
     --grabber: rgba(255, 255, 255, 0.28);
   }

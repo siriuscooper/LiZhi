@@ -1,5 +1,6 @@
 import type { Category, LawArticle, Scenario } from '../types/knowledge';
 import type { ScenarioAntiFraudGuide } from '../data/antifraudData';
+import type { ComfortCard } from '../data/warmthData';
 import { stripInlineMarkdown } from '../components/InlineRichText';
 
 const LOGICAL_WIDTH = 900;
@@ -897,5 +898,156 @@ export function generateScenarioLegalPoster(
     setFont(ctx, 18, 400);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     drawLines(ctx, legalFooterSubLines, PAD_X, y + 66, 26);
+  });
+}
+
+/**
+ * 4. 暖心驿站 · 暖阳宽慰长图卡片（纯本地 Canvas 高清生成，适合保存留给自己或发给低谷中的朋友）
+ */
+export function generateWarmthCardPoster(card: ComfortCard): string {
+  const mctx = createMeasureContext();
+  const cardPadX = 44;
+  const innerW = CONTENT_W - cardPadX * 2;
+
+  setFont(mctx, 20, 700);
+  const sitLines = wrapText(mctx, `此刻的你：${card.situation}`, innerW);
+
+  setFont(mctx, 36, 800);
+  const headLines = wrapText(mctx, card.headline, innerW);
+
+  setFont(mctx, 23, 400);
+  const paraBlocks = card.paragraphs.map((p) => wrapText(mctx, p, innerW));
+
+  setFont(mctx, 25, 700);
+  const quoteLines = wrapText(mctx, `「${card.posterQuote}」`, innerW - 48);
+
+  setFont(mctx, 21, 600);
+  const stepLines = wrapText(mctx, card.gentleStep, innerW - 40);
+
+  setFont(mctx, 18, 400);
+  const hotlineLines = wrapText(
+    mctx,
+    '如果已连续几周严重失眠、心悸或吃不下饭，请优先去正规三甲医院「睡眠门诊 / 心身医学科」，像发烧看医生一样照顾自己——世界比一间写字楼大得多。',
+    innerW,
+  );
+
+  const topBannerH = 152;
+  const bodyCardTopGap = 32;
+  const sitH = sitLines.length * 30;
+  const headH = headLines.length * 50;
+  const parasH = paraBlocks.reduce((sum, ls) => sum + ls.length * 38 + 20, 0);
+  const quoteBoxH = 28 + quoteLines.length * 38 + 28;
+  const stepBoxH = 56 + stepLines.length * 32 + 24;
+  const mainCardH =
+    40 + sitH + 22 + headH + 26 + parasH + 14 + quoteBoxH + 24 + stepBoxH + 36;
+  const hotlineBoxH = 26 + hotlineLines.length * 28 + 24;
+  const footerH = 104;
+
+  const totalHeight =
+    topBannerH + bodyCardTopGap + mainCardH + 24 + hotlineBoxH + 32 + footerH;
+
+  return renderToDataUrl(totalHeight, (ctx) => {
+    // 柔和林间鼠尾草薄雾纸底
+    ctx.fillStyle = '#F1F6F1';
+    ctx.fillRect(0, 0, LOGICAL_WIDTH, totalHeight);
+
+    // 顶部沉稳森林鼠尾草横幅（松弛舒缓、高质感）
+    ctx.fillStyle = '#3D6B45';
+    ctx.fillRect(0, 0, LOGICAL_WIDTH, topBannerH);
+
+    // 顶部温和标签
+    const badgeText = `理直 · 慢一点，你没有错 · ${card.tag}`;
+    setFont(ctx, 20, 700);
+    const badgeW = Math.min(CONTENT_W, mctx.measureText(badgeText).width + 36);
+    drawRoundedRect(ctx, PAD_X, 34, badgeW, 38, 19);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(badgeText, PAD_X + 18, 44);
+
+    setFont(ctx, 28, 700);
+    ctx.fillStyle = '#F1F6F1';
+    ctx.fillText('把这段安静的话存下来，难受的时候翻开看看', PAD_X, 94);
+
+    let y = topBannerH + bodyCardTopGap;
+
+    // 主体素雅暖白信纸卡片
+    drawRoundedRect(ctx, PAD_X, y, CONTENT_W, mainCardH, 24);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#C3DCC6';
+    ctx.stroke();
+
+    let cy = y + 40;
+    const textX = PAD_X + cardPadX;
+
+    setFont(ctx, 20, 700);
+    ctx.fillStyle = '#2C5233';
+    cy = drawLines(ctx, sitLines, textX, cy, 30);
+    cy += 22;
+
+    setFont(ctx, 36, 800);
+    ctx.fillStyle = '#111827';
+    cy = drawLines(ctx, headLines, textX, cy, 50);
+    cy += 26;
+
+    setFont(ctx, 23, 400);
+    ctx.fillStyle = '#374151';
+    for (const block of paraBlocks) {
+      cy = drawLines(ctx, block, textX, cy, 38);
+      cy += 20;
+    }
+    cy += 14;
+
+    // 金句引用块
+    drawRoundedRect(ctx, textX, cy, innerW, quoteBoxH, 16);
+    ctx.fillStyle = '#F1F6F1';
+    ctx.fill();
+    ctx.fillStyle = '#3D6B45';
+    ctx.fillRect(textX, cy + 16, 6, quoteBoxH - 32);
+
+    setFont(ctx, 25, 700);
+    ctx.fillStyle = '#2C5233';
+    drawLines(ctx, quoteLines, textX + 26, cy + 28, 38);
+    cy += quoteBoxH + 24;
+
+    // 今天的一件小小止损动作
+    drawRoundedRect(ctx, textX, cy, innerW, stepBoxH, 16);
+    ctx.fillStyle = '#F7F6F2';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#D6D3CB';
+    ctx.stroke();
+
+    setFont(ctx, 19, 800);
+    ctx.fillStyle = '#2C5233';
+    ctx.fillText('今天你只需要做的一件小事', textX + 20, cy + 22);
+
+    setFont(ctx, 21, 600);
+    ctx.fillStyle = '#1F2937';
+    drawLines(ctx, stepLines, textX + 20, cy + 56, 32);
+
+    y += mainCardH + 24;
+
+    // 底部客观护身提示条
+    drawRoundedRect(ctx, PAD_X, y, CONTENT_W, hotlineBoxH, 18);
+    ctx.fillStyle = '#DFECE0';
+    ctx.fill();
+    setFont(ctx, 18, 600);
+    ctx.fillStyle = '#25472B';
+    drawLines(ctx, hotlineLines, PAD_X + cardPadX, y + 26, 28);
+
+    y += hotlineBoxH + 32;
+
+    // 深鼠尾草底栏
+    ctx.fillStyle = '#25472B';
+    ctx.fillRect(0, y, LOGICAL_WIDTH, footerH);
+    setFont(ctx, 22, 700);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('理直 (LiZhi) · 免费开源（AGPL-3.0）· 纯本地零隐私上传', PAD_X, y + 26);
+    setFont(ctx, 18, 400);
+    ctx.fillStyle = 'rgba(241,246,241,0.88)';
+    ctx.fillText('先护好自己，再慢慢走。遇到不公时，你永远不是一个人。', PAD_X, y + 62);
   });
 }

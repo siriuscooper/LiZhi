@@ -1,17 +1,24 @@
 interface WorkbenchSkeletonProps {
-  variant?: 'scenario' | 'antifraud';
+  variant?: 'scenario' | 'antifraud' | 'warmth';
 }
 
 export function WorkbenchSkeleton({
   variant = 'scenario',
 }: WorkbenchSkeletonProps) {
   const isAntiFraud = variant === 'antifraud';
+  const isWarmth = variant === 'warmth';
 
   return (
     <div
       role="status"
       aria-busy="true"
-      aria-label={isAntiFraud ? '正在打开全民反诈公益专题' : '正在打开维权急救工作台'}
+      aria-label={
+        isAntiFraud
+          ? '正在打开全民反诈公益专题'
+          : isWarmth
+            ? '正在打开暖心托底专题'
+            : '正在打开维权急救工作台'
+      }
       className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8"
     >
       {/* 顶部返回与操作占位 */}
@@ -29,7 +36,9 @@ export function WorkbenchSkeleton({
         className={`rounded-2xl border p-5 sm:p-6 ${
           isAntiFraud
             ? 'border-[var(--sig-danger-border)] border-l-4 border-l-[var(--sig-danger)] bg-[var(--sig-danger-bg)]'
-            : 'border-[var(--border-subtle)] bg-[var(--surface-card)]'
+            : isWarmth
+              ? 'border-[var(--sig-warm-border)] bg-[var(--sig-warm-bg)]'
+              : 'border-[var(--border-subtle)] bg-[var(--surface-card)]'
         }`}
       >
         <div className="flex flex-wrap gap-2">

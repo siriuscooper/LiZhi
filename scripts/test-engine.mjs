@@ -274,6 +274,12 @@ for (const sc of bundle.scenarios) {
     Array.isArray(sc.confrontationScripts) && sc.confrontationScripts.length >= 3,
     `场景 ${sc.id} 应至少包含 3 条对峙话术`,
   );
+  if (sc.category !== 'antifraud') {
+    const s1 = sc.confrontationScripts.filter((c) => c.stage === 'evidence').length;
+    const s2 = sc.confrontationScripts.filter((c) => (c.stage ?? 'pressure') === 'pressure').length;
+    assert.ok(s1 >= 1, `民事维权场景 ${sc.id} 必须显式包含至少 1 条阶段一（stage: "evidence"）温和套话留痕话术`);
+    assert.ok(s2 >= 1, `民事维权场景 ${sc.id} 必须包含至少 1 条阶段二（正式施压）话术`);
+  }
   scriptCount += sc.confrontationScripts.length;
   const defaultAns = Object.fromEntries(sc.questions.map((q) => [q.id, q.defaultValue]));
   const { allCalcLines, grandTotal } = evaluateScenario(sc, defaultAns);

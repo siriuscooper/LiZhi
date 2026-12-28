@@ -34,6 +34,7 @@ urgentWarnings:
 
 confrontationScripts:
   - id: "sc-mj-1"
+    stage: "evidence"
     tag: "套话固证 · 破「系统做不了」"
     channel: "现场/电话（建议录音）"
     whenTheySay: "「我们网点办不了摩托车交强险 / 系统不支持单出，必须加买 200 元驾意险才行。」"

@@ -57,6 +57,7 @@ urgentWarnings:
 
 confrontationScripts:
   - id: "sc-pl-1"
+    stage: "evidence"
     tag: "无借条情况下「温和诱导追认」补齐借贷合意（拉黑前必用！）"
     channel: "现场/电话（建议录音）"
     whenTheySay: "「最近手头真紧，过阵子有钱肯定给你，别老催了，咱俩这关系还信不过我？」"

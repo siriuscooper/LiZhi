@@ -5,7 +5,7 @@ interface PosterModalProps {
   title: string;
   fileName: string;
   dataUrl: string;
-  theme?: 'danger' | 'accent';
+  theme?: 'danger' | 'accent' | 'warm';
   shareText?: string;
   onClose: () => void;
 }
@@ -91,8 +91,12 @@ export function PosterModal({
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
             <span
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white ${
-                theme === 'danger' ? 'bg-[var(--sig-danger)]' : 'bg-[var(--accent)]'
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                theme === 'danger'
+                  ? 'bg-[var(--sig-danger)] text-white'
+                  : theme === 'warm'
+                    ? 'bg-[var(--sig-warm-icon-bg)] text-[var(--sig-warm-icon-on)]'
+                    : 'bg-[var(--accent)] text-white'
               }`}
             >
               <ImageIcon className="h-4 w-4" />
@@ -138,18 +142,24 @@ export function PosterModal({
           <button
             type="button"
             onClick={handleNativeShareImage}
-            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-4 py-2 text-xs font-bold text-[var(--accent-text)] transition hover:bg-[var(--accent)] hover:text-white active:scale-[0.98] sm:flex-none sm:text-sm"
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition active:scale-[0.98] sm:flex-none sm:text-sm ${
+              theme === 'warm'
+                ? 'border-[var(--sig-warm-border)] bg-[var(--sig-warm-bg)] text-[var(--sig-warm-text)] hover:bg-[var(--sig-warm-bg-soft)]'
+                : 'border-[var(--accent-border)] bg-[var(--accent-tint)] text-[var(--accent-text)] hover:bg-[var(--accent)] hover:text-white'
+            }`}
           >
             <Share2 className="h-4 w-4" />
-            分享图片给家人
+            {theme === 'warm' ? '分享卡片给朋友' : '分享图片给家人'}
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-5 py-2 text-xs font-extrabold text-white shadow-xs transition active:scale-[0.98] sm:flex-none sm:text-sm ${
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-5 py-2 text-xs font-extrabold shadow-xs transition active:scale-[0.98] sm:flex-none sm:text-sm ${
               theme === 'danger'
-                ? 'bg-[var(--sig-danger)] hover:bg-[var(--sig-danger-hover)]'
-                : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)]'
+                ? 'bg-[var(--sig-danger)] text-white hover:bg-[var(--sig-danger-hover)]'
+                : theme === 'warm'
+                  ? 'bg-[var(--sig-warm)] text-[var(--sig-warm-on)] hover:bg-[var(--sig-warm-hover)]'
+                  : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
             }`}
           >
             {downloaded ? (

@@ -2,9 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Calculator,
   Check,
   CheckSquare,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   Copy,
@@ -83,9 +86,10 @@ export function ScenarioWorkbench({
   onBack,
 }: ScenarioWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<TabKey>('guide');
-  const [scriptStageFilter, setScriptStageFilter] = useState<
-    'all' | 'evidence' | 'pressure'
-  >('all');
+  const [activeScriptStage, setActiveScriptStage] = useState<
+    'evidence' | 'pressure'
+  >('evidence');
+  const [showRecordingGuide, setShowRecordingGuide] = useState(false);
   const [liveStatus, setLiveStatus] = useState('');
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
@@ -489,9 +493,7 @@ export function ScenarioWorkbench({
   const orderedScripts = useMemo(() => {
     const withStage = scenario.confrontationScripts.map((sc) => ({
       ...sc,
-      resolvedStage:
-        sc.stage ??
-        (/套话|留痕|引导|确认|核实|询问/.test(sc.tag) ? 'evidence' : 'pressure'),
+      resolvedStage: (sc.stage ?? 'pressure') as 'evidence' | 'pressure',
     }));
     const rank = (s: 'evidence' | 'pressure') => (s === 'evidence' ? 0 : 1);
     return withStage.sort(
@@ -499,17 +501,40 @@ export function ScenarioWorkbench({
     );
   }, [scenario.confrontationScripts]);
 
-  const evidenceScriptCount = orderedScripts.filter(
-    (s) => s.resolvedStage === 'evidence',
-  ).length;
-  const pressureScriptCount = orderedScripts.filter(
-    (s) => s.resolvedStage === 'pressure',
-  ).length;
+  const evidenceScripts = useMemo(
+    () => orderedScripts.filter((s) => s.resolvedStage === 'evidence'),
+    [orderedScripts],
+  );
+  const pressureScripts = useMemo(
+    () => orderedScripts.filter((s) => s.resolvedStage === 'pressure'),
+    [orderedScripts],
+  );
+
+  // 兜底：若极端情况下某场景无阶段一话术则自动展示阶段二
+  const resolvedActiveStage: 'evidence' | 'pressure' =
+    activeScriptStage === 'evidence' && evidenceScripts.length === 0
+      ? 'pressure'
+      : activeScriptStage === 'pressure' && pressureScripts.length === 0
+        ? 'evidence'
+        : activeScriptStage;
 
   const visibleScripts =
-    scriptStageFilter === 'all'
-      ? orderedScripts
-      : orderedScripts.filter((s) => s.resolvedStage === scriptStageFilter);
+    resolvedActiveStage === 'evidence' ? evidenceScripts : pressureScripts;
+
+  const switchScriptStage = (
+    next: 'evidence' | 'pressure',
+    scrollTop = false,
+  ) => {
+    setActiveScriptStage(next);
+    announce(
+      next === 'evidence'
+        ? '已切换至阶段一：先温和套话留痕'
+        : '已切换至阶段二：固证后亮法条正式施压',
+    );
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const tabs: Array<{
     key: TabKey;
@@ -997,67 +1022,179 @@ export function ScenarioWorkbench({
         </div>
       )}
 
-      {/* ---------------- TAB 2: 两阶段取证与交涉话术（先套话留痕 → 固证后再施压） ---------------- */}
+      {/* ---------------- TAB 2: 两阶段取证与交涉话术（二选一顺序阶段向导：先①套话留痕 → 再②亮法条施压） ---------------- */}
       {activeTab === 'scripts' && (
-        <div className="no-print mt-5 space-y-5 sm:mt-6">
-          <div className="space-y-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent)] p-4 text-white shadow-xs sm:p-5">
-            <div className="flex items-start gap-3">
-              <Mic className="mt-0.5 h-5 w-5 shrink-0 text-amber-200" />
-              <div>
-                <h2 className="text-sm font-bold sm:text-base">
-                  两阶段沟通心法：先温和套话留痕，证据稳了再亮法条施压！
+        <div className="no-print mt-5 space-y-4 sm:mt-6 sm:space-y-5">
+          {/* 两阶段顺序切换卡（首屏绝对主角，模仿 STEP 01 清晰二选一体验） */}
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 shadow-2xs sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--accent-tint)] text-[var(--accent-text)]">
+                  <MessageSquareQuote className="h-3.5 w-3.5" />
+                </span>
+                <h2 className="text-sm font-bold text-[var(--ink-1)] sm:text-base">
+                  按顺序分两步沟通：你现在手里拿稳对方认账的铁证了吗？
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-white/90 sm:text-sm">
-                  <strong>切忌没拿稳铁证就先翻脸！</strong>{' '}
-                  面对老油条 HR、无赖房东或强势商家，先保持礼貌用提问引导对方亲口承认事实（留录音/文字），防止打草惊蛇被踢群删证或激化冲突；<strong>证据固定后</strong>再平静陈述法定条款与监管投诉路径。
-                </p>
               </div>
+              <span className="text-xs font-medium text-[var(--ink-3)]">
+                先①礼貌套话留痕 → 再②亮法条施压
+              </span>
             </div>
-            <div className="rounded-xl bg-white/10 px-3.5 py-2.5 text-xs leading-relaxed text-white/95">
-              <strong>合法录音录像与安全边界：</strong>
-              本人直接参与的通话或现场沟通过程，单方完整录音一般可作为合法民事证据；但
-              <strong>严禁窃听他人私密谈话、严禁剪辑拼接音频、严禁威胁敲诈索要法外财物</strong>
-              。如对方情绪失控有暴力倾向，人身安全第一，立刻撤离并拨打 110！
+
+            <div
+              role="tablist"
+              aria-label="两阶段取证与交涉话术切换"
+              className="mt-3.5 grid gap-2.5 sm:grid-cols-2 sm:gap-3"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={resolvedActiveStage === 'evidence'}
+                onClick={() => switchScriptStage('evidence')}
+                className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition active:scale-[0.99] sm:p-4 ${
+                  resolvedActiveStage === 'evidence'
+                    ? 'border-[var(--sig-safe)] border-l-4 bg-[var(--sig-safe-bg)] shadow-2xs ring-1 ring-[var(--sig-safe-border)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+                        resolvedActiveStage === 'evidence'
+                          ? 'bg-[var(--sig-safe)] text-white'
+                          : 'bg-[var(--surface-card)] text-[var(--ink-2)]'
+                      }`}
+                    >
+                      1
+                    </span>
+                    <span
+                      className={`text-sm font-extrabold sm:text-[15px] ${
+                        resolvedActiveStage === 'evidence'
+                          ? 'text-[var(--sig-safe-text)]'
+                          : 'text-[var(--ink-1)]'
+                      }`}
+                    >
+                      阶段一 · 先温和套话留痕
+                    </span>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      resolvedActiveStage === 'evidence'
+                        ? 'bg-[var(--sig-safe)] text-white'
+                        : 'bg-[var(--surface-card)] text-[var(--ink-3)]'
+                    }`}
+                  >
+                    {evidenceScripts.length} 条
+                  </span>
+                </div>
+                <p className="mt-2 pl-8 text-xs leading-relaxed text-[var(--ink-2)]">
+                  <strong>还没录音 / 聊天铁证、还没撕破脸：</strong>
+                  用礼貌发问引导对方亲口承认事实，防止打草惊蛇被踢群删证。
+                </p>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={resolvedActiveStage === 'pressure'}
+                onClick={() => switchScriptStage('pressure')}
+                className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition active:scale-[0.99] sm:p-4 ${
+                  resolvedActiveStage === 'pressure'
+                    ? 'border-[var(--accent)] border-l-4 bg-[var(--accent-tint)] shadow-2xs ring-1 ring-[var(--accent-border)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+                        resolvedActiveStage === 'pressure'
+                          ? 'bg-[var(--accent)] text-white'
+                          : 'bg-[var(--surface-card)] text-[var(--ink-2)]'
+                      }`}
+                    >
+                      2
+                    </span>
+                    <span
+                      className={`text-sm font-extrabold sm:text-[15px] ${
+                        resolvedActiveStage === 'pressure'
+                          ? 'text-[var(--accent-text)]'
+                          : 'text-[var(--ink-1)]'
+                      }`}
+                    >
+                      阶段二 · 固证后亮法条施压
+                    </span>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      resolvedActiveStage === 'pressure'
+                        ? 'bg-[var(--accent)] text-white'
+                        : 'bg-[var(--surface-card)] text-[var(--ink-3)]'
+                    }`}
+                  >
+                    {pressureScripts.length} 条
+                  </span>
+                </div>
+                <p className="mt-2 pl-8 text-xs leading-relaxed text-[var(--ink-2)]">
+                  <strong>录音 / 截屏等铁证已落袋：</strong>
+                  冷静亮明具体法条、监管热线与违约后果，倒逼对方快速妥协。
+                </p>
+              </button>
+            </div>
+
+            {/* 精简版合法录音与人身安全提示（默认单行不抢首屏，点击展开细则） */}
+            <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2.5">
+              <button
+                type="button"
+                aria-expanded={showRecordingGuide}
+                onClick={() => setShowRecordingGuide((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left text-xs text-[var(--ink-2)]"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Mic className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
+                  <span className="truncate font-semibold text-[var(--ink-1)]">
+                    合法录音与安全红线：本人直接参与沟通可合法单方录音，严禁窃听剪辑或激化冲突
+                  </span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-[var(--accent-text)]">
+                  {showRecordingGuide ? '收起' : '细则'}
+                  {showRecordingGuide ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                </span>
+              </button>
+              {showRecordingGuide && (
+                <p className="mt-2 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-2)]">
+                  本人直接参与的通话或现场沟通过程，单方完整录音一般可作为合法民事证据；但
+                  <strong className="text-[var(--ink-1)]">
+                    严禁窃听他人私密谈话、严禁剪辑拼接音频、严禁威胁敲诈索要法外财物
+                  </strong>
+                  。如对方情绪失控有暴力倾向，人身安全第一，立刻撤离并拨打 110！
+                </p>
+              )}
             </div>
           </div>
 
-          {evidenceScriptCount > 0 && pressureScriptCount > 0 && (
-            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5">
-              {[
-                {
-                  key: 'all' as const,
-                  label: `全部话术 (${orderedScripts.length})`,
-                },
-                {
-                  key: 'evidence' as const,
-                  label: `阶段一 · 先温和套话留痕 (${evidenceScriptCount})`,
-                },
-                {
-                  key: 'pressure' as const,
-                  label: `阶段二 · 固证后正式施压 (${pressureScriptCount})`,
-                },
-              ].map((item) => {
-                const active = scriptStageFilter === item.key;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setScriptStageFilter(item.key)}
-                    className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-[0.98] ${
-                      active
-                        ? item.key === 'evidence'
-                          ? 'bg-[var(--sig-safe)] text-white'
-                          : 'bg-[var(--accent)] text-white'
-                        : 'bg-[var(--surface-subtle)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          {/* 当前阶段明确状态带 */}
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold sm:text-sm ${
+              resolvedActiveStage === 'evidence'
+                ? 'border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
+                : 'border-[var(--accent-border)] bg-[var(--accent-tint)] text-[var(--accent-text)]'
+            }`}
+          >
+            <span>
+              {resolvedActiveStage === 'evidence'
+                ? '当前正在看【阶段一 · 温和套话留痕】：切忌先翻脸！保持礼貌把关键事实套出来再说'
+                : '当前正在看【阶段二 · 固证后亮法条施压】：确认铁证已备份，冷静摆法条与投诉渠道'}
+            </span>
+            <span className="font-mono text-xs opacity-85">
+              共 {visibleScripts.length} 条可用话术
+            </span>
+          </div>
 
           <div className="space-y-4">
             {visibleScripts.map((sc, idx) => {
@@ -1066,7 +1203,11 @@ export function ScenarioWorkbench({
               return (
                 <div
                   key={sc.id}
-                  className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-2xs"
+                  className={`overflow-hidden rounded-2xl border border-[var(--border-subtle)] border-l-4 bg-[var(--surface-card)] shadow-2xs ${
+                    isEvidenceStage
+                      ? 'border-l-[var(--sig-safe)]'
+                      : 'border-l-[var(--accent)]'
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-4 py-3 sm:px-5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1079,17 +1220,6 @@ export function ScenarioWorkbench({
                       >
                         {idx + 1}
                       </span>
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                          isEvidenceStage
-                            ? 'bg-[var(--sig-safe-bg)] text-[var(--sig-safe-text)]'
-                            : 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                        }`}
-                      >
-                        {isEvidenceStage
-                          ? '阶段一 · 温和套话留痕'
-                          : '阶段二 · 固证后正式施压'}
-                      </span>
                       <span className="text-sm font-bold text-[var(--ink-1)]">
                         {sc.tag}
                       </span>
@@ -1100,8 +1230,14 @@ export function ScenarioWorkbench({
 
                     <button
                       type="button"
-                      onClick={() => handleCopyScript(sc.id, stripInlineMarkdown(sc.sayThis))}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition hover:bg-[var(--accent)] hover:text-white active:scale-[0.98]"
+                      onClick={() =>
+                        handleCopyScript(sc.id, stripInlineMarkdown(sc.sayThis))
+                      }
+                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border bg-[var(--surface-card)] px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
+                        isEvidenceStage
+                          ? 'border-[var(--sig-safe-border)] text-[var(--sig-safe-text)] hover:bg-[var(--sig-safe)] hover:text-white'
+                          : 'border-[var(--accent-border)] text-[var(--accent-text)] hover:bg-[var(--accent)] hover:text-white'
+                      }`}
                     >
                       {isCopied ? (
                         <>
@@ -1120,17 +1256,33 @@ export function ScenarioWorkbench({
                   <div className="space-y-3.5 p-4 sm:p-5">
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2.5">
                       <span className="text-xs font-bold tracking-wide text-[var(--ink-3)]">
-                        当对方这样甩锅 / 敷衍时：
+                        {isEvidenceStage
+                          ? '适用时机 / 当对方还没有防备时：'
+                          : '当对方这样甩锅 / 敷衍时：'}
                       </span>
                       <p className="mt-1 text-sm leading-relaxed text-[var(--ink-2)]">
                         <InlineRichText text={sc.whenTheySay} />
                       </p>
                     </div>
 
-                    {/* 招牌提词器样式：高对比大字号直接照念 */}
-                    <div className="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--accent-tint)] px-4 py-4">
-                      <span className="text-xs font-bold tracking-wide text-[var(--accent-text)]">
-                        你可以直接照念 / 复制回复：
+                    {/* 招牌提词器样式：两阶段分色高对比大字号直接照念 */}
+                    <div
+                      className={`rounded-xl border-l-4 px-4 py-4 ${
+                        isEvidenceStage
+                          ? 'border-[var(--sig-safe)] bg-[var(--sig-safe-bg)]'
+                          : 'border-[var(--accent)] bg-[var(--accent-tint)]'
+                      }`}
+                    >
+                      <span
+                        className={`text-xs font-bold tracking-wide ${
+                          isEvidenceStage
+                            ? 'text-[var(--sig-safe-text)]'
+                            : 'text-[var(--accent-text)]'
+                        }`}
+                      >
+                        {isEvidenceStage
+                          ? '阶段一温和提问（先套出实话留录音 / 文字）：'
+                          : '阶段二亮法条施压（直接照念 / 复制发送）：'}
                       </span>
                       <p className="mt-2 text-[16px] leading-[1.75] font-medium text-[var(--ink-1)] sm:text-[17px]">
                         “<InlineRichText text={sc.sayThis} />”
@@ -1138,7 +1290,11 @@ export function ScenarioWorkbench({
                     </div>
 
                     <div className="rounded-xl border border-[var(--sig-warn-border)] bg-[var(--sig-warn-bg)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--sig-warn-text)] sm:text-[13px]">
-                      <strong>为什么这招管用 & 隐藏取证点：</strong>
+                      <strong>
+                        {isEvidenceStage
+                          ? '这一句想套出什么关键铁证：'
+                          : '为什么这招管用 & 隐藏取证点：'}
+                      </strong>
                       <InlineRichText
                         text={sc.whyItWorks}
                         strongClassName="font-bold"
@@ -1150,15 +1306,50 @@ export function ScenarioWorkbench({
             })}
           </div>
 
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => switchTab('wizard')}
-              className="min-h-[44px] w-full rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:w-auto"
-            >
-              下一步：案情分诊与算清金额 →
-            </button>
-          </div>
+          {/* 底部强顺序流转引导 */}
+          {resolvedActiveStage === 'evidence' && pressureScripts.length > 0 ? (
+            <div className="flex flex-col-reverse items-stretch justify-between gap-2.5 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={() => switchTab('wizard')}
+                className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-2)] transition hover:text-[var(--ink-1)] active:scale-[0.98]"
+              >
+                跳过话术，直接分诊算账 →
+              </button>
+              <button
+                type="button"
+                onClick={() => switchScriptStage('pressure', true)}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              >
+                <span>
+                  已拿到录音 / 聊天铁证 → 进入阶段二：亮法条正式施压 ({pressureScripts.length} 条)
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col-reverse items-stretch justify-between gap-2.5 sm:flex-row sm:items-center">
+              {evidenceScripts.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => switchScriptStage('evidence', true)}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sig-safe-border)] bg-[var(--sig-safe-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--sig-safe-text)] transition hover:opacity-90 active:scale-[0.98]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  还没拿稳铁证？回到阶段一先套话留痕
+                </button>
+              ) : (
+                <div />
+              )}
+              <button
+                type="button"
+                onClick={() => switchTab('wizard')}
+                className="min-h-[44px] rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              >
+                下一步：案情分诊与算清金额 →
+              </button>
+            </div>
+          )}
         </div>
       )}
 
