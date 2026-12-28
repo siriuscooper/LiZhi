@@ -1048,6 +1048,6 @@ export function generateWarmthCardPoster(card: ComfortCard): string {
     ctx.fillText('理直 (LiZhi) · 免费开源（AGPL-3.0）· 纯本地零隐私上传', PAD_X, y + 26);
     setFont(ctx, 18, 400);
     ctx.fillStyle = 'rgba(241,246,241,0.88)';
-    ctx.fillText('先护好自己，再慢慢走。遇到不公时，你永远不是一个人。', PAD_X, y + 62);
+    ctx.fillText('先护好自己，再慢慢走。遇到不公时，你永远不是孤立无援的一个人。', PAD_X, y + 62);
   });
 }
