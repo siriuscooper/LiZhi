@@ -71,7 +71,6 @@ export function WarmthHub({
   onBackHome,
 }: WarmthHubProps) {
   const [activeTab, setActiveTab] = useState<WarmthTabId>('comfort');
-  const [showFullLetter, setShowFullLetter] = useState(false);
   const [activeCardId, setActiveCardId] = useState<string>(COMFORT_CARDS[0].id);
   const [revealedIds, setRevealedIds] = useState<string[]>([
     SPEAK_TRANSLATIONS[0].id,
@@ -335,35 +334,15 @@ export function WarmthHub({
             {WARMTH_OPENING_LETTER.title}
           </h1>
 
-          <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[var(--ink-2)] sm:text-[15px]">
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed font-medium text-[var(--ink-1)] sm:text-base">
             {WARMTH_OPENING_LETTER.lead}
           </p>
 
-          <button
-            type="button"
-            onClick={() => setShowFullLetter((prev) => !prev)}
-            aria-expanded={showFullLetter}
-            aria-controls="warmth-opening-letter-body"
-            className="mt-2.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 py-1.5 -ml-2.5 text-xs font-bold text-[var(--sig-warm-text)] transition hover:bg-[var(--sig-warm-bg-soft)] active:scale-[0.98]"
-          >
-            <span>{showFullLetter ? '收起开篇信' : '读一读完整的开篇信'}</span>
-            <ChevronDown
-              className={`h-4 w-4 transition-transform ${
-                showFullLetter ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-
-          {showFullLetter && (
-            <div
-              id="warmth-opening-letter-body"
-              className="mt-2 max-w-3xl space-y-2.5 border-t border-[var(--sig-warm-border)] pt-3 text-sm leading-7 text-[var(--ink-2)] sm:text-[15px]"
-            >
-              {WARMTH_OPENING_LETTER.paragraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-          )}
+          <div className="mt-3 max-w-3xl space-y-2.5 text-sm leading-7 text-[var(--ink-2)] sm:text-[15px]">
+            {WARMTH_OPENING_LETTER.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
         </div>
 
         {/* 四分页主导航（单屏聚焦一个空间，告别长页阅读疲劳） */}
