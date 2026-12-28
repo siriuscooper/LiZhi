@@ -237,10 +237,10 @@ export function AntiFraudHub({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sig-danger)] px-3 py-1 text-xs font-bold text-white">
               <ShieldCheck className="h-3.5 w-3.5" />
-              全民反诈公益专题 · 全年龄看得懂
+              反诈与防骗公益专题 · 大白话参考
             </span>
             <span className="text-xs font-semibold text-[var(--sig-danger-text)]">
-              不讲难懂法律术语 · 一眼识破骗局 · 详细救命电话一键拨打
+              尽量少用晦涩术语 · 常见骗局对照自查 · 官方核验与挂失电话直拨
             </span>
           </div>
 
@@ -635,7 +635,7 @@ export function AntiFraudHub({
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)]">
               <Users className="h-4 w-4" />
-              全年龄分群学防骗
+              按人群查看常见骗局
             </span>
             <h2 className={`font-serif-cn mt-1 font-bold text-[var(--ink-1)] ${largeText ? 'text-2xl' : 'text-xl sm:text-2xl'}`}>
               选一选你是谁，看最容易盯上你的骗局拆解

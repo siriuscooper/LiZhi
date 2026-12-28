@@ -757,11 +757,11 @@ export function App() {
                                     {cat.name}
                                   </span>
                                   <span className="rounded-full border border-[var(--sig-danger-border)] bg-[var(--surface-card)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--sig-danger-text)]">
-                                    独立大专题 · 全年龄看得懂 · 大字模式
+                                    独立专题 · 大白话防骗参考 · 大字模式
                                   </span>
                                 </div>
                                 <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)] sm:text-sm">
-                                  30 秒反诈照妖镜 · 黄金急救三板斧 · 银行/快递/运营商全套真实直拨电话本 · {count} 大高发骗局白话拆解
+                                  常见骗局对照自查 · 紧急止付步骤 · 银行/快递/运营商官方直拨电话 · {count} 类高发骗局白话整理
                                 </p>
                               </div>
                             </div>
