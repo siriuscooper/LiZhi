@@ -81,7 +81,7 @@ const DOMAIN_HINTS: Record<string, string> = {
   labor: '辞退 2N · 欠薪 · 社保 · 竞业',
   insurance: '交强险 · 统筹 · 健康告知 · 自动扣费',
   consumer: '私域割老人 · 4S定金 · 跟团购物 · 婚介',
-  rent: '充电桩 · 漏水噪音 · 精装减配 · 押金控烟',
+  rent: '充电桩 · 漏水噪音 · 精装 · 财物损毁 · 押金',
   digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
   'finance-cyber': '银行冻卡 · 借钱无借条 · 征信24% · 拒执',
   antifraud:

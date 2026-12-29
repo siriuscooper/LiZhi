@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log('--- 1. 测试全部 7 大领域 72 个垂直场景大白话搜索精准命中 ---');
+console.log(`--- 1. 测试全部 7 大领域 ${bundle.scenarios.length} 个垂直场景大白话搜索精准命中 ---`);
 
 const allTestCases = [
   // 保险 13 场景
@@ -38,6 +38,9 @@ const allTestCases = [
   ['外卖骑手每天扣3元日结众包险刚下线出事保险公司拒赔', 'scenario:insurance:lifestyle-delivery-rider'],
   ['猫生病去治宠物医疗险说定点医院移出名单不给报销', 'scenario:insurance:lifestyle-pet-insurance'],
   // 职场 13 场景
+  ['大厂HR会议室开超声波录音干扰器辞退怎么取证', 'scenario:labor:illegal-dismissal'],
+  ['外包员工被客户退回公司拿客观情况发生重大变化辞退怎么主张2N', 'scenario:labor:fake-contractor-outsourcing'],
+  ['年终奖发放前被违法辞退公司以不在职拒发连续五年固定发放的年终奖', 'scenario:labor:year-end-bonus'],
   ['试用期第58天HR突然说不符合录用条件开除还逼签PIP', 'scenario:labor:probation-and-pip'],
   ['年前被裁员公司拿发放日不在职克扣我年终奖', 'scenario:labor:year-end-bonus'],
   ['离职时公司恶意扣押离职证明还拿基层竞业协议威胁', 'scenario:labor:resignation-cert-and-noncompete'],
@@ -51,6 +54,7 @@ const allTestCases = [
   ['裸辞后新公司突然毁约取消Offer还有迟到罚款和培训费违约金', 'scenario:labor:offer-fine-training-trap'],
   // 租房 4 场景
   ['退房时房东提灯定损不退押金', 'scenario:rent:deposit-withheld'],
+  ['咖啡店隔壁桌熊孩子把咖啡泼在两万五的电脑上无法开机家长嫌官方售后太贵只肯去路边摊修怎么办', 'scenario:rent:public-property-damage'],
   ['租到老小区网红串串房甲醛超标头晕怎么无条件退租', 'scenario:rent:formaldehyde-chuanchuan'],
   ['工作变动提前退租房东硬扣两个月天价违约金', 'scenario:rent:early-termination-penalty'],
   ['二房东卷款跑路原房东上门暴力换锁拉闸断电赶人', 'scenario:rent:sublandlord-runaway'],
@@ -241,7 +245,27 @@ assert.equal(
   500,
   '虚标假3C充电宝100元欺诈退一赔三保底500',
 );
-console.log('✓ 全站核心法律精算器（含新增定金双倍、精装延期、4倍LPR借贷、24%信用卡息费核减、假3C保底500）全部精确通过');
+assert.deepEqual(
+  runCalculator('public-property-damage', {
+    purchasePrice: 25000,
+    usedMonths: 6,
+    officialRepairQuote: 18315,
+    extraExpense: 500,
+  }).map((l) => l.amount),
+  [18315, 500],
+  '买半年25000元电脑官方维修18315未超折旧现值，按官方维修费+合理附加支出试算',
+);
+assert.equal(
+  runCalculator('public-property-damage', {
+    purchasePrice: 25000,
+    usedMonths: 36,
+    officialRepairQuote: 18315,
+    extraExpense: 0,
+  })[0].amount,
+  6250,
+  '已用3年25000元电脑官方维修18315高于折旧现值6250，按现值上限试算防止修不如换超额主张',
+);
+console.log('✓ 全站核心法律精算器（含定金双倍、精装延期、4倍LPR借贷、24%息费核减、假3C保底500、财物损毁现值封顶）全部精确通过');
 
 console.log('\n--- 4. 全量校验首步保障、场景话术与三级文书模板零残留占位符 ---');
 let renderedCount = 0;
@@ -360,4 +384,4 @@ console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCou
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
 console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);
-console.log('\n🎉 全站 7 大领域 72 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！');
+console.log(`\n🎉 全站 7 大领域 ${bundle.scenarios.length} 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！`);

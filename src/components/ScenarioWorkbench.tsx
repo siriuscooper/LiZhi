@@ -47,6 +47,8 @@ import {
 import { generateScenarioLegalPoster } from '../utils/posterGenerator';
 import { copyTextSafely } from '../utils/clipboard';
 import { InlineRichText, stripInlineMarkdown } from './InlineRichText';
+import { AntiUltrasonicGuide } from './AntiUltrasonicGuide';
+import { ScreenRecordEvidenceGuide } from './ScreenRecordEvidenceGuide';
 import { LawCard } from './LawCard';
 import { MarkdownDocPreview } from './MarkdownDocPreview';
 import { PosterModal } from './PosterModal';
@@ -58,6 +60,20 @@ interface ScenarioWorkbenchProps {
 }
 
 type TabKey = 'guide' | 'scripts' | 'wizard' | 'evidence' | 'document';
+
+// 存在封闭会议室 / 约谈室 / 小黑屋面谈风险、可能遭遇超声波录音干扰器的线下高发场景（职场与劳动全量 13 场景自动纳入）
+const OFFLINE_ROOM_ULTRASONIC_SCENARIOS = new Set<string>([
+  'scenario:consumer:dealer-deposit-trap',
+  'scenario:consumer:matchmaking-emotion-scam',
+  'scenario:consumer:medical-beauty-refund',
+  'scenario:consumer:training-loan-trap',
+  'scenario:consumer:car-rental-and-used-car',
+  'scenario:consumer:prepaid-refund',
+  'scenario:rent:deposit-withheld',
+  'scenario:rent:renovation-hidden-costs',
+  'scenario:rent:new-home-delivery-defect',
+  'scenario:rent:sublandlord-runaway',
+]);
 
 const LEVEL_META: Record<
   'negotiate' | 'complaint' | 'legal',
@@ -90,7 +106,34 @@ export function ScenarioWorkbench({
     'evidence' | 'pressure'
   >('evidence');
   const [showRecordingGuide, setShowRecordingGuide] = useState(false);
+  const hasOfflineRoomTalk =
+    scenario.category === 'labor' ||
+    OFFLINE_ROOM_ULTRASONIC_SCENARIOS.has(scenario.id);
+  const [showPreUltrasonic, setShowPreUltrasonic] = useState(false);
+  const [showPostUltrasonic, setShowPostUltrasonic] = useState(
+    () => scenario.category === 'labor',
+  );
+  const [showScreenRecordGuide, setShowScreenRecordGuide] = useState(false);
   const [liveStatus, setLiveStatus] = useState('');
+
+  useEffect(() => {
+    setShowPreUltrasonic(false);
+    setShowPostUltrasonic(scenario.category === 'labor');
+    setShowScreenRecordGuide(false);
+  }, [scenario.id, scenario.category]);
+
+  const jumpToAntiUltrasonicGuide = () => {
+    setActiveTab('guide');
+    setShowPreUltrasonic(true);
+    announce('已跳转至第 1 步：进门防超声波录音干扰反制攻略');
+    requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        document
+          .getElementById('anti-ultrasonic-guide-pre')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+  };
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
 
@@ -923,6 +966,19 @@ export function ScenarioWorkbench({
             </div>
           </section>
 
+          {/* 进门谈话前防「超声波录音干扰器」（紧接首步保障之后、位于急救红线与「下一步看话术」按钮之前，确保手机端窄屏必经可见） */}
+          {hasOfflineRoomTalk && (
+            <AntiUltrasonicGuide
+              id="anti-ultrasonic-guide-pre"
+              categoryId={scenario.category}
+              placement="guide"
+              isMissedBranch={isMissedBranch}
+              open={showPreUltrasonic}
+              onToggle={() => setShowPreUltrasonic((v) => !v)}
+              onCopied={announce}
+            />
+          )}
+
           {/* 急救红线（纯净卡片 + 左侧 4px 警示红带，不再整块大红刺眼） */}
           <section className="rounded-2xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--sig-danger)] bg-[var(--surface-card)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5">
@@ -1154,7 +1210,9 @@ export function ScenarioWorkbench({
                 <span className="flex min-w-0 items-center gap-2">
                   <Mic className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
                   <span className="truncate font-semibold text-[var(--ink-1)]">
-                    合法录音与安全红线：本人直接参与沟通可合法单方录音，严禁窃听剪辑或激化冲突
+                    {hasOfflineRoomTalk
+                      ? '合法录音与防干扰红线：本人参与沟通可合法单方录音（警惕会议室超声波干扰），严禁窃听剪辑'
+                      : '合法录音与安全红线：本人直接参与沟通可合法单方录音，严禁窃听剪辑或激化冲突'}
                   </span>
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-[var(--accent-text)]">
@@ -1167,13 +1225,32 @@ export function ScenarioWorkbench({
                 </span>
               </button>
               {showRecordingGuide && (
-                <p className="mt-2 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-2)]">
-                  本人直接参与的通话或现场沟通过程，单方完整录音一般可作为合法民事证据；但
-                  <strong className="text-[var(--ink-1)]">
-                    严禁窃听他人私密谈话、严禁剪辑拼接音频、严禁威胁敲诈索要法外财物
-                  </strong>
-                  。如对方情绪失控有暴力倾向，人身安全第一，立刻撤离并拨打 110！
-                </p>
+                <div className="mt-2 space-y-2 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-2)]">
+                  <p>
+                    本人直接参与的通话或现场沟通过程，单方完整录音一般可作为合法民事证据；但
+                    <strong className="text-[var(--ink-1)]">
+                      严禁窃听他人私密谈话、严禁剪辑拼接音频、严禁威胁敲诈索要法外财物
+                    </strong>
+                    。如对方情绪失控有暴力倾向，人身安全第一，立刻撤离并拨打 110！
+                  </p>
+                  {hasOfflineRoomTalk && (
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[var(--sig-warn-bg)] px-2.5 py-2 text-[var(--ink-2)]">
+                      <span>
+                        <strong className="text-[var(--sig-warn-text)]">
+                          防超声波录音干扰提醒：
+                        </strong>
+                        进封闭会议室/约谈室切勿把手机正面平放桌面，建议落座先录 5 秒悄悄回放自测。
+                      </span>
+                      <button
+                        type="button"
+                        onClick={jumpToAntiUltrasonicGuide}
+                        className="font-semibold text-[var(--accent-text)] underline underline-offset-2 hover:opacity-80"
+                      >
+                        前往第 1 步查看防超声波反制攻略 →
+                      </button>
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -1625,6 +1702,11 @@ export function ScenarioWorkbench({
               />
             </div>
 
+            <ScreenRecordEvidenceGuide
+              open={showScreenRecordGuide}
+              onToggle={() => setShowScreenRecordGuide((v) => !v)}
+            />
+
             <div className="mt-5 space-y-3">
               {scenario.evidences.map((ev) => {
                 const checked = checkedIds.includes(ev.id);
@@ -1689,6 +1771,17 @@ export function ScenarioWorkbench({
               })}
             </div>
           </div>
+
+          {hasOfflineRoomTalk && (
+            <AntiUltrasonicGuide
+              id="anti-ultrasonic-guide-post"
+              categoryId={scenario.category}
+              placement="evidence"
+              open={showPostUltrasonic}
+              onToggle={() => setShowPostUltrasonic((v) => !v)}
+              onCopied={announce}
+            />
+          )}
 
           <div className="flex justify-end">
             <button

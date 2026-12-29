@@ -811,6 +811,53 @@ export function runCalculator(
       return lines;
     }
 
+    case 'public-property-damage': {
+      const purchasePrice = Math.max(0, Number(answers.purchasePrice) || 0);
+      const usedMonths = Math.max(0, Number(answers.usedMonths) || 0);
+      const officialRepairQuote = Math.max(
+        0,
+        Number(answers.officialRepairQuote) || 0,
+      );
+      const extraExpense = Math.max(0, Number(answers.extraExpense) || 0);
+      const lines: CalculationLine[] = [];
+
+      // 电子产品/个人财物按常见 48 个月折旧、20% 残值底线估算受损时市场现值参考上限（遵循民法典第 1184 条填平原则）
+      const residualRatio = Math.max(0.2, 1 - usedMonths / 48);
+      const refResidualValue =
+        purchasePrice > 0 ? Math.round(purchasePrice * residualRatio) : 0;
+
+      if (officialRepairQuote > 0) {
+        if (refResidualValue > 0 && officialRepairQuote > refResidualValue) {
+          lines.push({
+            label: '受损财物参考现值上限（官方维修报价已高于折旧参考现值）',
+            amount: refResidualValue,
+            formula: `原价 ¥${formatYuan(purchasePrice)} × 参考成新率 ${Math.round(residualRatio * 100)}%（已用 ${usedMonths} 个月按 48 个月线性参考折旧）≈ ¥${formatYuan(refResidualValue)}（低于官方报价 ¥${formatYuan(officialRepairQuote)}）`,
+            note: '依据《民法典》第 1184 条与司法「填平原则」，当维修费高于受损时二手市场现值时，法院一般按现值核定上限而不判赔超额维修费；建议同时核对同配置二手行情作为调解依据。',
+          });
+        } else {
+          lines.push({
+            label: '品牌官方授权售后合理维修费（未超参考现值，可依法主张）',
+            amount: Math.round(officialRepairQuote),
+            formula:
+              refResidualValue > 0
+                ? `官方检测报价 ¥${formatYuan(officialRepairQuote)}（低于购入价 ¥${formatYuan(purchasePrice)} 折旧参考现值约 ¥${formatYuan(refResidualValue)}）`
+                : `官方检测报价 ¥${formatYuan(officialRepairQuote)}`,
+            note: '依据《民法典》第 1184、1188 条，精密电子设备在质保期或购入不久时，受害人有权拒绝非官方路边摊拆修；但最终数额仍可能由法院结合新旧折旧酌定，以上试算仅供参考。',
+          });
+        }
+      }
+
+      if (extraExpense > 0) {
+        lines.push({
+          label: '必要直接附加支出（数据恢复 / 交通 / 临时租机，须附正规发票）',
+          amount: Math.round(extraExpense),
+          formula: `凭正规发票主张合理直接支出 ¥${formatYuan(extraExpense)}`,
+          note: '提醒：财产损害纠纷中普通上班族通常较难获赔「误工费」，仅自由职业或有严密项目合同与实际违约扣款凭证时才可能酌情考量。',
+        });
+      }
+      return lines;
+    }
+
     case 'shared-powerbank-claim': {
       const amt = Math.max(0, Number(answers.paidAmount) || 0);
       if (amt <= 0) return [];

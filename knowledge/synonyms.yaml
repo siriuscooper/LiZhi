@@ -52,6 +52,12 @@ exactPhrases:
       - "欠缴社保"
       - "被迫离职"
       - "被迫解除"
+      - "超声波干扰"
+      - "超声波屏蔽"
+      - "录音屏蔽器"
+      - "录音干扰器"
+      - "防录音干扰"
+      - "录音全是杂音"
 
   - target: "scenario:labor:probation-and-pip"
     weight: 16
@@ -166,6 +172,10 @@ exactPhrases:
       - "假外包真派遣"
       - "确认事实劳动关系"
       - "劳务派遣退回"
+      - "外包被客户退回"
+      - "外包退回"
+      - "客观情况发生重大变化"
+      - "关联公司转移工龄"
 
   - target: "scenario:labor:offer-fine-training-trap"
     weight: 16
@@ -197,6 +207,20 @@ exactPhrases:
     phrases:
       - "串串房"
       - "甲醛超标"
+
+  - target: "scenario:rent:public-property-damage"
+    weight: 17
+    phrases:
+      - "熊孩子泼坏电脑"
+      - "咖啡泼电脑"
+      - "咖啡洒在电脑"
+      - "小孩泼坏电脑"
+      - "弄坏电脑不肯赔"
+      - "只肯去路边摊修"
+      - "不愿意去官方售后"
+      - "官方售后维修太贵"
+      - "未成年人损毁财物"
+      - "熊孩子弄坏东西"
       - "甲醛房"
       - "白血病套房"
       - "CMA检测"
@@ -1079,7 +1103,7 @@ coOccurrences:
   - target: "scenario:labor:fake-contractor-outsourcing"
     weight: 18
     mustHaveAnyA: ["个体户", "个体工商户", "外包", "劳务派遣", "承揽", "合作协议", "劳务协议"]
-    mustHaveAnyB: ["规避", "社保", "打卡", "退回", "甩锅", "劳动关系", "裁员"]
+    mustHaveAnyB: ["规避", "社保", "打卡", "退回", "甩锅", "劳动关系", "裁员", "客观情况", "开除"]
 
   - target: "scenario:labor:offer-fine-training-trap"
     weight: 18
@@ -1115,6 +1139,11 @@ coOccurrences:
     weight: 18
     mustHaveAnyA: ["装修", "工长", "全包", "家装", "水电改造"]
     mustHaveAnyB: ["增项", "加价", "停工", "漏项", "偷换材料", "烂尾", "加钱"]
+
+  - target: "scenario:rent:public-property-damage"
+    weight: 19
+    mustHaveAnyA: ["小孩", "小朋友", "熊孩子", "孩子", "隔壁桌", "咖啡店", "餐厅", "公共场所", "家长"]
+    mustHaveAnyB: ["泼", "撒", "洒", "电脑", "手机", "相机", "弄坏", "砸坏", "划花", "官方售后", "路边摊", "维修费太贵", "监护人"]
 
   - target: "scenario:consumer:training-loan-trap"
     weight: 18
@@ -1303,3 +1332,5 @@ termExpansions:
   "96110": ["全国反诈专线", "反电信网络诈骗法", "紧急止付", "诈骗罪"]
   "屏幕共享": ["拔SIM卡断网", "百万保障免费", "冒充公检法", "96110"]
   "帮信罪": ["帮助信息网络犯罪活动罪", "出租两卡", "兼职跑分", "反电信网络诈骗法第三十八条"]
+  "熊孩子": ["监护人责任", "民法典第一千一百八十八条", "财产损害赔偿", "官方售后"]
+  "外包退回": ["客观情况发生重大变化", "违法解除", "商业经营风险", "实质协商"]
