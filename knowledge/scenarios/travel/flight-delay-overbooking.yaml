@@ -1,6 +1,6 @@
 id: "scenario:digital:flight-delay-overbooking"
-category: "digital"
-subCategory: "platform-travel"
+category: "travel"
+subCategory: "flight-hotel"
 title: "航班大面积延误 / 取消 / 超售甩客 / 托运行李摔坏丢件维权"
 shortTitle: "航班延误超售与行李赔"
 summary: "遇到航班延误超 4~8 小时航司谎称「天气/空管」拒给食宿补偿、经停备降不包住宿、航司超售强行拉人甩客拒载、航班取消只给烂时段不签转，或托运行李箱被摔裂丢失按重量打发时的 12326 实战攻略。"

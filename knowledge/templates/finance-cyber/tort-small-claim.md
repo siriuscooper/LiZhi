@@ -3,6 +3,8 @@ id: "tpl:finance-cyber:tort-small-claim"
 title: "民事起诉状（名誉权 / 隐私权 / 肖像权与个人信息侵权纠纷）"
 level: "legal"
 scenarioIds:
+  - "scenario:finance-cyber:online-insult-harassment"
+  - "scenario:finance-cyber:online-defamation-ai-portrait"
   - "scenario:finance-cyber:cyberbullying-doxxing"
   - "scenario:finance-cyber:debt-collection-abuse"
 extraFields:

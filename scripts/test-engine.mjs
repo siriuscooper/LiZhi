@@ -19,7 +19,7 @@ const bundle = JSON.parse(
   ),
 );
 
-console.log(`--- 1. 测试全部 7 大领域 ${bundle.scenarios.length} 个垂直场景大白话搜索精准命中 ---`);
+console.log(`--- 1. 测试全部 ${bundle.categories.length} 大领域 ${bundle.scenarios.length} 个垂直场景大白话搜索精准命中 ---`);
 
 const allTestCases = [
   // 保险 13 场景
@@ -39,6 +39,7 @@ const allTestCases = [
   ['猫生病去治宠物医疗险说定点医院移出名单不给报销', 'scenario:insurance:lifestyle-pet-insurance'],
   // 职场 13 场景
   ['大厂HR会议室开超声波录音干扰器辞退怎么取证', 'scenario:labor:illegal-dismissal'],
+  ['大厂HR会议室录音全是杂音怀疑开了录音屏蔽器怎么办', 'scenario:labor:illegal-dismissal'],
   ['外包员工被客户退回公司拿客观情况发生重大变化辞退怎么主张2N', 'scenario:labor:fake-contractor-outsourcing'],
   ['年终奖发放前被违法辞退公司以不在职拒发连续五年固定发放的年终奖', 'scenario:labor:year-end-bonus'],
   ['试用期第58天HR突然说不符合录用条件开除还逼签PIP', 'scenario:labor:probation-and-pip'],
@@ -85,7 +86,9 @@ const allTestCases = [
   ['银行卡没违法却被银行一刀切暂停非柜面日限额500怎么申诉', 'scenario:finance-cyber:bank-card-freeze'],
   ['银行无故非法冻结我工资卡柜台取自己钱还层层刁难不让取怎么办', 'scenario:finance-cyber:bank-card-freeze'],
   ['网贷逾期第三方暴力催收爆通讯录骚扰父母还发假法院传票', 'scenario:finance-cyber:debt-collection-abuse'],
-  ['网上被人恶意开盒曝光家庭住址身份证还造黄谣盗图AI换脸', 'scenario:finance-cyber:cyberbullying-doxxing'],
+  ['小红书评论区被陌生人莫名追着辱骂还连续私信恐吓挂我主页引流围攻怎么办', 'scenario:finance-cyber:online-insult-harassment'],
+  ['被营销号盗用自拍照片AI换脸造黄谣浏览量破万怎么公证删帖报警', 'scenario:finance-cyber:online-defamation-ai-portrait'],
+  ['在网上被人恶意开盒曝光真实姓名家庭住址身份证还遭遇短信轰炸怎么办', 'scenario:finance-cyber:cyberbullying-doxxing'],
   ['充值上万的游戏账号被系统误封十年客服甩最终解释权拒给作弊日志', 'scenario:finance-cyber:game-account-ban'],
   ['打赢官司胜诉拿不到钱老赖转移财产案件快终本怎么追究拒执罪', 'scenario:finance-cyber:judgment-enforcement'],
   // 新增 12 个深度垂直场景（覆盖消费+4、居住+3、金融+3、通信出行+2）
@@ -376,6 +379,16 @@ assert.equal(unusedLaws.length, 0, `发现未绑定任何场景的孤儿法条: 
 const usedTplIds = new Set(bundle.scenarios.flatMap((s) => s.actionSteps.flatMap((st) => st.templateIds)));
 const unusedTpls = bundle.templates.filter((t) => !usedTplIds.has(t.id));
 assert.equal(unusedTpls.length, 0, `发现未绑定任何场景的孤儿模板: ${unusedTpls.map((t) => t.id).join(', ')}`);
+// 校验模板 scenarioIds 与场景 actionSteps.templateIds 双向一致（杜绝单向悬空绑定）
+const scById = new Map(bundle.scenarios.map((s) => [s.id, s]));
+for (const tpl of bundle.templates) {
+  for (const sid of tpl.scenarioIds) {
+    const sc = scById.get(sid);
+    assert.ok(sc, `模板 ${tpl.id} 声明了不存在的场景 ${sid}`);
+    const bound = sc.actionSteps.some((st) => st.templateIds.includes(tpl.id));
+    assert.ok(bound, `模板 ${tpl.id} 在 scenarioIds 列出了 ${sid}，但该场景 actionSteps 未引用它`);
+  }
+}
 const usedCaseIds = new Set(bundle.scenarios.flatMap((s) => s.caseRefs));
 const unusedCases = bundle.cases.filter((c) => !usedCaseIds.has(c.id));
 assert.equal(unusedCases.length, 0, `发现未绑定任何场景的孤儿案例: ${unusedCases.map((c) => c.id).join(', ')}`);
@@ -384,4 +397,4 @@ console.log(`✓ 全部 ${bundle.scenarios.length} 个场景 × ${firstActionCou
 
 assert.ok(Array.isArray(bundle.hotlines) && bundle.hotlines.length >= 14, '应包含至少 14 条官方维权与反诈热线');
 console.log(`✓ 官方维权与反诈热线速查台 (${bundle.hotlines.length} 条，含 96110 置顶) 校验通过`);
-console.log(`\n🎉 全站 7 大领域 ${bundle.scenarios.length} 个垂直场景（含独立 96110 反诈大板块）校验与自测全部通过！`);
+console.log(`\n🎉 全站 ${bundle.categories.length} 大领域 ${bundle.scenarios.length} 个垂直场景（独立 96110 反诈专题 + 8 大民事维权板块）校验与自测全部通过！`);

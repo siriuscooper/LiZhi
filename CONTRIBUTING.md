@@ -12,7 +12,7 @@
    - 所有法条原文**必须严格核对国家法律法规数据库 (`https://flk.npc.gov.cn/`) 或上游 `LawRefBook/Laws`**，严禁凭记忆手打或由 AI 自由编造。
    - 每条法条必须注明：`lawId`、法律全称、条款号、现行生效日期及官方参考链接。
 3. **新增维权场景包 (`knowledge/scenarios/<category>/*.yaml`)**
-   - 参照现有 72 个场景规则包，补齐标准模块（时效与急救红线、首步保障 `firstActions`、两阶段交涉话术 `confrontationScripts` 须含阶段一 `stage: "evidence"` 与阶段二 `pressure`、法条与案例 ID 引用、决策问题、结论规则、证据清单、阶梯行动路线）。
+   - 参照现有 75 个场景规则包，补齐标准模块（时效与急救红线、首步保障 `firstActions`、两阶段交涉话术 `confrontationScripts` 须含阶段一 `stage: "evidence"` 与阶段二 `pressure`、法条与案例 ID 引用、决策问题、结论规则、证据清单、阶梯行动路线）。
 4. **新增/优化文书模板 (`knowledge/templates/<category>/*.md`)**
    - 遵循三级阶梯（`negotiate` 协商催告 / `complaint` 行政投诉 / `legal` 仲裁或诉讼），保持克制、专业、要件完整。
 5. **补充省市地域差异 (`knowledge/regions/`)**

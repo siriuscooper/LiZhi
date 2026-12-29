@@ -35,6 +35,12 @@ exactPhrases:
       - "强制调岗降薪"
       - "2N"
       - "N+1"
+      - "超声波干扰"
+      - "超声波屏蔽"
+      - "录音屏蔽器"
+      - "录音干扰器"
+      - "防录音干扰"
+      - "录音全是杂音"
 
   - target: "scenario:labor:unpaid-wages"
     weight: 14
@@ -52,12 +58,6 @@ exactPhrases:
       - "欠缴社保"
       - "被迫离职"
       - "被迫解除"
-      - "超声波干扰"
-      - "超声波屏蔽"
-      - "录音屏蔽器"
-      - "录音干扰器"
-      - "防录音干扰"
-      - "录音全是杂音"
 
   - target: "scenario:labor:probation-and-pip"
     weight: 16
@@ -646,19 +646,49 @@ exactPhrases:
       - "冒充公检法催收"
       - "网贷催收"
 
+  - target: "scenario:finance-cyber:online-insult-harassment"
+    weight: 17
+    phrases:
+      - "网上被骂"
+      - "莫名被骂"
+      - "私信辱骂"
+      - "私信恐吓"
+      - "恶意挂人"
+      - "挂主页"
+      - "键盘侠"
+      - "评论区辱骂"
+      - "禁止接触令"
+      - "换号骚扰"
+
+  - target: "scenario:finance-cyber:online-defamation-ai-portrait"
+    weight: 17
+    phrases:
+      - "造黄谣"
+      - "造谣诽谤"
+      - "网上造谣"
+      - "恶意造谣"
+      - "盗图"
+      - "盗用照片"
+      - "AI换脸造黄谣"
+      - "AI换脸丑化"
+      - "AI换脸侵权"
+      - "深度合成"
+      - "P图丑化"
+      - "5000浏览"
+      - "肖像权侵权"
+
   - target: "scenario:finance-cyber:cyberbullying-doxxing"
-    weight: 16
+    weight: 19
     phrases:
       - "开盒"
       - "人肉搜索"
       - "人肉开盒"
-      - "网暴"
-      - "网络暴力"
-      - "造黄谣"
-      - "盗图"
-      - "AI换脸"
-      - "12377"
-      - "通知删除"
+      - "社工库"
+      - "短信轰炸"
+      - "呼死你"
+      - "泄露身份证"
+      - "曝光家庭住址"
+      - "公布手机号"
 
   - target: "scenario:finance-cyber:game-account-ban"
     weight: 16
@@ -1175,10 +1205,20 @@ coOccurrences:
     mustHaveAnyA: ["网贷", "催收", "信用卡", "逾期", "借贷", "放贷"]
     mustHaveAnyB: ["爆通讯录", "爸妈", "父母", "单位", "同事", "传票", "律师函", "轰炸", "恐吓", "骚扰"]
 
+  - target: "scenario:finance-cyber:online-insult-harassment"
+    weight: 19
+    mustHaveAnyA: ["网上", "评论区", "私信", "小红书", "微博", "抖音", "贴吧", "陌生人", "网友", "小号"]
+    mustHaveAnyB: ["辱骂", "被骂", "骂人", "骂我", "嘴臭", "恐吓", "挂人", "挂主页", "追着骂", "网暴", "滋扰"]
+
+  - target: "scenario:finance-cyber:online-defamation-ai-portrait"
+    weight: 19
+    mustHaveAnyA: ["网上", "自媒体", "营销号", "微博", "小红书", "抖音", "照片", "自拍", "肖像", "网友"]
+    mustHaveAnyB: ["造谣", "黄谣", "诽谤", "抹黑", "盗图", "丑化", "捏造", "浏览量", "转发500", "换脸丑化", "AI换脸造黄谣"]
+
   - target: "scenario:finance-cyber:cyberbullying-doxxing"
-    weight: 18
-    mustHaveAnyA: ["网上", "微博", "小红书", "抖音", "贴吧", "照片", "自拍", "个人信息"]
-    mustHaveAnyB: ["开盒", "人肉", "网暴", "造谣", "黄谣", "盗图", "换脸", "挂人", "住址", "删帖"]
+    weight: 20
+    mustHaveAnyA: ["开盒", "人肉", "社工库", "网上", "黑灰产", "隐私", "个人信息", "身份证", "家庭住址", "住址"]
+    mustHaveAnyB: ["开盒", "人肉", "曝光", "公开", "泄露", "散布", "短信轰炸", "呼死你", "骚扰外卖", "侵犯公民个人信息"]
 
   - target: "scenario:finance-cyber:game-account-ban"
     weight: 18
@@ -1318,7 +1358,9 @@ termExpansions:
   "猝死": ["意外险", "免责条款", "明确说明", "不利解释"]
   "冻卡": ["银行账户冻结", "及时解冻", "反电信网络诈骗法", "申诉"]
   "爆通讯录": ["私人生活安宁", "隐私权", "个人信息保护法", "违法催收"]
-  "开盒": ["非法公开个人信息", "隐私权", "通知删除", "网暴"]
+  "开盒": ["非法公开个人信息", "侵犯公民个人信息罪", "治安管理处罚法第五十条", "隐私权", "社工库"]
+  "造黄谣": ["诽谤罪", "名誉权", "5000浏览500转发", "通知删除", "自诉转公诉"]
+  "挂人": ["公然侮辱", "治安管理处罚法第五十条", "禁止接触令", "互联网法院披露实名"]
   "终本": ["强制执行", "报告财产令", "加倍迟延履行利息", "拒执罪"]
   "超售": ["拒绝登机", "自愿者征集", "航班正常管理规定", "12326"]
   "二手烟": ["室内公共场所禁止吸烟", "经营者劝阻", "控烟", "相邻关系"]

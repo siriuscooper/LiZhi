@@ -4,7 +4,6 @@ title: "银行隐形乱扣费退还 / 理财销售适当性调取「双录」与
 level: "complaint"
 scenarioIds:
   - "scenario:finance-cyber:bank-fee-and-wealth-mis-selling"
-  - "scenario:finance-cyber:credit-report-and-card-cap"
 extraFields:
   - key: "clientName"
     label: "储户/投资者姓名（留空手写）"

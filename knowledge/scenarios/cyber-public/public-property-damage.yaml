@@ -1,6 +1,6 @@
 id: "scenario:rent:public-property-damage"
-category: "rent"
-subCategory: "property-renovation"
+category: "cyber-public"
+subCategory: "public-space"
 title: "公共场所财物被他人 / 熊孩子损毁索赔（泼坏电脑 · 拒路边摊修 · 监护人担责）"
 shortTitle: "公共场所财物损毁"
 summary: "在咖啡店、餐厅、商场或高铁等公共场所，电脑、手机、相机等贵重个人财物被他人或未成年人（熊孩子）泼洒、撞摔损坏，对方家长嫌官方售后维修费太贵只肯去路边摊修或耍赖拒赔时的现场固证、定损协商与起诉方案。"

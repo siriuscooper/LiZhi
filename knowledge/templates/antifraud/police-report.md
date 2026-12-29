@@ -39,7 +39,7 @@ deliveryTips:
 
 **报案人**：{{victimName | blank}}　　**联系电话**：{{victimPhone | blank}}  
 **报案日期**：{{today}}  
-**累计涉案损失金额**：人民币 **{{answers.lostAmount}} 元**
+**累计涉案损失金额**：{{#if answers.lostAmount}}人民币 **{{answers.lostAmount}} 元**{{/if}}{{#if !answers.lostAmount}}人民币 **________ 元**（如已转账请按银行电子回单逐笔填写，未转账填 0）{{/if}}
 
 ---
 
@@ -50,7 +50,7 @@ deliveryTips:
 | **本人转出账号** | {{payerAccount | blank}} |
 | **骗子收款账号 / 户名（或在途单号）** | {{scammerAccount | blank}} |
 | **精确转账/交付时间** | {{transferTime | blank}} |
-| **涉案总金额** | 人民币 **{{answers.lostAmount}} 元** |
+| **涉案总金额** | {{#if answers.lostAmount}}人民币 **{{answers.lostAmount}} 元**{{/if}}{{#if !answers.lostAmount}}人民币 **________ 元**{{/if}} |
 | **涉诈来电/社交号/假 App 或网址** | {{scamChannel | blank}} |
 
 ---

@@ -1,5 +1,5 @@
 id: "scenario:finance-cyber:bank-card-freeze"
-category: "finance-cyber"
+category: "finance"
 subCategory: "bank-credit"
 title: "银行卡无故被冻结 / 暂停非柜面 / 限额 500 与取款刁难解冻申诉"
 shortTitle: "银行冻卡与限额刁难"

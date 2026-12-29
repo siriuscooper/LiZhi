@@ -6,7 +6,6 @@ scenarioIds:
   - "scenario:consumer:prepaid-refund"
   - "scenario:consumer:food-safety-tenfold"
   - "scenario:consumer:concert-ticket-refund"
-  - "scenario:consumer:medical-beauty-refund"
   - "scenario:consumer:appliance-repair-scam"
   - "scenario:consumer:car-rental-and-used-car"
   - "scenario:consumer:sick-pet-scam"

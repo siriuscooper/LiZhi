@@ -1,6 +1,6 @@
 id: "scenario:finance-cyber:private-loan-recovery"
-category: "finance-cyber"
-subCategory: "bank-credit"
+category: "finance"
+subCategory: "loan-enforcement"
 title: "熟人借钱不还（无借条微信转账 vs 红包取证、电话追认录音与起诉追回）"
 shortTitle: "熟人借钱无借条追讨"
 summary: "借钱给亲友同事没打纸质借条，对方到期装死、翻脸称是「恋爱赠与/合伙投资」甚至直接拉黑失联时的核心证据补救（「借贷合意 + 带公章微信转账凭证」双印证）与低成本起诉追讨方案。"

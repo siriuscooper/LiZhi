@@ -21,7 +21,7 @@ const LAW_GROUPS: Array<{ id: string; title: string; lawIds: string[] }> = [
   {
     id: 'foundation',
     title: '基础法典与程序',
-    lawIds: ['cc', 'crim', 'cplaw', 'pipl'],
+    lawIds: ['cc', 'crim', 'psl', 'cplaw', 'pipl'],
   },
   {
     id: 'antifraud-finance',
@@ -218,7 +218,7 @@ export function LawLibraryModal({ bundle, onClose }: LawLibraryModalProps) {
               </button>
             </div>
 
-            {/* 按领域逻辑分组的 27 部法律清单 */}
+            {/* 按领域逻辑分组的法律清单 */}
             {groupedLaws.map((section) => (
               <div key={section.id}>
                 <div className="mb-2 px-1.5 text-xs font-bold tracking-wide text-[var(--ink-3)]">

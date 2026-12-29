@@ -1,6 +1,6 @@
 id: "scenario:digital:flight-hotel-refund"
-category: "digital"
-subCategory: "platform-travel"
+category: "travel"
+subCategory: "flight-hotel"
 title: "机票 / 酒店「概不退改」天价手续费 & 大数据杀熟维权"
 shortTitle: "机酒退改与杀熟"
 summary: "突发疾病/极端天气退机票酒店却遭平台硬扣 80%~100% 天价违约金、OTA 平台比航司官方多收退票费，或老用户订酒店机票遭遇「大数据杀熟」时的 12326 / 12315 攻略。"

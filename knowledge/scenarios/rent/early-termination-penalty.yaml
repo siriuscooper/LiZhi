@@ -1,6 +1,6 @@
 id: "scenario:rent:early-termination-penalty"
 category: "rent"
-subCategory: "deposit"
+subCategory: "tenancy-trap"
 title: "提前退租被扣「天价违约金」& 转租止损谈判"
 shortTitle: "提前退租违约金"
 summary: "因工作变动不得不提前退租，合同约定没收 2~3 个月押金租金作为天价违约金，或房子刚退 3 天房东就重新租出去却仍不肯退钱时的法律调减攻略。"

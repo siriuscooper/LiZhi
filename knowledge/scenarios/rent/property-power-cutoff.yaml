@@ -1,6 +1,6 @@
 id: "scenario:rent:property-power-cutoff"
 category: "rent"
-subCategory: "property-renovation"
+subCategory: "property-neighbor"
 title: "物业违规「断水、断电、锁车、停门禁/电梯卡」逼交物业费"
 shortTitle: "物业违法断水电锁车"
 summary: "因物业服务极差、漏水不修或公共收益糊涂账暂缓交物业费，物业公司竟擅自拉闸断电、停水、注销电梯门禁卡、甚至强行锁车时的《民法典》第 944 条直接反杀方案。"

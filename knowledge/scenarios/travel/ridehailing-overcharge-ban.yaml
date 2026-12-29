@@ -1,6 +1,6 @@
 id: "scenario:digital:ridehailing-overcharge-ban"
-category: "digital"
-subCategory: "platform-travel"
+category: "travel"
+subCategory: "tour-ridehailing"
 title: "网约车「绕路加价 / 诱线下扫码双倍扣费」& 司机遭平台无故封号扣款"
 shortTitle: "网约车绕路双扣与封号"
 summary: "打聚合网约车遭司机故意绕远路、虚添几十元高速/停车附加费，或被忽悠扫码微信私付后平台仍自动扣费且互相踢皮球；以及网约车合规司机被算法无故永久封号、恶意扣罚单费却拿不出证据时的双视角反制指南。"

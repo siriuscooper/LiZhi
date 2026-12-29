@@ -1,6 +1,6 @@
 id: "scenario:rent:deposit-withheld"
 category: "rent"
-subCategory: "deposit"
+subCategory: "tenancy-trap"
 title: "房东 / 中介恶意克扣押金（含「提灯定损」）"
 shortTitle: "租房退押金"
 summary: "退租时房东或中介以正常使用痕迹、编造清洁/维修费为由拒退押金甚至拉黑失联时的反制武器。"

@@ -1,6 +1,6 @@
 id: "scenario:digital:express-loss-valuation"
 category: "digital"
-subCategory: "telecom-express"
+subCategory: "express"
 title: "快递丢件损毁 & 「保价陷阱」（按运费倍数赔 / 拒认保价）"
 shortTitle: "快递丢件与保价维权"
 summary: "寄送贵重物品买了保价，丢件摔坏后快递公司却按折旧打折或刁难要纸质发票；或未保价被强行按「3 倍运费」赔几十块钱时的 12305 通关方案。"

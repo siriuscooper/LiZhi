@@ -6,11 +6,13 @@ import {
   ChevronRight,
   Code2,
   ExternalLink,
+  Globe,
   Home,
   Landmark,
   Layers,
   Lock,
   Phone,
+  Plane,
   Scale,
   Search,
   ShieldAlert,
@@ -80,10 +82,12 @@ const EXAMPLE_QUERIES: Array<{
 const DOMAIN_HINTS: Record<string, string> = {
   labor: '辞退 2N · 欠薪 · 社保 · 竞业',
   insurance: '交强险 · 统筹 · 健康告知 · 自动扣费',
-  consumer: '私域割老人 · 4S定金 · 跟团购物 · 婚介',
-  rent: '充电桩 · 漏水噪音 · 精装 · 财物损毁 · 押金',
-  digital: '宽带转网 · 航班延误 · 网约车 · 充电宝3C',
-  'finance-cyber': '银行冻卡 · 借钱无借条 · 征信24% · 拒执',
+  consumer: '私域割老人 · 闲鱼 · 充电宝 · 4S定金',
+  rent: '押金 · 甲醛 · 充电桩 · 漏水 · 精装',
+  finance: '冻卡 · 借钱无借条 · 征信24% · 老赖',
+  'cyber-public': '辱骂 · 造谣AI盗图 · 开盒 · 财物损毁 · 控烟',
+  travel: '航班延误 · 机酒退改 · 跟团购物 · 网约车',
+  digital: '8元套餐 · 携号转网 · 宽带局停 · 快递保价',
   antifraud:
     '父母长辈被骗急救 · 刷单邮寄黄金 · 百万保障屏幕共享 · AI换脸 · 假网贷校园贷 · 游戏皮肤 · 帮信罪 · 反二次诈骗',
 };
@@ -104,6 +108,10 @@ function CategoryIcon({ icon, className }: { icon: string; className?: string })
       return <Smartphone className={className} />;
     case 'Landmark':
       return <Landmark className={className} />;
+    case 'Globe':
+      return <Globe className={className} />;
+    case 'Plane':
+      return <Plane className={className} />;
     default:
       return <Scale className={className} />;
   }
@@ -278,7 +286,7 @@ export function App() {
     return WARMTH_SEARCH_KEYWORDS.some((kw) => q.includes(kw));
   }, [query]);
 
-  // 按普适度排序：独立「反诈与防骗」公益通栏大板块置顶 + 6 大维权领域 2x3 / 3x2 极致对称
+  // 按普适度排序：独立「反诈与防骗」公益通栏大板块置顶 + 8 大民事维权领域 2x4 / 4x2 对称排布
   const orderedCategories = useMemo(() => {
     const order = [
       'antifraud',
@@ -286,8 +294,10 @@ export function App() {
       'insurance',
       'consumer',
       'rent',
+      'finance',
+      'cyber-public',
+      'travel',
       'digital',
-      'finance-cyber',
     ];
     return [...knowledge.categories].sort(
       (a, b) => order.indexOf(a.id) - order.indexOf(b.id),
@@ -702,7 +712,7 @@ export function App() {
                   )}
               </section>
             ) : (
-              /* ---------------- 六大领域全景入口 + 渐进展开场景 ---------------- */
+              /* ---------------- 九大领域全景入口 + 渐进展开场景 ---------------- */
               <section className="mt-7 sm:mt-10">
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
@@ -710,8 +720,8 @@ export function App() {
                       按领域查找急救箱
                     </h2>
                     <p className="mt-0.5 text-xs text-[var(--ink-3)] sm:text-sm">
-                      已收录 {knowledge.categories.length} 大硬核领域 ·{' '}
-                      {knowledge.scenarios.length} 个深度垂直场景
+                      已收录 {knowledge.categories.length} 大领域 ·{' '}
+                      {knowledge.scenarios.length} 个常见维权与防骗场景
                     </p>
                   </div>
                   <button
@@ -727,8 +737,8 @@ export function App() {
                   </button>
                 </div>
 
-                {/* 7 大领域全景入口：反诈与防骗独立通栏大板块置顶 + 6 大维权领域 2x3 / 3x2 极致对称 */}
-                <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                {/* 9 大领域全景入口：反诈与暖心双独立通栏置顶 + 8 大维权领域 2x4（移动/平板）/ 4x2（桌面）完全对称 */}
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
                   {orderedCategories.map((cat) => {
                     const count = knowledge.scenarios.filter(
                       (s) => s.category === cat.id,
@@ -740,7 +750,7 @@ export function App() {
                       return (
                         <div
                           key={cat.id}
-                          className="col-span-2 space-y-2.5 sm:col-span-3 sm:space-y-3"
+                          className="col-span-2 space-y-2.5 sm:space-y-3 lg:col-span-4"
                         >
                           <button
                             type="button"

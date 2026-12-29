@@ -2,7 +2,10 @@
 id: "tpl:finance-cyber:platform-takedown-notice"
 title: "依据《民法典》第 1195 条发出的网络侵权「通知—删除」正式函暨实名信息保全申请"
 level: "negotiate"
-scenarioIds: ["scenario:finance-cyber:cyberbullying-doxxing"]
+scenarioIds:
+  - "scenario:finance-cyber:online-insult-harassment"
+  - "scenario:finance-cyber:online-defamation-ai-portrait"
+  - "scenario:finance-cyber:cyberbullying-doxxing"
 extraFields:
   - key: "victimName"
     label: "权利人（受害人）真实姓名（留空手写）"
@@ -51,7 +54,7 @@ deliveryTips:
 
 1. 请贵平台在收到本正式通知函后，**立即采取删除、屏蔽、断开上述侵权链接及封禁侵权账号等必要措施**，防止侵权损害进一步扩大；
 2. 恳请贵平台依法**完整固定并留存上述侵权账号的实名注册信息（真实姓名、身份证号、绑定手机号）、发布记录及登录 IP 日志**，以备公安机关协查及人民法院后续调取披露；
-3. 如贵平台在收到本合法有效通知后仍敷衍推诿、拒不及时采取必要措施，本人将立即向中央网信办违法和不良信息举报中心（12377）实名举报，并依法向互联网法院提起诉讼，同步追究贵平台的法定连带赔偿责任及已产生的维权取证损失（目前初步直接损失/存证费约人民币 **{{answers.directLoss}} 元**）！
+3. 如贵平台在收到本合法有效通知后仍敷衍推诿、拒不及时采取必要措施，本人将立即向中央网信办违法和不良信息举报中心（12377）实名举报，并依法向互联网法院提起诉讼，同步追究贵平台的法定连带赔偿责任及已产生的维权取证损失{{#if answers.directLoss}}（目前初步直接损失/存证费约人民币 **{{answers.directLoss}} 元**）{{/if}}！
 
 通知人：{{victimName | blank}}  
 日期：{{today}}
